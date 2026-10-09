@@ -52,7 +52,7 @@ pipeline {
                     echo 'yarn version'
                     sh 'yarn -v'
                     echo 'Installing dependencies'
-                    sh 'yarn install --frozen-lockfile'
+                    sh 'yarn install --frozen-lockfile --network-timeout 600000' 
 
                     echo 'Running lint on all COSCRAD projects'
                     sh 'npm run lint:coscrad'
@@ -134,7 +134,7 @@ pipeline {
                         echo 'yarn version'
                         sh 'yarn -v'
                         echo 'Installing dependencies'
-                        sh 'yarn install --frozen-lockfile'
+                        sh 'yarn install --frozen-lockfile --network-timeout 600000' 
                     }
                 }
                 stage('build front-end for COSCRAD sandbox') {

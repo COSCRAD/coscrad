@@ -42,6 +42,12 @@ export const buildTestInstance = <T = unknown>(
     // @ts-expect-error TODO fix the type issue with this utility
     const dto = clonePlainObjectWithOverrides<DTO<T>>(testMetadata[0], overrides);
 
+    if (typeof (target as { fromDTO?: () => unknown })?.fromDTO === 'function') {
+        throw new InternalError(
+            `Found a static factory method called "fromDTO". Did you mean "fromDto"`
+        );
+    }
+
     if (!isFromDto(target)) {
         // TODO check if it has an empty constructor?
         const instance = plainToClass(target, dto);
