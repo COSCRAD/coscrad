@@ -1,13 +1,9 @@
 import { GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
-import { BooleanDataType, FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { BooleanDataType, NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
-import { Ctor } from '../../../../lib/types/Ctor';
 import cloneToPlainObject from '../../../../lib/utilities/cloneToPlainObject';
-import {
-    ConnectionRecordForResourceViewModel,
-    ViewModelId,
-} from '../../../../queries/buildViewModelForResource/viewModels';
+import { ConnectionRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels';
 import { NoteRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels/note-record-for-resource.view-model';
 import { SpatialFeatureViewModel } from '../../../../queries/buildViewModelForResource/viewModels/spatial-data/spatial-feature.view-model';
 import { EventSourcedTagViewModel } from '../../../../queries/buildViewModelForResource/viewModels/tag.view-model.event-sourced';
@@ -16,7 +12,6 @@ import { DTO } from '../../../../types/DTO';
 import { buildMultilingualTextWithSingleItem } from '../../../common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
-import { Aggregate } from '../../aggregate.entity';
 import { ContributionSummary } from '../../user-management';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { ISpatialFeature } from '../interfaces/spatial-feature.interface';
@@ -25,7 +20,8 @@ import { SpatialFeatureProperties } from '../point/entities/spatial-feature-prop
 
 type PointTuple = [number, number];
 
-type GeometryViewModel = {
+// TODO make this a class
+export type GeometryViewModel = {
     type: GeometricFeatureType;
     coordinates: PointTuple | PointTuple[] | PointTuple[][];
 };
@@ -58,8 +54,11 @@ export class EventSourcedSpatialFeatureViewModel {
         example: '12',
         description: 'uniquely identifies an entity from other entities of the same type',
     })
-    @FromDomainModel(Aggregate as unknown as Ctor<unknown>)
-    readonly id: ViewModelId;
+    @NonEmptyString({
+        label: 'id',
+        description: 'uniquely identifies this amongst other spatial features',
+    })
+    readonly id: string;
 
     // @NestedDataType(MultilingualText, {
     //     description: `multilingual text name of the entity`,

@@ -62,10 +62,10 @@ export class ArangoSpatialFeatureQueryRepository implements ISpatialFeatureQuery
     }
 
     async createMany(views: EventSourcedSpatialFeatureViewModel[]): Promise<void> {
-        // @ts-expect-error TODO fix this as abov e
+        // @ts-expect-error The generic `DTO` type is not playing nice with records here.
         const documents = views.map(mapEntityDTOToDatabaseDocument);
 
-        // @ts-expect-error TODO fix this
+        // @ts-expect-error see above
         await this.database.createMany(documents);
     }
 
@@ -129,6 +129,7 @@ export class ArangoSpatialFeatureQueryRepository implements ISpatialFeatureQuery
         };
     }
 
+    // The reason we don't pass the new item in is that translating the name always involves a `freeTranslation` so the client shouldn't provide the role.
     async translateSpatialFeatureName(
         id: string,
         translation: string,
@@ -137,15 +138,10 @@ export class ArangoSpatialFeatureQueryRepository implements ISpatialFeatureQuery
         const query = `
         FOR doc IN @@collectionName
         FILTER doc._key == @id
-        let newItem = {
-                    text: @translation,
-                    languageCode: @languageCode,
-                    role: @role
-        }
         UPDATE doc WITH {
             properties: {
                 name: {
-                    items: APPEND(doc.properties.name.items,newItem)
+                    items: APPEND(doc.properties.name.items,@newItem)
                 } 
             }
         } IN @@collectionName
@@ -154,9 +150,11 @@ export class ArangoSpatialFeatureQueryRepository implements ISpatialFeatureQuery
         const bindVars = {
             '@collectionName': 'spatialFeature__VIEWS',
             id,
-            translation,
-            languageCode,
-            role: MultilingualTextItemRole.freeTranslation,
+            newItem: {
+                text: translation,
+                languageCode,
+                role: MultilingualTextItemRole.freeTranslation,
+            },
         };
 
         const cursor = await this.database

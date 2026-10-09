@@ -34,6 +34,12 @@ export class UnionFactory<T = unknown, UProduct = unknown> {
             );
         }
 
+        if (typeof (UnionMemberCtor as { fromDTO?: () => unknown })?.fromDTO === 'function') {
+            throw new Error(
+                `Found a static factory method called "fromDTO". Did you mean "fromDto"`
+            );
+        }
+
         // @ts-expect-error use a typeguard here
         if (typeof UnionMemberCtor?.fromDto === 'function') {
             // @ts-expect-error use a typeguard here

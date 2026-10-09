@@ -1,11 +1,9 @@
 import { IBaseViewModel, IMultilingualText, LanguageCode } from '@coscrad/api-interfaces';
-import { FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
 import { MultilingualText } from '../../../domain/common/entities/multilingual-text';
-import { Aggregate } from '../../../domain/models/aggregate.entity';
-import { Ctor } from '../../../lib/types/Ctor';
-import { HasViewModelId, ViewModelId } from './types/ViewModelId';
+import { HasViewModelId } from './types/ViewModelId';
 
 export interface Nameable {
     getName(): MultilingualText;
@@ -16,8 +14,11 @@ export class BaseViewModel implements IBaseViewModel {
         example: '12',
         description: 'uniquely identifies an entity from other entities of the same type',
     })
-    @FromDomainModel(Aggregate as unknown as Ctor<unknown>)
-    readonly id: ViewModelId;
+    @NonEmptyString({
+        label: 'ID',
+        description: 'unique identifier',
+    })
+    readonly id: string;
 
     @NestedDataType(MultilingualText, {
         description: `multilingual text name of the entity`,

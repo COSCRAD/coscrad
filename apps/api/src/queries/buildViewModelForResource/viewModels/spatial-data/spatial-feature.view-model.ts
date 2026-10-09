@@ -5,19 +5,16 @@ import {
     ISpatialFeatureProperties,
     ResourceType,
 } from '@coscrad/api-interfaces';
-import { FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { ApiProperty } from '@nestjs/swagger';
 import { buildMultilingualTextWithSingleItem } from '../../../../domain/common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../../domain/common/entities/multilingual-text';
-import { Aggregate } from '../../../../domain/models/aggregate.entity';
 
 import { ISpatialFeature } from '../../../../domain/models/spatial-feature/interfaces/spatial-feature.interface';
 import buildDummyUuid from '../../../../domain/models/__tests__/utilities/buildDummyUuid';
-import { Ctor } from '../../../../lib/types/Ctor';
 import cloneToPlainObject from '../../../../lib/utilities/cloneToPlainObject';
 import { CoscradDataExample } from '../../../../test-data/utilities';
 import { DTO } from '../../../../types/DTO';
-import { ViewModelId } from '../types/ViewModelId';
 
 type PointTuple = [number, number];
 
@@ -54,8 +51,11 @@ export class SpatialFeatureViewModel {
         example: '12',
         description: 'uniquely identifies an entity from other entities of the same type',
     })
-    @FromDomainModel(Aggregate as unknown as Ctor<unknown>)
-    readonly id: ViewModelId;
+    @NonEmptyString({
+        label: 'ID',
+        description: 'unique identifier',
+    })
+    readonly id: string;
 
     @NestedDataType(MultilingualText, {
         description: `multilingual text name of the entity`,
