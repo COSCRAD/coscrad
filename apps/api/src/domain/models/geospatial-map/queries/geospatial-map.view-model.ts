@@ -58,8 +58,8 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
     readonly type = ResourceType.map;
 
     @NonEmptyString({
-        label: 'id for the geospatial map',
-        description: 'id for the geospatial map',
+        label: 'ID',
+        description: 'unique identifier for this map',
     })
     id: string;
 
@@ -227,5 +227,12 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
         });
 
         return instance;
+    }
+
+    getCompositeIdentifier(): GeospatialMapCompositeIdentifier {
+        return {
+            type: AggregateType.map,
+            id: this.id,
+        };
     }
 }
