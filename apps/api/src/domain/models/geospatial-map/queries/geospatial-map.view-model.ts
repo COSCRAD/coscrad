@@ -12,6 +12,7 @@ import { DTO } from '../../../../types/DTO';
 import { buildMultilingualTextWithSingleItem } from '../../../common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
+import { AggregateType } from '../../../types/AggregateType';
 import { ResourceType } from '../../../types/ResourceType';
 import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { SpatialFeatureProperties } from '../../spatial-feature/point/entities/spatial-feature-properties.entity';
@@ -20,6 +21,7 @@ import { ContributionSummary } from '../../user-management';
 import { CoscradUserWithGroups } from '../../user-management/user/entities/user/coscrad-user-with-groups';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { GeospatialMapCompositeIdentifier } from '../commands/create-map.command';
+import { MapCreated } from '../commands/map-created.event';
 
 export class SpatialFeatureViewForMap {
     id: AggregateId;
