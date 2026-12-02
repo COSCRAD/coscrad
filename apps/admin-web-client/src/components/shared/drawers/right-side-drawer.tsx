@@ -53,7 +53,7 @@ export const RightSideDrawer = () => {
                 sx: {
                     maxWidth: '30vw',
                     margin: 'auto',
-                    p: 4,
+                    p: 1,
                 },
             }}
             anchor="right"

@@ -40,15 +40,29 @@ export const ConnectedResourceItem = ({
         : null;
 
     return (
-        <Box>
+        <Box
+            sx={{
+                border: '1px solid #ddd',
+                mb: 3,
+                p: 2,
+            }}
+        >
             <ThumbnailDetailPresenter id={id} shouldDisplayActionButtons={false} />
-            <Accordion elevation={0}>
+            <Accordion
+                elevation={0}
+                disableGutters
+                sx={{
+                    '&::before': {
+                        display: 'none',
+                    },
+                }}
+            >
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
                     data-testid={`connection-panel-note-id-${id}`}
                     sx={{ height: '10px', p: 0 }}
                 >
-                    Note
+                    <Typography variant="h5">Note</Typography>
                 </AccordionSummary>
                 <AccordionDetails data-testid="multilingual-text-translations">
                     <Typography

@@ -146,6 +146,8 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
 
         dispatch(toggleOpenDrawerLocation('bottom'));
 
+        dispatch(toggleDrawerExpansion('expandedMid'));
+
         dispatch(setDrawerTitle(`Notes for ${ResourceType.spatialFeature}/${id}`));
     };
 
@@ -162,9 +164,8 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                 <StyledPlaceIcon src={imageUrl} alt={`Spatial Feature ${id}`} />
             </Grid>
             <Grid item xs={9}>
-                <Typography variant="h4">Spatial Feature</Typography>
                 <Box sx={{ display: 'inline-flex', alignItems: 'center' }}>
-                    <Typography variant="h5" sx={{ mr: 1 }}>
+                    <Typography variant="h4" sx={{ mr: 1 }}>
                         {originalName.text}
                     </Typography>
                     <IconButton sx={{ mt: -1 }}>
@@ -173,6 +174,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                         </Tooltip>
                     </IconButton>
                 </Box>
+                <Typography variant="h5">Spatial Feature</Typography>
                 <SinglePropertyPresenter display="Description" value={description.items[0].text} />
                 <SinglePropertyPresenter display="Feature Type" value={geometryType} />
                 <SinglePropertyPresenter display="Lat" value={lat} />
