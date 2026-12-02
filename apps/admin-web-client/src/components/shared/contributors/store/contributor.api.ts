@@ -1,6 +1,5 @@
 import { ICoscradContributorViewModel, IIndexQueryResult } from '@coscrad/api-interfaces';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getConfig } from '../../../../config';
+import { baseApi } from '../../../../store/api';
 import { UserIndexQueryOptionsStateTBA } from '../../store';
 
 export interface ContributorsForTerm {
@@ -8,10 +7,7 @@ export interface ContributorsForTerm {
     label: string;
 }
 
-export const contributorApi = createApi({
-    reducerPath: 'contributors',
-    tagTypes: ['contributors'],
-    baseQuery: fetchBaseQuery({ baseUrl: `${getConfig().apiUrl}/` }),
+export const contributorApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         fetchContributors: builder.query<
             IIndexQueryResult<ICoscradContributorViewModel>,

@@ -1,18 +1,14 @@
 import { IIndexQueryResult, IVocabularyListViewModel } from '@coscrad/api-interfaces';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getConfig } from '../../../../config';
+import { baseApi } from '../../../../store/api';
 
 const resourceEndpointUrl = 'resources/vocabularyLists';
 
-export const vocabularyListApi = createApi({
-    reducerPath: 'vocabulary-lists',
-    tagTypes: ['vocabularyList'],
-    baseQuery: fetchBaseQuery({ baseUrl: `${getConfig().apiUrl}/` }),
+export const vocabularyListApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         fetchVocabularyListById: builder.query<IVocabularyListViewModel, string>({
             query: (id: string) => `${resourceEndpointUrl}/${id}`,
             providesTags: (result, error, id) => {
-                const tag = { type: 'vocabularyList', id } as const;
+                const tag = { type: 'vocabulary-lists', id } as const;
 
                 return [tag];
             },

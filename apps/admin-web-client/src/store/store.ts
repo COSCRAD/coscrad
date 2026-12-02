@@ -14,6 +14,7 @@ import { drawerSlice } from '../components/shared/drawers/store/drawer.slice';
 import { connectionSlice } from '../components/shared/store/connection.slice';
 import { feedbackSlice } from '../components/shared/store/feedback.slice';
 import { webOfKnowledgeApi } from '../components/shared/web-of-knowledge/web-of-knowledge.api';
+import { baseApi } from './api';
 
 const rootReducer = combineReducers({
     [termApi.reducerPath]: termApi.reducer,
@@ -35,14 +36,7 @@ export type RootState = ReturnType<typeof rootReducer>;
 export const store = configureStore({
     reducer: rootReducer,
     middleware: (getDefaultMiddleware) => {
-        return getDefaultMiddleware().concat(
-            termApi.middleware,
-            spatialFeatureApi.middleware,
-            vocabularyListApi.middleware,
-            contributorApi.middleware,
-            webOfKnowledgeApi.middleware,
-            acquireIdApi.middleware
-        );
+        return getDefaultMiddleware().concat(baseApi.middleware, acquireIdApi.middleware);
     },
 });
 

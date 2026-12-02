@@ -1,14 +1,13 @@
 import { ICategorizableIndexQueryResult, INoteViewModel } from '@coscrad/api-interfaces';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getConfig } from '../../../config';
 import { RootState } from '../../../store';
+import { baseApi } from '../../../store/api';
 import { acquireIdApi } from '../../id-generation/store';
 import { transformApiError } from '../../utils/transform-api-error';
 import {
+    addFeedbackCommand,
     FeedBack,
     FeedbackCommand,
     FeedbackTypeEnum,
-    addFeedbackCommand,
     showFeedBackMessageInSnackbar,
 } from '../store';
 import { ApiCommandFsa } from '../types/api-types';
@@ -17,10 +16,7 @@ type ConnectionCommandFsa = {
     commandFsa: ApiCommandFsa;
 };
 
-export const webOfKnowledgeApi = createApi({
-    reducerPath: 'connection',
-    tagTypes: ['connection'],
-    baseQuery: fetchBaseQuery({ baseUrl: `${getConfig().apiUrl}/` }),
+export const webOfKnowledgeApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         fetchConnectionById: builder.query<INoteViewModel, string>({
             query: (id: string) => `webOfKnowledge/${id}`,

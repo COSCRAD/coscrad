@@ -7,9 +7,8 @@ import {
     LanguageCode,
     MultilingualTextItemRole,
 } from '@coscrad/api-interfaces';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getConfig } from '../../../../config';
 import { RootState } from '../../../../store';
+import { baseApi } from '../../../../store/api';
 import { addFeedbackCommand, clearFeedbackState, FeedbackCommand } from '../../../shared/store';
 import { UserIndexQueryOptionsStateTBA } from '../../../shared/store/user-index-query-options-factory.slice';
 import { ApiCommandFsa } from '../../../shared/types';
@@ -71,10 +70,7 @@ type NotePayload = {
     resourceContext: { type: string };
 };
 
-export const termApi = createApi({
-    reducerPath: 'terms',
-    tagTypes: ['term'],
-    baseQuery: fetchBaseQuery({ baseUrl: `${getConfig().apiUrl}/` }),
+export const termApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         fetchTermById: builder.query<ITermViewModel, string>({
             query: (id: string) => `resources/terms/${id}`,

@@ -1,9 +1,8 @@
 import { ICategorizableIndexQueryResult, ISpatialFeatureViewModel } from '@coscrad/api-interfaces';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getConfig } from '../../../../config';
 import { RootState } from '../../../../store';
+import { baseApi } from '../../../../store/api';
 import { acquireIdApi } from '../../../id-generation/store';
-import { FeedbackCommand, addFeedbackCommand, clearFeedbackState } from '../../../shared/store';
+import { addFeedbackCommand, clearFeedbackState, FeedbackCommand } from '../../../shared/store';
 import { ApiCommandFsa } from '../../../shared/types';
 import { triggerAlertWithError } from '../../../utils/trigger-alert-with-error';
 
@@ -11,10 +10,7 @@ type SpatialFeatureCommandFsa = {
     commandFsa: ApiCommandFsa;
 };
 
-export const spatialFeatureApi = createApi({
-    reducerPath: 'spatial-feature',
-    tagTypes: ['spatial-feature'],
-    baseQuery: fetchBaseQuery({ baseUrl: `${getConfig().apiUrl}/` }),
+export const spatialFeatureApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         fetchSpatialFeatureById: builder.query<ISpatialFeatureViewModel, string>({
             query: (id: string) => `resources/spatialFeatures/${id}`,
