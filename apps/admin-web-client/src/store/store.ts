@@ -10,6 +10,7 @@ import { termApi } from '../components/resources/terms/store/term.api';
 import { vocabularyListApi } from '../components/resources/vocabulary-lists/store/vocabulary-lists.api';
 import { contributorIndexQueryOptionsSlice } from '../components/shared/contributors/store/contributor-index-query-options.slice';
 import { contributorApi } from '../components/shared/contributors/store/contributor.api';
+import { drawerSlice } from '../components/shared/drawers/store/drawer.slice';
 import { connectionSlice } from '../components/shared/store/connection.slice';
 import { feedbackSlice } from '../components/shared/store/feedback.slice';
 import { webOfKnowledgeApi } from '../components/shared/web-of-knowledge/web-of-knowledge.api';
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
     [acquireIdApi.reducerPath]: acquireIdApi.reducer,
     termIndexQueryOptionsSlice: termIndexQueryOptionsSlice.reducer,
     contributorIndexQueryOptionsSlice: contributorIndexQueryOptionsSlice.reducer,
+    drawerSlice: drawerSlice.reducer,
     feedbackSlice: feedbackSlice.reducer,
     connectionSlice: connectionSlice.reducer,
     [AUTH]: authReducer,

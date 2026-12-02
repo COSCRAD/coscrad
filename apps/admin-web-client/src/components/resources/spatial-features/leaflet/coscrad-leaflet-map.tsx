@@ -1,11 +1,10 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { ISpatialFeatureViewModel } from '@coscrad/api-interfaces';
 import { Box, styled } from '@mui/material';
-import L, { LatLngExpression, Icon as LeafletIcon, Marker as LeafletMarker, Map } from 'leaflet';
+import L, { Icon as LeafletIcon, LatLngExpression, Map, Marker as LeafletMarker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef, useState } from 'react';
-import { Popup as LeafletPopup, MapContainer, TileLayer, useMap } from 'react-leaflet';
-import { useRightSidePanel } from '../../../shared/right-side-panel/right-side-panel-provider';
+import { MapContainer, Popup as LeafletPopup, TileLayer, useMap } from 'react-leaflet';
 import { INITIAL_CENTRE, INITIAL_ZOOM, MAP_HEIGHT_VH } from '../constants';
 import { CoscradMapProps, ICoscradMap } from '../map';
 import { NewPointLeafletMarker } from '../new-point-leaflet-marker';
@@ -72,7 +71,8 @@ export const CoscradLeafletMap: ICoscradMap = ({
 }: CoscradMapProps) => {
     const { isAuthenticated } = useAuth0();
 
-    const { isRightSidePanelOpen, closeRightSidePanel } = useRightSidePanel();
+    // Temp Fake var
+    const [isRightSidePanelOpen, closeRightSidePanel] = useState(null);
 
     const [isSetPlaceMarkerMode, setIsSetPlaceMarkerMode] = useState<boolean>(false);
 
@@ -115,7 +115,7 @@ export const CoscradLeafletMap: ICoscradMap = ({
 
                 setSelectedSpatialFeatureId(newMarker.markerId);
 
-                if (isRightSidePanelOpen) closeRightSidePanel();
+                if (isRightSidePanelOpen) closeRightSidePanel('brb');
             }
         }
 

@@ -2,9 +2,8 @@ import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import { Box, Button, Typography } from '@mui/material';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Marker as ReactLeafletMarker } from 'react-leaflet';
-import { useRightSidePanel } from '../../shared/right-side-panel/right-side-panel-provider';
 import { SinglePropertyPresenter } from '../../shared/single-property-presenter';
 import { CreatePointForm } from './create-point-form';
 import { CoscradLeafletPopup } from './leaflet/coscrad-leaflet-map';
@@ -26,7 +25,8 @@ export const NewPointLeafletMarker = ({
 
     const actionLabel = 'ADD NEW PLACE';
 
-    const { openRightSidePanel } = useRightSidePanel();
+    // Temp Fake var
+    const [openRightSidePanel] = useState(null);
 
     const openSidePanel = () => {
         console.log('open the side panel');

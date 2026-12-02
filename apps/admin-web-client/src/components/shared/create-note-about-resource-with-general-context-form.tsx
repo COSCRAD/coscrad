@@ -1,5 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { AggregateType, LanguageCode } from '@coscrad/api-interfaces';
+import { AggregateType, LanguageCode, ResourceType } from '@coscrad/api-interfaces';
 import { Box, Button, Stack, TextField } from '@mui/material';
 import { useState } from 'react';
 import { useExecuteTermCommandMutation } from '../resources/terms/store';
@@ -7,7 +7,7 @@ import { LanguageSelect } from './language-select';
 
 interface CreateNoteAboutResourceFormProps {
     context: {
-        resourceType: string;
+        resourceType: ResourceType;
         resourceId: string;
         buttonLabel: string;
     };

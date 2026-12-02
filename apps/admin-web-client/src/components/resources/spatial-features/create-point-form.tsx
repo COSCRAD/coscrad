@@ -6,7 +6,6 @@ import { LatLng } from 'leaflet';
 import { useState } from 'react';
 import { useFetchIdQuery } from '../../id-generation/store';
 import { LanguageSelect } from '../../shared/language-select';
-import { useRightSidePanel } from '../../shared/right-side-panel/right-side-panel-provider';
 import { SinglePropertyPresenter } from '../../shared/single-property-presenter';
 import { useExecuteSpatialFeatureCommandMutation } from './store/spatial-feature.api';
 
@@ -43,7 +42,8 @@ export const CreatePointForm = ({
 
     const [properties, setProperties] = useState<SpatialFeaturePropertiesForCommand>(null);
 
-    const { isRightSidePanelOpen, closeRightSidePanel } = useRightSidePanel();
+    // Temp Fake var
+    const [isRightSidePanelOpen, closeRightSidePanel] = useState(null);
 
     const { isAuthenticated } = useAuth0();
 
@@ -113,7 +113,7 @@ export const CreatePointForm = ({
         }, 600);
 
         setTimeout(() => {
-            if (isRightSidePanelOpen) closeRightSidePanel();
+            if (isRightSidePanelOpen) closeRightSidePanel('brb');
 
             setSelectedSpatialFeatureId(generatedId);
         }, 1000);

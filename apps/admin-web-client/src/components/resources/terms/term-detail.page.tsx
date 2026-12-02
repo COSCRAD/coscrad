@@ -10,18 +10,26 @@ import {
 import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import HubIcon from '@mui/icons-material/Hub';
 import InfoIcon from '@mui/icons-material/Info';
-import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Grid, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { CreateConnectionIcon } from '../../button-icons/create-connection-icon-svg';
 import { ContributionsPresenter } from '../../shared/contributions-presenter';
+import {
+    setDrawerTitle,
+    toggleDrawerExpansion,
+    toggleOpenDrawerLocation,
+} from '../../shared/drawers/store';
 import { getSpeakersStatementForTerm } from '../../shared/getSpeakersStatementForTerm';
 import { PresentFormWithOptionalGeneratedId } from '../../shared/present-form-with-optional-generated-id';
 import {
-    DrawerOpenStateEnum,
-    selectIsConnectionOpen,
+    selectedUserSelectedFromMemberId,
+    selectIsCreateConnectionOpen,
+    selectIsResourceConnectionsOpen,
+    selectIsSelfNotesOpen,
+    setCompositeIdForConnections,
     setFromResource,
     setToResource,
-    toggleBottomConnectionDrawer,
 } from '../../shared/store/connection.slice';
 import { AttributeTermToSpeaker } from './add-speaker-to-term-form';
 import { useFetchTermByIdQuery } from './store';
@@ -55,9 +63,13 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
 
     const dispatch = useDispatch();
 
-    const openConnectionResource: boolean = useSelector(selectIsConnectionOpen);
+    const isCreateConnectionOpen: boolean = useSelector(selectIsCreateConnectionOpen);
 
-    console.log({ openConnectionResource: openConnectionResource });
+    const isResourceConnectionsOpen: boolean = useSelector(selectIsResourceConnectionsOpen);
+
+    const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
+
+    const selectedFromMemberId: string = useSelector(selectedUserSelectedFromMemberId);
 
     const { isAuthenticated } = useAuth0();
 
@@ -89,21 +101,47 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
 
     // console.log({ speakersStatementForTerm });
 
-    const handleConnectionButtonClick = () => {
-        const resourceConnectionCompositeIdentifier: ResourceCompositeIdentifier = {
-            id,
-            type: ResourceType.term,
-        };
+    const resourceConnectionCompositeIdentifier: ResourceCompositeIdentifier = {
+        id,
+        type: ResourceType.term,
+    };
 
-        if (!openConnectionResource) {
+    const handleCreateConnectionButtonClick = () => {
+        if (isResourceConnectionsOpen || isResourceSelfNotesOpen) {
+            console.log('A drawer is open');
+
+            return;
+        }
+
+        if (!isCreateConnectionOpen && !isResourceConnectionsOpen) {
             dispatch(setFromResource(resourceConnectionCompositeIdentifier));
 
-            dispatch(toggleBottomConnectionDrawer(DrawerOpenStateEnum.expandedMid));
-        } else {
+            dispatch(toggleOpenDrawerLocation('bottom'));
+
+            dispatch(toggleDrawerExpansion('expandedMid'));
+
+            dispatch(setDrawerTitle('Create Connection'));
+        } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
             dispatch(setToResource(resourceConnectionCompositeIdentifier));
 
-            dispatch(toggleBottomConnectionDrawer(DrawerOpenStateEnum.expandedLarge));
+            dispatch(toggleOpenDrawerLocation('bottom'));
+
+            dispatch(toggleDrawerExpansion('expandedLarge'));
         }
+    };
+
+    const handleListConnectionsButtonClick = () => {
+        if (isCreateConnectionOpen || isResourceConnectionsOpen || isResourceSelfNotesOpen) {
+            console.log('A drawer is open');
+
+            return;
+        }
+
+        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
+
+        dispatch(toggleOpenDrawerLocation('right'));
+
+        dispatch(setDrawerTitle(`Connections for ${ResourceType.term}/${id}`));
     };
 
     return (
@@ -182,29 +220,42 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
                 </Box>
             ) : null}
             {isAuthenticated ? (
-                <>
-                    <PresentFormWithOptionalGeneratedId
-                        form={TranslateTermForm}
-                        context={{
-                            resourceId: id,
-                            resourceType: ResourceType.term,
-                            languageCodesInUse: languageCodesInUse,
-                            buttonLabel: 'TRANSLATE TERM',
-                        }}
-                    />
+                <PresentFormWithOptionalGeneratedId
+                    form={TranslateTermForm}
+                    context={{
+                        resourceId: id,
+                        resourceType: ResourceType.term,
+                        languageCodesInUse: languageCodesInUse,
+                        buttonLabel: 'TRANSLATE TERM',
+                    }}
+                />
+            ) : null}
+            <Grid item xs={12} container sx={{ justifyContent: 'flex-end' }}>
+                {isAuthenticated ? (
                     <Box sx={{ pl: 8 }}>
                         <Tooltip title="Create Connection">
                             <IconButton
-                                onClick={() => handleConnectionButtonClick()}
+                                onClick={() => handleCreateConnectionButtonClick()}
                                 aria-label="Create Connection"
                                 sx={{ ml: 0.5 }}
                             >
-                                <HubIcon sx={{ fontSize: '20px' }} />
+                                <CreateConnectionIcon sx={{ fontSize: 20 }} />
                             </IconButton>
                         </Tooltip>
                     </Box>
-                </>
-            ) : null}
+                ) : null}
+                <Box sx={{ pl: 1 }}>
+                    <Tooltip title="View Connections">
+                        <IconButton
+                            aria-label="view resource connections"
+                            sx={{ ml: 0.5 }}
+                            onClick={() => handleListConnectionsButtonClick()}
+                        >
+                            <HubIcon sx={{ fontSize: '20px' }} />
+                        </IconButton>
+                    </Tooltip>
+                </Box>
+            </Grid>
         </>
     );
 };

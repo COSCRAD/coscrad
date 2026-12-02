@@ -88,6 +88,7 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
 
     const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
 
+    // Check for Unique Resources/Nodes
     const dataForGraph = useMemo(() => {
         return connections
             .map(({ text, connectedResources }) => {
@@ -140,8 +141,6 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
             // 1. Create a ThreeJS Group container to house our meshes
             const group = new THREE.Group();
 
-            console.log({ color: node.color });
-
             const nodeColor = node.color || DEFAULT_COLOUR;
 
             // 2. Define the core base node sphere dimensions and material
@@ -163,8 +162,6 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
             billboardPivotsRef.current.add(billboardPivot);
 
             const resourceSVGIcon = getResourceIcon(node.type);
-
-            console.log({ resourceSVGIcon });
 
             svgLoader.load(resourceSVGIcon, (data) => {
                 const svgGroup = new THREE.Group();

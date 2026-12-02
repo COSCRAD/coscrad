@@ -12,10 +12,10 @@ import { TermContainer } from '../components/resources/terms/term-container';
 import { TermIndexPage } from '../components/resources/terms/term-index.page';
 import { VocabularyListDetail } from '../components/resources/vocabulary-lists/vocabulary-list-detail.page';
 import { VocabularyListsIndex } from '../components/resources/vocabulary-lists/vocabulary-list-index.page';
-import { BottomConnectionDrawer } from '../components/shared/bottom-connection-drawer/bottom-connection-drawer';
 import { ContributorIndexPage } from '../components/shared/contributors/contributor-index.page';
+import { BottomDrawer } from '../components/shared/drawers/bottom-drawer';
+import { RightSideDrawer } from '../components/shared/drawers/right-side-drawer';
 import { FeedbackSnackbar } from '../components/shared/feedback-snackbar/feedback-snackbar';
-import { RightSidePanelProvider } from '../components/shared/right-side-panel/right-side-panel-provider';
 import { WebOfKnowledge } from '../components/shared/web-of-knowledge';
 import { useAppDispatch } from './hooks';
 
@@ -38,7 +38,7 @@ export function App() {
     });
 
     return (
-        <RightSidePanelProvider>
+        <>
             <Box sx={{ width: '100vw', minHeight: '100vh' }}>
                 <Header />
 
@@ -60,8 +60,9 @@ export function App() {
                 <Footer />
             </Box>
             <FeedbackSnackbar />
-            {isAuthenticated ? <BottomConnectionDrawer /> : null}
-        </RightSidePanelProvider>
+            <RightSideDrawer />
+            <BottomDrawer />
+        </>
     );
 }
 

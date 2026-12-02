@@ -1,10 +1,11 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { ITermViewModel } from '@coscrad/api-interfaces';
+import { ITermViewModel, ResourceType } from '@coscrad/api-interfaces';
 import { isNonEmptyObject } from '@coscrad/validation-constraints';
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { CreateNoteAboutResourceWithGeneralContextForm } from '../../shared/create-note-about-resource-with-general-context-form';
 import { PresentFormWithOptionalGeneratedId } from '../../shared/present-form-with-optional-generated-id';
-import { useFetchTermByIdQuery } from './store';
+import { SelfNote } from '../../shared/self-notes/self-note';
+import { termApi } from './store';
 
 type NotesAboutTermProps = {
     termId: string;
@@ -19,7 +20,7 @@ export const NotesAboutTerm = ({ termId }: NotesAboutTermProps): JSX.Element => 
         return data?.notes;
     };
 
-    const { notesForTerm, isLoading, isError } = useFetchTermByIdQuery(termId, {
+    const { notesForTerm, isLoading, isError } = termApi.endpoints.fetchTermById.useQuery(termId, {
         selectFromResult: ({ data, isLoading, isError }) => ({
             notesForTerm: selectNotesForTerm(data),
             isLoading,
@@ -27,40 +28,32 @@ export const NotesAboutTerm = ({ termId }: NotesAboutTermProps): JSX.Element => 
         }),
     });
 
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
+
+    if (isError) return <div>Error retrieving notes for term.</div>;
+
     return (
         <>
             <Stack sx={{ marginTop: '20px' }}>
                 {isNonEmptyObject(notesForTerm) ? (
                     <>
                         <Typography variant="h5">Notes about term:</Typography>
-                        {Object.values(notesForTerm).map((note) => {
-                            const {
-                                id,
-                                note: { original },
-                                context: { type },
-                            } = note;
-
-                            return (
-                                <Box
-                                    sx={{
-                                        backgroundColor: 'rgb(21, 105, 94, .1)',
-                                        mb: 1,
-                                        p: 1,
-                                    }}
-                                    key={`noteid-${id}`}
-                                >
-                                    <Typography variant="body1">{original.text}</Typography>
-                                    <Box sx={{ fontSize: '.5em' }}>Context Type: {type}</Box>
-                                </Box>
-                            );
-                        })}
+                        {Object.values(notesForTerm).map((note) => (
+                            <SelfNote key={`note-${note.id}`} note={note} />
+                        ))}
                     </>
                 ) : null}
             </Stack>
             {isAuthenticated ? (
                 <PresentFormWithOptionalGeneratedId
                     form={CreateNoteAboutResourceWithGeneralContextForm}
-                    context={{ resourceId: termId, resourceType: 'term', buttonLabel: 'ADD NOTE' }}
+                    context={{
+                        resourceId: termId,
+                        resourceType: ResourceType.term,
+                        buttonLabel: 'ADD NOTE',
+                    }}
                 />
             ) : null}
         </>

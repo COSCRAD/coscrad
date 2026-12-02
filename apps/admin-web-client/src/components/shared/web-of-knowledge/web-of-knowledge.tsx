@@ -22,6 +22,8 @@ export const WebOfKnowledge = (): JSX.Element => {
         ({ connectionType }) => connectionType === EdgeConnectionType.dual
     );
 
+    console.log({ webOfKnowledgeNotes });
+
     const toggleVisual = (event: React.ChangeEvent<HTMLInputElement>) => {
         setShowVisualWeb(event.target.checked);
     };

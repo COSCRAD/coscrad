@@ -6,7 +6,7 @@
         "nx": "nx",
         "serve:frontend": "cross-env NODE_ENV=development nx run coscrad-frontend:serve",
         "serve:frontend:e2e": "cross-env NODE_ENV=e2e nx run coscrad-frontend:serve",
-        "serve:adminfrontend": "cross-env NODE_ENV=development npx nx run admin-web-client:serve:development",
+        "serve:adminfrontend": "cross-env NODE_ENV=development NODE_OPTIONS=--max-old-space-size=4096 npx nx run admin-web-client:serve:development",
         "//serve:adminfrontend": "cross-env NODE_ENV=development nx run admin-web-client:serve",
         "serve:adminfrontend:e2e": "cross-env NODE_ENV=e2e nx run admin-web-client:serve",
         "serve:api": "cross-env NODE_ENV=development nx run api:serve",

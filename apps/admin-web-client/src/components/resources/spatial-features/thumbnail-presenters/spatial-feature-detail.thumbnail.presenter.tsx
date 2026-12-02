@@ -4,19 +4,28 @@ import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import HubIcon from '@mui/icons-material/Hub';
 import InfoIcon from '@mui/icons-material/Info';
+import NoteIcon from '@mui/icons-material/Note';
 import { Box, Grid, IconButton, styled, Tooltip, Typography } from '@mui/material';
 import { PointTuple } from 'leaflet';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { CreateConnectionIcon } from '../../../button-icons/create-connection-icon-svg';
 import { buildDataAttributeForAggregateDetailComponent } from '../../../shared/build-data-attribute-for-aggregate-detail-component';
+import {
+    setDrawerTitle,
+    toggleDrawerExpansion,
+    toggleOpenDrawerLocation,
+} from '../../../shared/drawers/store';
 import { SinglePropertyPresenter } from '../../../shared/single-property-presenter';
 import {
-    DrawerOpenStateEnum,
     selectedUserSelectedFromMemberId,
-    selectIsConnectionOpen,
+    selectIsCreateConnectionOpen,
+    selectIsResourceConnectionsOpen,
+    selectIsSelfNotesOpen,
+    setCompositeIdForConnections,
+    setCompositeIdForSelfNotes,
     setFromResource,
     setToResource,
-    toggleBottomConnectionDrawer,
 } from '../../../shared/store';
 import { getOriginalTextItem } from '../../terms/term-detail.page';
 import { spatialFeatureApi } from '../store/spatial-feature.api';
@@ -38,7 +47,11 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
 
     const dispatch = useDispatch();
 
-    const isConnectionOpen: boolean = useSelector(selectIsConnectionOpen);
+    const isCreateConnectionOpen: boolean = useSelector(selectIsCreateConnectionOpen);
+
+    const isResourceConnectionsOpen: boolean = useSelector(selectIsResourceConnectionsOpen);
+
+    const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
 
     const selectedFromMemberId: string = useSelector(selectedUserSelectedFromMemberId);
 
@@ -77,21 +90,63 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
 
     const [lat, lng] = coordinates as unknown as PointTuple;
 
-    const handleConnectionButtonClick = () => {
-        const resourceConnectionCompositeIdentifier: ResourceCompositeIdentifier = {
-            id,
-            type: ResourceType.spatialFeature,
-        };
+    const resourceConnectionCompositeIdentifier: ResourceCompositeIdentifier = {
+        id,
+        type: ResourceType.spatialFeature,
+    };
 
-        if (!isConnectionOpen) {
+    const handleCreateConnectionButtonClick = () => {
+        console.log('connection button click');
+
+        if (isResourceConnectionsOpen || isResourceSelfNotesOpen) {
+            console.log('A drawer is open');
+
+            return;
+        }
+
+        if (!isCreateConnectionOpen) {
             dispatch(setFromResource(resourceConnectionCompositeIdentifier));
 
-            dispatch(toggleBottomConnectionDrawer(DrawerOpenStateEnum.expandedMid));
+            dispatch(toggleOpenDrawerLocation('bottom'));
+
+            dispatch(toggleDrawerExpansion('expandedMid'));
+
+            dispatch(setDrawerTitle('Create Connection'));
         } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
             dispatch(setToResource(resourceConnectionCompositeIdentifier));
 
-            dispatch(toggleBottomConnectionDrawer(DrawerOpenStateEnum.expandedLarge));
+            dispatch(toggleOpenDrawerLocation('bottom'));
+
+            dispatch(toggleDrawerExpansion('expandedLarge'));
         }
+    };
+
+    const handleListConnectionsButtonClick = () => {
+        if (isCreateConnectionOpen || isResourceConnectionsOpen || isResourceSelfNotesOpen) {
+            console.log('A drawer is open');
+
+            return;
+        }
+
+        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
+
+        dispatch(toggleOpenDrawerLocation('right'));
+
+        dispatch(setDrawerTitle(`Connections for ${ResourceType.spatialFeature}/${id}`));
+    };
+
+    const handleSelfNotesButtonClick = () => {
+        if (isCreateConnectionOpen || isResourceConnectionsOpen || isResourceSelfNotesOpen) {
+            console.log('A drawer is open');
+
+            return;
+        }
+
+        dispatch(setCompositeIdForSelfNotes(resourceConnectionCompositeIdentifier));
+
+        dispatch(toggleOpenDrawerLocation('bottom'));
+
+        dispatch(setDrawerTitle(`Notes for ${ResourceType.spatialFeature}/${id}`));
     };
 
     return (
@@ -125,28 +180,41 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
             </Grid>
             {shouldDisplayActionButtons ? (
                 <Grid item xs={12} container sx={{ justifyContent: 'flex-end' }}>
+                    <Box sx={{ pl: 1 }}>
+                        <Tooltip title="View Notes">
+                            <IconButton
+                                aria-label="navigate to notes"
+                                sx={{ ml: 0.5 }}
+                                onClick={() => handleSelfNotesButtonClick()}
+                            >
+                                <NoteIcon sx={{ fontSize: '20px' }} />
+                            </IconButton>
+                        </Tooltip>
+                    </Box>
                     {isAuthenticated ? (
-                        <Box sx={{ pl: 8 }}>
+                        <Box sx={{ pl: 1 }}>
                             <Tooltip title="Create Connection">
                                 <IconButton
-                                    onClick={() => handleConnectionButtonClick()}
+                                    onClick={() => handleCreateConnectionButtonClick()}
                                     aria-label="Create Connection"
                                     sx={{ ml: 0.5 }}
                                 >
-                                    <HubIcon sx={{ fontSize: '20px' }} />
+                                    <CreateConnectionIcon sx={{ fontSize: 20 }} />
                                 </IconButton>
                             </Tooltip>
                         </Box>
                     ) : null}
-                    {/* <Box sx={{ pl: 8 }}>
-                            <Tooltip title="View Connections">
-                                <Link to={`/spatialFeatures/${id}`}>
-                                    <IconButton aria-label="navigate to resource" sx={{ ml: 0.5 }}>
-                                        <HubIcon sx={{ fontSize: '20px' }} />
-                                    </IconButton>
-                                </Link>
-                            </Tooltip>
-                        </Box> */}
+                    <Box sx={{ pl: 1 }}>
+                        <Tooltip title="View Connections">
+                            <IconButton
+                                aria-label="view resource connections"
+                                sx={{ ml: 0.5 }}
+                                onClick={() => handleListConnectionsButtonClick()}
+                            >
+                                <HubIcon sx={{ fontSize: '20px' }} />
+                            </IconButton>
+                        </Tooltip>
+                    </Box>
                     <Box sx={{ pl: 1 }}>
                         <Tooltip title="View Full Record">
                             <Link to={`/spatialFeatures/${id}`}>

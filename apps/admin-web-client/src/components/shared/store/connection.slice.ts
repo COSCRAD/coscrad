@@ -3,27 +3,21 @@ import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../../store';
 
-export enum DrawerOpenStateEnum {
-    expandedSmall = 'expandedSmall',
-    expandedMid = 'expandedMid',
-    expandedLarge = 'expandedLarge',
-    closed = 'closed',
-}
+type ConnectionMembers = {
+    to: ResourceCompositeIdentifier | null;
+    from: ResourceCompositeIdentifier | null;
+};
 
 interface ConnectionSliceState {
-    drawerOpenStateFromSlice: DrawerOpenStateEnum;
-    connectionMembers: {
-        from: ResourceCompositeIdentifier;
-        to: ResourceCompositeIdentifier;
-    };
+    newConnectionMembers: ConnectionMembers | null;
+    compositeIdForConnections: ResourceCompositeIdentifier | null;
+    compositeIdForSelfNotes: ResourceCompositeIdentifier | null;
 }
 
 const initialState: ConnectionSliceState = {
-    drawerOpenStateFromSlice: DrawerOpenStateEnum.closed,
-    connectionMembers: {
-        from: null,
-        to: null,
-    },
+    newConnectionMembers: null,
+    compositeIdForConnections: null,
+    compositeIdForSelfNotes: null,
 };
 
 export const connectionSlice = createSlice({
@@ -31,33 +25,52 @@ export const connectionSlice = createSlice({
     initialState: initialState,
     reducers: {
         setFromResource: (state, action: PayloadAction<ResourceCompositeIdentifier>) => {
-            if (isNullOrUndefined(state.connectionMembers?.to))
-                state.connectionMembers.from = action.payload;
+            if (isNullOrUndefined(state.newConnectionMembers?.to))
+                state.newConnectionMembers = { from: action.payload, to: null };
+            else console.log('To member is not null');
         },
         setToResource: (state, action: PayloadAction<ResourceCompositeIdentifier>) => {
-            if (action.payload.id !== state.connectionMembers?.from?.id)
-                state.connectionMembers.to = action.payload;
+            if (action.payload.id !== state.newConnectionMembers?.from?.id)
+                state.newConnectionMembers.to = action.payload;
+            else console.log('Ids for from and to are the same');
         },
-        toggleBottomConnectionDrawer: (state, action: PayloadAction<DrawerOpenStateEnum>) => {
-            console.log('toggleBottomConnectionDrawer');
+        setCompositeIdForConnections: (
+            state,
+            action: PayloadAction<ResourceCompositeIdentifier>
+        ) => {
+            state.compositeIdForConnections = action.payload;
+        },
+        setCompositeIdForSelfNotes: (state, action: PayloadAction<ResourceCompositeIdentifier>) => {
+            state.compositeIdForSelfNotes = action.payload;
+        },
+        closeConnections: (state) => {
+            state.newConnectionMembers = null;
 
-            console.log({ drawerAction: action.payload });
+            state.compositeIdForConnections = null;
 
-            state.drawerOpenStateFromSlice = action.payload;
-
-            if (state.drawerOpenStateFromSlice === DrawerOpenStateEnum.closed) {
-                state.connectionMembers.from = null;
-
-                state.connectionMembers.to = null;
-            }
+            state.compositeIdForSelfNotes = null;
         },
     },
 });
 
-// export const { selectConnectionState } = connectionSlice.selectors;
+export const selectIsCreateConnectionOpen = (state: RootState): boolean => {
+    if (!isNullOrUndefined(state.connectionSlice?.newConnectionMembers)) {
+        return true;
+    } else {
+        return false;
+    }
+};
 
-export const selectIsConnectionOpen = (state: RootState): boolean => {
-    if (!isNullOrUndefined(state.connectionSlice?.connectionMembers?.from)) {
+export const selectIsResourceConnectionsOpen = (state: RootState): boolean => {
+    if (!isNullOrUndefined(state.connectionSlice?.compositeIdForConnections)) {
+        return true;
+    } else {
+        return false;
+    }
+};
+
+export const selectIsSelfNotesOpen = (state: RootState): boolean => {
+    if (!isNullOrUndefined(state.connectionSlice?.compositeIdForSelfNotes)) {
         return true;
     } else {
         return false;
@@ -65,7 +78,12 @@ export const selectIsConnectionOpen = (state: RootState): boolean => {
 };
 
 export const selectedUserSelectedFromMemberId = (state: RootState): string =>
-    state.connectionSlice?.connectionMembers?.from?.id;
+    state.connectionSlice?.newConnectionMembers?.from?.id;
 
-export const { setFromResource, setToResource, toggleBottomConnectionDrawer } =
-    connectionSlice.actions;
+export const {
+    setFromResource,
+    setToResource,
+    setCompositeIdForConnections,
+    setCompositeIdForSelfNotes,
+    closeConnections,
+} = connectionSlice.actions;

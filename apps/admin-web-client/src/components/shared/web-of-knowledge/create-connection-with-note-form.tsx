@@ -12,7 +12,6 @@ import { useDispatch } from 'react-redux';
 import { useFetchIdQuery } from '../../id-generation/store';
 import { LanguageSelect } from '../language-select';
 import { SinglePropertyPresenter } from '../single-property-presenter';
-import { DrawerOpenStateEnum, toggleBottomConnectionDrawer } from '../store';
 import { useExecuteEdgeConnectionCommandMutation } from './web-of-knowledge.api';
 
 interface CreateConnectionFormProps {
@@ -65,7 +64,7 @@ export const CreateConnectionWithNoteForm = ({
     const handleClose = () => {
         console.log('close form');
 
-        dispatch(toggleBottomConnectionDrawer(DrawerOpenStateEnum.closed));
+        // dispatch(toggleDrawerState(DrawerOpenStateEnum.closed));
     };
 
     const handleSubmit = (event) => {
