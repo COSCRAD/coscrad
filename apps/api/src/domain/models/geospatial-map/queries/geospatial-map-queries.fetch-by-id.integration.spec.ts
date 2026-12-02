@@ -111,7 +111,42 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
 
         describe(`when the geospatial map is public`, () => {
             describe(`when there is a geospatial map with the given ID`, () => {
-                it.todo('should find it');
+                beforeEach(async () => {
+                    await geospatialMapQueryRepository.create(publishedMap);
+                });
+                it('should find it', async () => {
+                    const endpoint = buildDetailEndpoint(publishedMap.id);
+
+                    const res = await request(app.getHttpServer()).get(endpoint);
+
+                    expect(res.status).toBe(HttpStatusCode.ok);
+                });
+            });
+
+            describe(`when the geospatial map is unpublished`, () => {
+                describe(`when searching for a unpublished geospatial map`, () => {
+                    beforeEach(async () => {
+                        await geospatialMapQueryRepository.create(unpublishedMap);
+                    });
+
+                    it(`should return not found`, async () => {
+                        const endpoint = buildDetailEndpoint(unpublishedMap.id);
+
+                        const res = await request(app.getHttpServer()).get(endpoint);
+
+                        expect(res.status).toBe(HttpStatusCode.notFound);
+                    });
+                });
+            });
+
+            describe(`when the geospatial map does not exist`, () => {
+                it(`should return not found`, async () => {
+                    const res = await request(app.getHttpServer()).get(
+                        buildDetailEndpoint(buildDummyUuid(404))
+                    );
+
+                    expect(res.status).toBe(HttpStatusCode.notFound);
+                });
             });
         });
     });
@@ -164,6 +199,16 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
                     const endpoint = buildDetailEndpoint(unpublishedMap.id);
 
                     const res = await request(app.getHttpServer()).get(endpoint);
+
+                    expect(res.status).toBe(HttpStatusCode.notFound);
+                });
+            });
+
+            describe(`when the geospatial map does not exist`, () => {
+                it(`should return not found`, async () => {
+                    const res = await request(app.getHttpServer()).get(
+                        buildDetailEndpoint(buildDummyUuid(404))
+                    );
 
                     expect(res.status).toBe(HttpStatusCode.notFound);
                 });
