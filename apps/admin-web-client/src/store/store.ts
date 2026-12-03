@@ -13,7 +13,7 @@ import { contributorApi } from '../components/shared/contributors/store/contribu
 import { drawerSlice } from '../components/shared/drawers/store/drawer.slice';
 import { connectionSlice } from '../components/shared/store/connection.slice';
 import { feedbackSlice } from '../components/shared/store/feedback.slice';
-import { webOfKnowledgeApi } from '../components/shared/web-of-knowledge/web-of-knowledge.api';
+import { webOfKnowledgeApi } from '../components/shared/web-of-knowledge/store';
 import { baseApi } from './api';
 
 const rootReducer = combineReducers({

@@ -9,9 +9,11 @@ import {
 } from '@coscrad/api-interfaces';
 import { RootState } from '../../../../store';
 import { baseApi } from '../../../../store/api';
+import { acquireIdApi } from '../../../id-generation/store';
 import { addFeedbackCommand, clearFeedbackState, FeedbackCommand } from '../../../shared/store';
 import { UserIndexQueryOptionsStateTBA } from '../../../shared/store/user-index-query-options-factory.slice';
 import { ApiCommandFsa } from '../../../shared/types';
+import { NotePayload } from '../../../shared/web-of-knowledge';
 import { triggerAlertWithError } from '../../../utils/trigger-alert-with-error';
 
 export type AggregateId = string;
@@ -60,14 +62,6 @@ const buildTempContributionSummaryForCache = (
             day: 4,
         },
     };
-};
-
-type NotePayload = {
-    aggregateCompositeIdentifier: AggregateCompositeIdentifier;
-    resourceCompositeIdentifier: AggregateCompositeIdentifier;
-    text: string;
-    languageCode: LanguageCode;
-    resourceContext: { type: string };
 };
 
 export const termApi = baseApi.injectEndpoints({
@@ -236,6 +230,8 @@ export const termApi = baseApi.injectEndpoints({
                             );
                         }
                     }
+
+                    dispatch(acquireIdApi.util.invalidateTags(['ids']));
                 } catch (error) {
                     const state = getState() as RootState;
 

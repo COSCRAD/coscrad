@@ -10,9 +10,11 @@ import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useFetchIdQuery } from '../../id-generation/store';
+import { toggleOpenDrawerLocation } from '../drawers/store';
 import { LanguageSelect } from '../language-select';
 import { SinglePropertyPresenter } from '../single-property-presenter';
-import { useExecuteEdgeConnectionCommandMutation } from './web-of-knowledge.api';
+import { closeConnections } from '../store';
+import { useExecuteEdgeConnectionCommandMutation } from './store/web-of-knowledge.api';
 
 interface CreateConnectionFormProps {
     from: ResourceCompositeIdentifier;
@@ -64,7 +66,9 @@ export const CreateConnectionWithNoteForm = ({
     const handleClose = () => {
         console.log('close form');
 
-        // dispatch(toggleDrawerState(DrawerOpenStateEnum.closed));
+        dispatch(toggleOpenDrawerLocation(null));
+
+        dispatch(closeConnections());
     };
 
     const handleSubmit = (event) => {

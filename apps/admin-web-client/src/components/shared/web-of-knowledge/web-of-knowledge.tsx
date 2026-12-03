@@ -3,9 +3,9 @@ import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import { FormControlLabel, FormGroup, Stack, Switch, Tooltip, Typography } from '@mui/material';
 import { useState } from 'react';
 import { PageContentLayout } from '../page-content-layout';
+import { useFetchConnectionsQuery } from './store/web-of-knowledge.api';
 import { WebOfKnowledgeListNotePresenter } from './web-of-knowledge-list-note-presenter';
 import { WebOfKnowledgeVisual } from './web-of-knowledge-visual';
-import { useFetchConnectionsQuery } from './web-of-knowledge.api';
 
 export const WebOfKnowledge = (): JSX.Element => {
     const [showVisualWeb, setShowVisualWeb] = useState<boolean>(true);

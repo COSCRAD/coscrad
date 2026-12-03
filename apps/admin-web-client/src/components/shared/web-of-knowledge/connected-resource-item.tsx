@@ -29,7 +29,7 @@ export const ConnectedResourceItem = ({
     const originalTextItem = findOriginalMultilingualTextItem(text);
 
     const connectedResourceCompositeIdentifier =
-        from.resource === compositeIdForConnections ? to : from;
+        from.resource.id === compositeIdForConnections.id ? to : from;
 
     const {
         resource: { id, type },

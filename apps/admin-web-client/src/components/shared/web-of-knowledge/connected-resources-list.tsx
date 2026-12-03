@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { compositeIdentifierMatches } from '../../utils/composite-identifiers-match';
 import { ConnectedResourceItem } from './connected-resource-item';
-import { webOfKnowledgeApi } from './web-of-knowledge.api';
+import { webOfKnowledgeApi } from './store/web-of-knowledge.api';
 
 export const ConnectedResourcesList = (): JSX.Element => {
     const { compositeIdForConnections: resourceCompositeIdentifier } = useSelector(

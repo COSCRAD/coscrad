@@ -4,7 +4,6 @@ import {
     INoteViewModel,
     ResourceCompositeIdentifier,
 } from '@coscrad/api-interfaces';
-import { isNonEmptyObject } from '@coscrad/validation-constraints';
 import { Box, Stack, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../store';
@@ -40,14 +39,16 @@ export const SelfNotesList = (): JSX.Element => {
     const selfNotes = data.entities.filter(
         ({ connectedResources, connectionType }: INoteViewModel) =>
             connectionType === EdgeConnectionType.self &&
-            [connectedResources.from?.resource].some(
+            [connectedResources.self?.resource].some(
                 (compositeIdentifier: ResourceCompositeIdentifier) =>
                     isTargetCompositeIdentifier(compositeIdentifier)
             )
     );
 
+    console.log({ selfnoew: selfNotes });
+
     return (
-        <Stack sx={{ marginTop: '20px' }}>
+        <Stack>
             <Box sx={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                 {isAuthenticated ? (
                     <PresentFormWithOptionalGeneratedId
@@ -61,7 +62,7 @@ export const SelfNotesList = (): JSX.Element => {
                 ) : null}
             </Box>
             <Typography variant="h5">Notes about {resourceCompositeIdentifier.type}:</Typography>
-            {isNonEmptyObject(selfNotes) ? (
+            {selfNotes.length > 0 ? (
                 selfNotes.map((note) => <LegacySelfNote key={`note-${note.id}`} note={note} />)
             ) : (
                 <Typography variant="body1">There are no notes to display</Typography>

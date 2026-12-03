@@ -56,7 +56,7 @@ export const feedbackSlice = createSlice({
                 state.feedbackCommands.push(action.payload);
             }
         },
-        clearFeedbackState: (state) => {
+        clearFeedbackState: () => {
             return initialState;
         },
     },

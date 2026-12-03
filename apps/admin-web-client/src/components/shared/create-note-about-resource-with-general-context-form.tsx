@@ -2,8 +2,8 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { AggregateType, LanguageCode, ResourceType } from '@coscrad/api-interfaces';
 import { Box, Button, Stack, TextField } from '@mui/material';
 import { useState } from 'react';
-import { useExecuteTermCommandMutation } from '../resources/terms/store';
 import { LanguageSelect } from './language-select';
+import { useExecuteEdgeConnectionCommandMutation } from './web-of-knowledge';
 
 interface CreateNoteAboutResourceFormProps {
     context: {
@@ -26,8 +26,10 @@ export const CreateNoteAboutResourceWithGeneralContextForm = ({
 
     const [languageCode, setLanguageCode] = useState<LanguageCode>();
 
-    const [executeTermCommand, { isLoading: isRequestInProgress, error: commandError }] =
-        useExecuteTermCommandMutation();
+    const [
+        executeCreateConnectionCommand,
+        { isLoading: isRequestInProgress, isError: isCommandError },
+    ] = useExecuteEdgeConnectionCommandMutation();
 
     const { isAuthenticated } = useAuth0();
 
@@ -37,22 +39,7 @@ export const CreateNoteAboutResourceWithGeneralContextForm = ({
         return <div>Processing Command Request...</div>;
     }
 
-    if (commandError) {
-        if ('status' in commandError) {
-            // you can access all properties of `FetchBaseQueryError` here
-            const errMsg =
-                'error' in commandError ? commandError.error : JSON.stringify(commandError.data);
-
-            return (
-                <div>
-                    <div>An error with the command request has occurred:</div>
-                    <div>{errMsg}</div>
-                </div>
-            );
-        }
-        // you can access all properties of `SerializedError` here
-        return <div>Command Error: {commandError.message}</div>;
-    }
+    if (isCommandError) return <div>Error Processing Command Request.</div>;
 
     const isDisabled = text.length === 0 || !Object.values(LanguageCode).includes(languageCode);
 
@@ -67,7 +54,7 @@ export const CreateNoteAboutResourceWithGeneralContextForm = ({
             `generatedId: ${generatedId}`
         );
 
-        executeTermCommand({
+        executeCreateConnectionCommand({
             commandFsa: {
                 type: 'CREATE_NOTE_ABOUT_RESOURCE',
                 payload: {
@@ -85,6 +72,20 @@ export const CreateNoteAboutResourceWithGeneralContextForm = ({
                 },
             },
         });
+
+        setTimeout(() => {
+            executeCreateConnectionCommand({
+                commandFsa: {
+                    type: 'PUBLISH_EDGE',
+                    payload: {
+                        aggregateCompositeIdentifier: {
+                            type: AggregateType.note,
+                            id: generatedId,
+                        },
+                    },
+                },
+            });
+        }, 600);
 
         onClose();
     };

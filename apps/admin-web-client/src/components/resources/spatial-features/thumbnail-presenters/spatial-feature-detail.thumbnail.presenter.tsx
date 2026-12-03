@@ -95,7 +95,9 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
         type: ResourceType.spatialFeature,
     };
 
-    const handleCreateConnectionButtonClick = () => {
+    const handleCreateConnectionButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+
         console.log('connection button click');
 
         if (isResourceConnectionsOpen || isResourceSelfNotesOpen) {
@@ -121,7 +123,9 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
         }
     };
 
-    const handleListConnectionsButtonClick = () => {
+    const handleListConnectionsButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+
         if (isCreateConnectionOpen || isResourceConnectionsOpen || isResourceSelfNotesOpen) {
             console.log('A drawer is open');
 
@@ -135,7 +139,9 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
         dispatch(setDrawerTitle(`Connections for ${ResourceType.spatialFeature}/${id}`));
     };
 
-    const handleSelfNotesButtonClick = () => {
+    const handleSelfNotesButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+
         if (isCreateConnectionOpen || isResourceConnectionsOpen || isResourceSelfNotesOpen) {
             console.log('A drawer is open');
 
@@ -187,7 +193,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                             <IconButton
                                 aria-label="navigate to notes"
                                 sx={{ ml: 0.5 }}
-                                onClick={() => handleSelfNotesButtonClick()}
+                                onClick={handleSelfNotesButtonClick}
                             >
                                 <NoteIcon sx={{ fontSize: '20px' }} />
                             </IconButton>
@@ -197,7 +203,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                         <Box sx={{ pl: 1 }}>
                             <Tooltip title="Create Connection">
                                 <IconButton
-                                    onClick={() => handleCreateConnectionButtonClick()}
+                                    onClick={handleCreateConnectionButtonClick}
                                     aria-label="Create Connection"
                                     sx={{ ml: 0.5 }}
                                 >
@@ -211,7 +217,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                             <IconButton
                                 aria-label="view resource connections"
                                 sx={{ ml: 0.5 }}
-                                onClick={() => handleListConnectionsButtonClick()}
+                                onClick={handleListConnectionsButtonClick}
                             >
                                 <HubIcon sx={{ fontSize: '20px' }} />
                             </IconButton>
