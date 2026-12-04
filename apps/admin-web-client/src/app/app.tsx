@@ -12,6 +12,7 @@ import { TermContainer } from '../components/resources/terms/term-container';
 import { TermIndexPage } from '../components/resources/terms/term-index.page';
 import { VocabularyListDetail } from '../components/resources/vocabulary-lists/vocabulary-list-detail.page';
 import { VocabularyListsIndex } from '../components/resources/vocabulary-lists/vocabulary-list-index.page';
+import { ContributorDetailPage } from '../components/shared/contributors/contributor-detail.page';
 import { ContributorIndexPage } from '../components/shared/contributors/contributor-index.page';
 import { BottomDrawer } from '../components/shared/drawers/bottom-drawer';
 import { RightSideDrawer } from '../components/shared/drawers/right-side-drawer';
@@ -55,6 +56,7 @@ export function App() {
                     />
                     <Route path="/webOfKnowledge/" element={<WebOfKnowledge />} />
                     <Route path="/contributors/" element={<ContributorIndexPage />} />
+                    <Route path="/contributors/:id" element={<ContributorDetailPage />} />
                 </Routes>
 
                 <Footer />

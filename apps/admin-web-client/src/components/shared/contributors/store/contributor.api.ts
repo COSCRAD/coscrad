@@ -31,7 +31,15 @@ export const contributorApi = baseApi.injectEndpoints({
                     : [{ type: 'contributors', id: 'LIST' }],
             keepUnusedDataFor: 300,
         }),
+        fetchContributorsById: builder.query<ICoscradContributorViewModel, string>({
+            query: (id: string) => `contributors/${id}`,
+            providesTags: (result, error, id) => {
+                const tag = { type: 'contributors', id } as const;
+
+                return [tag];
+            },
+        }),
     }),
 });
 
-export const { useFetchContributorsQuery } = contributorApi;
+export const { useFetchContributorsQuery, useFetchContributorsByIdQuery } = contributorApi;
