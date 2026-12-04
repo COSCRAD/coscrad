@@ -1,4 +1,5 @@
 import {
+    EdgeConnectionType,
     IDetailQueryResult,
     INoteViewModel,
     ResourceType,
@@ -43,6 +44,11 @@ const getResourceColour = (type: ResourceType): string => {
     return nodeColorByResourceType[type] ?? DEFAULT_COLOUR;
 };
 
+interface ResourceRef {
+    id: string;
+    type: ResourceType;
+}
+
 interface MyCustomNode {
     id: string;
     type: ResourceType;
@@ -56,6 +62,23 @@ interface MyCustomLink {
     target: string;
     note: string;
 }
+
+const getUniqueResources = (notes: INoteViewModel[]): ResourceRef[] => {
+    // Collect all non-undefined resources from self, to, and from across all notes
+    const allResources = notes.flatMap((note) => {
+        const { self, to, from } = note.connectedResources;
+        return [self?.resource, to?.resource, from?.resource].filter(
+            (res): res is NonNullable<typeof res> => Boolean(res?.id)
+        );
+    });
+
+    // Deduplicate by resource.id
+    return Array.from(
+        new Map(
+            allResources.map((res) => [res.id, { id: res.id, type: res.type as ResourceType }])
+        ).values()
+    );
+};
 
 type StrictNode = NodeObject & MyCustomNode;
 
@@ -90,26 +113,21 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
 
     // Check for Unique Resources/Nodes
     const dataForGraph = useMemo(() => {
-        return connections
+        const uniqueResources = getUniqueResources(connections);
+
+        const nodes: StrictNode[] = uniqueResources.map(({ id, type }) => ({
+            id: id,
+            type: type as ResourceType,
+            val: 5,
+            color: getResourceColour(type),
+        }));
+
+        const links: StrictLink[] = connections
+            .filter(({ connectionType }) => connectionType === EdgeConnectionType.dual)
             .map(({ text, connectedResources }) => {
                 const fromResource = connectedResources.from;
 
                 const toResource = connectedResources.to;
-
-                const connectionNodes: StrictNode[] = [
-                    {
-                        id: fromResource.resource.id,
-                        type: fromResource.resource.type as ResourceType,
-                        val: 5,
-                        color: getResourceColour(fromResource.resource.type as ResourceType),
-                    },
-                    {
-                        id: toResource.resource.id,
-                        type: toResource.resource.type as ResourceType,
-                        val: 5,
-                        color: getResourceColour(toResource.resource.type as ResourceType),
-                    },
-                ];
 
                 const connectionLinks: StrictLink[] = [
                     {
@@ -120,19 +138,19 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
                 ];
 
                 return {
-                    connectionNodes: connectionNodes,
-                    connectionLinks: connectionLinks,
+                    connectionLinks,
                 };
             })
-            .reduce<StrictGraphData>(
-                (connectionData, { connectionNodes, connectionLinks }) => {
-                    connectionData.nodes.push(...connectionNodes);
-                    connectionData.links.push(...connectionLinks);
+            .reduce<StrictLink[]>((connectionData, { connectionLinks }) => {
+                connectionData.push(...connectionLinks);
 
-                    return connectionData;
-                },
-                { nodes: [], links: [] }
-            );
+                return connectionData;
+            }, []);
+
+        return {
+            nodes: nodes,
+            links: links,
+        } as StrictGraphData;
     }, [connections]);
 
     const createNodeObject = useCallback(
@@ -353,6 +371,7 @@ export const WebOfKnowledgeVisual = ({ connections }: WebOfKnowledgeVisualProps)
                 graphData={dataForGraph}
                 width={dimensions.width}
                 height={dimensions.height}
+                backgroundColor="#fffcf6"
                 // --- Node Customization ---
                 nodeLabel="name" // Key from data to show on hover tooltip
                 nodeColor="color"
