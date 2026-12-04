@@ -7,12 +7,8 @@ import { Environment } from '../../../../../../app/config/constants/environment'
 import buildMockConfigService from '../../../../../../app/config/__tests__/utilities/buildMockConfigService';
 import { SpatialFeatureModule } from '../../../../../../app/domain-modules/spatial-feature.module';
 import { ConsoleCoscradCliLogger } from '../../../../../../coscrad-cli/logging';
-import {
-    MultilingualText,
-    MultilingualTextItem,
-} from '../../../../../../domain/common/entities/multilingual-text';
+import { MultilingualTextItem } from '../../../../../../domain/common/entities/multilingual-text';
 import { CoscradNLPModule } from '../../../../../../lib/nlp';
-import { NotFound } from '../../../../../../lib/types/not-found';
 import { ArangoConnectionProvider } from '../../../../../../persistence/database/arango-connection.provider';
 import { ArangoDatabaseProvider } from '../../../../../../persistence/database/database.provider';
 import { PersistenceModule } from '../../../../../../persistence/persistence.module';
@@ -154,20 +150,6 @@ describe(`SpatialFeatureNameTranslatedEventHandler.handle`, () => {
                 languageCode: translationLanguageCode,
                 role: MultilingualTextItemRole.freeTranslation,
             });
-
-            const updatedName = new MultilingualText(updatedView.name);
-            // TODO do we need this extra check?
-            const translationItem = updatedName.getTranslation(
-                translatedEvent.payload.translationItem.languageCode
-            );
-
-            expect(translationItem).not.toBe(NotFound);
-
-            const { text, languageCode } = translationItem as MultilingualTextItem;
-
-            expect(text).toBe(translatedEvent.payload.translationItem.text);
-
-            expect(languageCode).toBe(translatedEvent.payload.translationItem.languageCode);
         });
     });
 });
