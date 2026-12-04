@@ -7,12 +7,8 @@ import { Environment } from '../../../../../../app/config/constants/environment'
 import buildMockConfigService from '../../../../../../app/config/__tests__/utilities/buildMockConfigService';
 import { SpatialFeatureModule } from '../../../../../../app/domain-modules/spatial-feature.module';
 import { ConsoleCoscradCliLogger } from '../../../../../../coscrad-cli/logging';
-import {
-    MultilingualText,
-    MultilingualTextItem,
-} from '../../../../../../domain/common/entities/multilingual-text';
+import { MultilingualTextItem } from '../../../../../../domain/common/entities/multilingual-text';
 import { CoscradNLPModule } from '../../../../../../lib/nlp';
-import { NotFound } from '../../../../../../lib/types/not-found';
 import { ArangoConnectionProvider } from '../../../../../../persistence/database/arango-connection.provider';
 import { ArangoDatabaseProvider } from '../../../../../../persistence/database/database.provider';
 import { PersistenceModule } from '../../../../../../persistence/persistence.module';
@@ -37,32 +33,38 @@ const translationLanguageCode = LanguageCode.Chilcotin;
 
 const originalLanguageCode = LanguageCode.English;
 
-const pointCreated = new TestEventStream().andThen<PointCreated>({
-    type: 'POINT_CREATED',
-    payload: {
-        aggregateCompositeIdentifier: { id: spatialFeatureId },
-        name: {
-            text: spatialFeatureName,
-            languageCode: originalLanguageCode,
-        },
-        description: 'description of point',
-        geometricFeature: {
-            coordinates: PointCoordinates.fromTuple([52.1322203, -122.145229]),
+const pointCreated = new TestEventStream().andThen<PointCreated>(
+    {
+        type: 'POINT_CREATED',
+        payload: {
+            aggregateCompositeIdentifier: { id: spatialFeatureId },
+            name: {
+                text: spatialFeatureName,
+                languageCode: originalLanguageCode,
+            },
+            description: 'description of point',
+            geometricFeature: {
+                coordinates: PointCoordinates.fromTuple([52.1322203, -122.145229]),
+            },
         },
     },
-});
+    PointCreated
+);
 
-const nameTranslated = pointCreated.andThen<SpatialFeatureNameTranslated>({
-    type: 'SPATIAL_FEATURE_NAME_TRANSLATED',
-    payload: {
-        aggregateCompositeIdentifier: { id: spatialFeatureId },
-        translationItem: {
-            text: spatialFeatureNameTranslated,
-            languageCode: translationLanguageCode,
-            role: MultilingualTextItemRole.freeTranslation,
+const nameTranslated = pointCreated.andThen<SpatialFeatureNameTranslated>(
+    {
+        type: 'SPATIAL_FEATURE_NAME_TRANSLATED',
+        payload: {
+            aggregateCompositeIdentifier: { id: spatialFeatureId },
+            translationItem: {
+                text: spatialFeatureNameTranslated,
+                languageCode: translationLanguageCode,
+                role: MultilingualTextItemRole.freeTranslation,
+            },
         },
     },
-});
+    SpatialFeatureNameTranslated
+);
 
 const [creationEvent, translatedEvent] = nameTranslated.as({
     type: AggregateType.spatialFeature,
@@ -148,20 +150,6 @@ describe(`SpatialFeatureNameTranslatedEventHandler.handle`, () => {
                 languageCode: translationLanguageCode,
                 role: MultilingualTextItemRole.freeTranslation,
             });
-
-            const updatedName = new MultilingualText(updatedView.name);
-
-            const translationItem = updatedName.getTranslation(
-                translatedEvent.payload.translationItem.languageCode
-            );
-
-            expect(translationItem).not.toBe(NotFound);
-
-            const { text, languageCode } = translationItem as MultilingualTextItem;
-
-            expect(text).toBe(translatedEvent.payload.translationItem.text);
-
-            expect(languageCode).toBe(translatedEvent.payload.translationItem.languageCode);
         });
     });
 });
