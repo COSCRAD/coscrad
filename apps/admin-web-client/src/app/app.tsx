@@ -14,7 +14,7 @@ import { VocabularyListDetail } from '../components/resources/vocabulary-lists/v
 import { VocabularyListsIndex } from '../components/resources/vocabulary-lists/vocabulary-list-index.page';
 import { ContributorDetailPage } from '../components/shared/contributors/contributor-detail.page';
 import { ContributorIndexPage } from '../components/shared/contributors/contributor-index.page';
-import { BottomDrawer } from '../components/shared/drawers/bottom-drawer';
+import { BottomDrawer } from '../components/shared/drawers';
 import { RightSideDrawer } from '../components/shared/drawers/right-side-drawer';
 import { FeedbackSnackbar } from '../components/shared/feedback-snackbar/feedback-snackbar';
 import { WebOfKnowledge } from '../components/shared/web-of-knowledge';

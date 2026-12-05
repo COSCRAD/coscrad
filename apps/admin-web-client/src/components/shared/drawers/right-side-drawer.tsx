@@ -51,7 +51,7 @@ export const RightSideDrawer = () => {
         <Drawer
             PaperProps={{
                 sx: {
-                    maxWidth: '30vw',
+                    minWidth: '25em',
                     margin: 'auto',
                     p: 1,
                 },

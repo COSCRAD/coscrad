@@ -9,6 +9,7 @@ type MarkerPresenter = ({
     position,
     selectedSpatialFeatureId,
     setSelectedSpatialFeatureId,
+    isInteractingWithPopup,
 }: {
     markerId: string;
     spatialFeature?: ISpatialFeatureViewModel;
@@ -17,6 +18,7 @@ type MarkerPresenter = ({
     position?: L.LatLng;
     selectedSpatialFeatureId?: string;
     setSelectedSpatialFeatureId?: (id: string) => void;
+    isInteractingWithPopup?: React.MutableRefObject<boolean>;
 }) => JSX.Element;
 
 type CoscradMapMarkerProps = {
@@ -28,6 +30,7 @@ type CoscradMapMarkerProps = {
     markerPresenter: MarkerPresenter;
     selectedSpatialFeatureId?: string;
     setSelectedSpatialFeatureId?: (id: string) => void;
+    isInteractingWithPopup?: React.MutableRefObject<boolean>;
 };
 
 export const CoscradMapMarkerPresenter = ({
@@ -39,6 +42,7 @@ export const CoscradMapMarkerPresenter = ({
     markerPresenter: MarkerPresenter,
     selectedSpatialFeatureId,
     setSelectedSpatialFeatureId,
+    isInteractingWithPopup,
 }: CoscradMapMarkerProps): JSX.Element => {
     return (
         <MarkerPresenter
@@ -49,6 +53,7 @@ export const CoscradMapMarkerPresenter = ({
             handleCancelNewPointMarker={handleCancelNewPointMarker}
             selectedSpatialFeatureId={selectedSpatialFeatureId}
             setSelectedSpatialFeatureId={setSelectedSpatialFeatureId}
+            isInteractingWithPopup={isInteractingWithPopup}
         />
     );
 };

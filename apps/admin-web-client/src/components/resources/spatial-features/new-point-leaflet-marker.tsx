@@ -13,6 +13,7 @@ type NewPointLeafletMarkerProps = {
     position?: L.LatLng;
     handleCancelNewPointMarker?: (id) => void;
     setSelectedSpatialFeatureId?: (id: string) => void;
+    isInteractingWithPopup: React.MutableRefObject<boolean>;
 };
 
 export const NewPointLeafletMarker = ({
@@ -20,38 +21,46 @@ export const NewPointLeafletMarker = ({
     position,
     handleCancelNewPointMarker,
     setSelectedSpatialFeatureId,
+    isInteractingWithPopup,
 }: NewPointLeafletMarkerProps): JSX.Element => {
     const elRef = useRef(null);
 
+    const popupContentRef = useRef(null);
+
     const actionLabel = 'ADD NEW PLACE';
 
-    // Temp Fake var
-    const [openRightSidePanel] = useState(null);
-
-    const openSidePanel = () => {
-        console.log('open the side panel');
-
-        openRightSidePanel(
-            actionLabel,
-            <CreatePointForm
-                coordinates={position}
-                setSelectedSpatialFeatureId={setSelectedSpatialFeatureId}
-            />
-        );
-    };
+    const [isFormOpen, setIsFormOpen] = useState(false);
 
     useEffect(() => {
         if (elRef.current) {
             elRef.current.openPopup();
         }
+
+        if (popupContentRef.current) {
+            L.DomEvent.disableClickPropagation(popupContentRef.current);
+        }
     }, []);
 
     if (isNullOrUndefined(position)) return null;
 
+    const handleAddNewPlacePointButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+
+        console.log('add new place click');
+    };
+
+    const toggleForm = () => {
+        if (isFormOpen) {
+            setIsFormOpen(false);
+        } else {
+            setIsFormOpen(true);
+        }
+    };
+
     return (
         <ReactLeafletMarker
             ref={elRef}
-            key={markerId}
+            key={'new-spatial-feature-marker'}
             position={position}
             eventHandlers={{
                 add: (e) => {
@@ -71,6 +80,7 @@ export const NewPointLeafletMarker = ({
             }}
         >
             <CoscradLeafletPopup
+                closeOnClick={false}
                 eventHandlers={{
                     remove: (e) => {
                         const mouseEvent = e as any;
@@ -83,7 +93,18 @@ export const NewPointLeafletMarker = ({
                     },
                 }}
             >
-                <Box>
+                <Box
+                    onPointerDownCapture={() => {
+                        isInteractingWithPopup.current = true;
+                    }}
+                    onMouseDownCapture={() => {
+                        isInteractingWithPopup.current = true;
+
+                        // setTimeout(() => {
+                        //     isInteractingWithPopup.current = false;
+                        // }, 0);
+                    }}
+                >
                     <Typography variant="h5">Dropped Pin</Typography>
                     <SinglePropertyPresenter display="Latitude" value={position.lat} />
                     <SinglePropertyPresenter display="Longitude" value={position.lng} />
@@ -95,13 +116,15 @@ export const NewPointLeafletMarker = ({
                             width: '100%',
                         }}
                     >
-                        <Button
-                            onClick={() => {
-                                openSidePanel();
-                            }}
-                        >
-                            {actionLabel}
-                        </Button>
+                        {!isFormOpen ? (
+                            <Button onClick={toggleForm}>{actionLabel}</Button>
+                        ) : (
+                            <CreatePointForm
+                                coordinates={position}
+                                setSelectedSpatialFeatureId={setSelectedSpatialFeatureId}
+                                setIsFormOpen={setIsFormOpen}
+                            />
+                        )}
                     </Box>
                 </Box>
             </CoscradLeafletPopup>

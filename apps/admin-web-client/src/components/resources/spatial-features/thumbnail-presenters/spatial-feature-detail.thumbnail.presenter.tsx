@@ -98,7 +98,11 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
     const handleCreateConnectionButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
 
-        console.log('connection button click');
+        console.log('handleCreateConnectionButtonClick of spatialthumb', {
+            isCreateConnectionOpen,
+        });
+
+        console.log({ selectedFromMemberId });
 
         if (isResourceConnectionsOpen || isResourceSelfNotesOpen) {
             console.log('A drawer is open');
@@ -107,19 +111,21 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
         }
 
         if (!isCreateConnectionOpen) {
-            dispatch(setFromResource(resourceConnectionCompositeIdentifier));
+            console.log('handleCreateConnectionButtonClick - isCreateConnectionOpen is false');
 
             dispatch(toggleOpenDrawerLocation('bottom'));
 
             dispatch(toggleDrawerExpansion('expandedMid'));
 
             dispatch(setDrawerTitle('Create Connection'));
-        } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
-            dispatch(setToResource(resourceConnectionCompositeIdentifier));
 
+            dispatch(setFromResource(resourceConnectionCompositeIdentifier));
+        } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
             dispatch(toggleOpenDrawerLocation('bottom'));
 
             dispatch(toggleDrawerExpansion('expandedLarge'));
+
+            dispatch(setToResource(resourceConnectionCompositeIdentifier));
         }
     };
 
@@ -132,11 +138,11 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
             return;
         }
 
-        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
-
         dispatch(toggleOpenDrawerLocation('right'));
 
         dispatch(setDrawerTitle(`Connections for ${ResourceType.spatialFeature}/${id}`));
+
+        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
     };
 
     const handleSelfNotesButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -148,13 +154,13 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
             return;
         }
 
-        dispatch(setCompositeIdForSelfNotes(resourceConnectionCompositeIdentifier));
-
         dispatch(toggleOpenDrawerLocation('bottom'));
 
         dispatch(toggleDrawerExpansion('expandedMid'));
 
         dispatch(setDrawerTitle(`Notes for ${ResourceType.spatialFeature}/${id}`));
+
+        dispatch(setCompositeIdForSelfNotes(resourceConnectionCompositeIdentifier));
     };
 
     return (

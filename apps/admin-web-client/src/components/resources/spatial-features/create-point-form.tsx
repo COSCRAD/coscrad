@@ -12,6 +12,7 @@ import { useExecuteSpatialFeatureCommandMutation } from './store/spatial-feature
 interface CreatePointFormProps {
     coordinates: LatLng;
     setSelectedSpatialFeatureId?: (id: string) => void;
+    setIsFormOpen: (boolean) => void;
 }
 
 interface SpatialFeaturePropertiesForCommand {
@@ -23,6 +24,7 @@ interface SpatialFeaturePropertiesForCommand {
 export const CreatePointForm = ({
     coordinates,
     setSelectedSpatialFeatureId,
+    setIsFormOpen,
 }: CreatePointFormProps): JSX.Element => {
     // Need to update generated id (may be an issue in all CREATE_ commands)
     const {
@@ -124,7 +126,7 @@ export const CreatePointForm = ({
             <Box component="form" noValidate onSubmit={handleSubmit}>
                 <div data-testid="create-point-form" />
                 <Stack>
-                    <SinglePropertyPresenter display="Generated Ids" value={generatedId} />
+                    <SinglePropertyPresenter display="Generated Id" value={generatedId} />
                     <TextField
                         sx={{ width: '80%', mb: 1 }}
                         data-testid={`place_name`}
@@ -147,14 +149,23 @@ export const CreatePointForm = ({
                             setProperties({ ...properties, languageCodeForName: newLanguageCode });
                         }}
                     />
-                    <Button
-                        data-testid={`submit-term`}
-                        variant="contained"
-                        disabled={isDisabled}
-                        type="submit"
-                    >
-                        ADD PLACE
-                    </Button>
+                    <Box sx={{ justifyContent: 'flex-start', display: 'flex' }}>
+                        <Button
+                            data-testid={`submit-point`}
+                            variant="contained"
+                            disabled={isDisabled}
+                            type="submit"
+                        >
+                            ADD PLACE
+                        </Button>
+                        <Button
+                            data-testid={`cancel-Point`}
+                            variant="contained"
+                            onClick={() => setIsFormOpen(false)}
+                        >
+                            CANCEL
+                        </Button>
+                    </Box>
                 </Stack>
             </Box>
         );

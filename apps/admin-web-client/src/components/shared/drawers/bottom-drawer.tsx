@@ -117,7 +117,11 @@ export const BottomDrawer = (): JSX.Element => {
     };
 
     const handleClickAway = () => {
-        console.log({ isCreateConnectionOpen });
+        console.log({ clickAway: isCreateConnectionOpen });
+
+        if (isCreateConnectionOpen) {
+            dispatch(toggleDrawerExpansion('expandedSmall'));
+        }
 
         if (isCreateConnectionOpen || openDrawerLocation !== 'bottom') return;
 

@@ -114,19 +114,19 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
         }
 
         if (!isCreateConnectionOpen && !isResourceConnectionsOpen) {
-            dispatch(setFromResource(resourceConnectionCompositeIdentifier));
-
             dispatch(toggleOpenDrawerLocation('bottom'));
 
             dispatch(toggleDrawerExpansion('expandedMid'));
 
             dispatch(setDrawerTitle('Create Connection'));
-        } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
-            dispatch(setToResource(resourceConnectionCompositeIdentifier));
 
+            dispatch(setFromResource(resourceConnectionCompositeIdentifier));
+        } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
             dispatch(toggleOpenDrawerLocation('bottom'));
 
             dispatch(toggleDrawerExpansion('expandedLarge'));
+
+            dispatch(setToResource(resourceConnectionCompositeIdentifier));
         }
     };
 
@@ -137,9 +137,9 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
             return;
         }
 
-        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
-
         dispatch(toggleOpenDrawerLocation('right'));
+
+        dispatch(setCompositeIdForConnections(resourceConnectionCompositeIdentifier));
 
         dispatch(setDrawerTitle(`Connections for ${ResourceType.term}/${id}`));
     };

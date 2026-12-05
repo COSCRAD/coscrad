@@ -84,6 +84,8 @@ export const CoscradLeafletMap: ICoscradMap = ({
 
     const prevMarkersRef = useRef([]);
 
+    const isInteractingWithPopup = useRef(false);
+
     useEffect(() => {
         const spatialFeatureMapMarkers: CoscradMapMarker[] = spatialFeatures?.map(
             (spatialFeature) => ({
@@ -210,6 +212,7 @@ export const CoscradLeafletMap: ICoscradMap = ({
                         <MapClickToAddSpatialFeatureHandler
                             onMapClick={handleAddMarker}
                             isSetPlaceMarkerMode={isSetPlaceMarkerMode}
+                            isInteractingWithPopup={isInteractingWithPopup}
                         />
                     </>
                 ) : null}
@@ -228,6 +231,7 @@ export const CoscradLeafletMap: ICoscradMap = ({
                                 handleCancelNewPointMarker={handleCancelNewPointMarker}
                                 markerPresenter={NewPointLeafletMarker}
                                 setSelectedSpatialFeatureId={setSelectedSpatialFeatureId}
+                                isInteractingWithPopup={isInteractingWithPopup}
                             />
                         );
                     } else {
