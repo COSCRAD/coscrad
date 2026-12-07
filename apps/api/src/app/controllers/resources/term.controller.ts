@@ -15,12 +15,8 @@ import { ApiBearerAuth, ApiParam, ApiTags } from '@nestjs/swagger';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
 import { TermQueryService } from '../../../domain/services/query-services/term-query.service';
 import { ResourceType } from '../../../domain/types/ResourceType';
-import {
-    CoscradAndCondition,
-    CoscradConditionBlockType,
-    CoscradFilterCondition,
-    CoscradSimpleCondition,
-} from '../../../lib/coscrad-query-language/models/coscrad-filter-condition';
+import { extractPathsFromUserFilter } from '../../../lib/coscrad-query-language';
+import { CoscradFilterCondition } from '../../../lib/coscrad-query-language/models/coscrad-filter-condition';
 import { InternalError } from '../../../lib/errors/InternalError';
 import { TermViewModel } from '../../../queries/buildViewModelForResource/viewModels/term.view-model';
 import { QueryResponseTransformInterceptor } from '../response-mapping';
@@ -47,25 +43,7 @@ export interface UserQueryOptions {
     // TODO[https://coscrad.atlassian.net/browse/CWEBJIRA-328] Support custom user-defined sort order
 }
 
-const extractPathsFromUserFilter = (filter: CoscradFilterCondition, paths = []): string[] => {
-    const { type } = filter;
-
-    if (type === CoscradConditionBlockType.SIMPLE) {
-        paths.push((filter as CoscradSimpleCondition).field);
-
-        return paths;
-    }
-
-    if (type === CoscradConditionBlockType.AND || type === CoscradConditionBlockType.OR) {
-        (filter as CoscradAndCondition).conditions.forEach((condition) => {
-            paths.push(...extractPathsFromUserFilter(condition));
-        });
-
-        return paths;
-    }
-
-    throw new InternalError(`Unsupported filter condition type: ${type} for filter: ${filter}`);
-};
+// TODO move this to utils directory  next to `validateFieldPathForCoscradModel`
 
 @ApiTags(RESOURCES_ROUTE_PREFIX)
 @Controller(buildViewModelPathForResourceType(ResourceType.term))

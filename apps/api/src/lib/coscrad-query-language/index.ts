@@ -3,3 +3,4 @@
  * it on the client (offline?) in the future.
  */
 export * from './models/coscrad-filter-condition';
+export * from './utils';
