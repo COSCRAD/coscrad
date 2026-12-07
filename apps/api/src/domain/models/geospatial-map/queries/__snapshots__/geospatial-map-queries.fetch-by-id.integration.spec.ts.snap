@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`when querying for a geospatial map: fetch by id when the user is a system (COSCRAD) admin when the geospatial map has not been published when there is a geospatial map with the given ID should find it 1`] = `
+exports[`when querying for a geospatial map: fetch by id when the user is a system (COSCRAD) admin when the geospatial map exists when it is not published should find it 1`] = `
 {
   "actions": [
     "PUBLISH_RESOURCE",
