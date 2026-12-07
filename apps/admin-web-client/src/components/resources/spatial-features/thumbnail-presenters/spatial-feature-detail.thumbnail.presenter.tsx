@@ -18,10 +18,10 @@ import {
 } from '../../../shared/drawers/store';
 import { SinglePropertyPresenter } from '../../../shared/single-property-presenter';
 import {
-    selectedUserSelectedFromMemberId,
     selectIsCreateConnectionOpen,
     selectIsResourceConnectionsOpen,
     selectIsSelfNotesOpen,
+    selectUserSelectedFromMemberId,
     setCompositeIdForConnections,
     setCompositeIdForSelfNotes,
     setFromResource,
@@ -53,7 +53,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
 
     const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
 
-    const selectedFromMemberId: string = useSelector(selectedUserSelectedFromMemberId);
+    const selectedFromMemberId: string = useSelector(selectUserSelectedFromMemberId);
 
     /**
      * Using useQuery to re-fetch by id so that this presenter can be
@@ -121,8 +121,6 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
 
             dispatch(setFromResource(resourceConnectionCompositeIdentifier));
         } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
-            dispatch(toggleOpenDrawerLocation('bottom'));
-
             dispatch(toggleDrawerExpansion('expandedLarge'));
 
             dispatch(setToResource(resourceConnectionCompositeIdentifier));
@@ -192,6 +190,7 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                 <SinglePropertyPresenter display="Lat" value={lat} />
                 <SinglePropertyPresenter display="Long" value={lng} />
             </Grid>
+            {/* need to distinguish between connection buttons and link to full record */}
             {shouldDisplayActionButtons ? (
                 <Grid item xs={12} container sx={{ justifyContent: 'flex-end' }}>
                     <Box sx={{ pl: 1 }}>

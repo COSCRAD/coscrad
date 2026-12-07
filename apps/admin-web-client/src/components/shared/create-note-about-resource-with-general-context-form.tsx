@@ -46,6 +46,10 @@ export const CreateNoteAboutResourceWithGeneralContextForm = ({
     const handleSubmit = async (event) => {
         event.preventDefault(); // Prevent browser refresh
 
+        if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+        }
+
         console.log(
             'Form sent to server:',
             text,

@@ -20,7 +20,7 @@ export const RightSideDrawer = () => {
 
     const isResourceConnectionsOpen: boolean = useSelector(selectIsResourceConnectionsOpen);
 
-    console.log({ isResourceConnectionsOpen });
+    // console.log({ isResourceConnectionsOpen });
 
     useEffect(() => {
         console.log({ openDrawerLocationRightside: openDrawerLocation });

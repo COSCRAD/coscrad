@@ -72,7 +72,7 @@ export const PresentFormWithOptionalGeneratedId = ({
             >
                 {buttonLabel}
             </Button>
-            <Dialog open={open} onClose={handleClose}>
+            <Dialog open={open} onClose={handleClose} disableRestoreFocus>
                 <DialogTitle>{buttonLabel}</DialogTitle>
                 <DialogContent>
                     <ProvidedForm

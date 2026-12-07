@@ -77,8 +77,11 @@ export const selectIsSelfNotesOpen = (state: RootState): boolean => {
     }
 };
 
-export const selectedUserSelectedFromMemberId = (state: RootState): string =>
+export const selectUserSelectedFromMemberId = (state: RootState): string =>
     state.connectionSlice?.newConnectionMembers?.from?.id;
+
+export const selectUserSelectedToMemberId = (state: RootState): string =>
+    state.connectionSlice?.newConnectionMembers?.to?.id;
 
 export const {
     setFromResource,

@@ -1,3 +1,4 @@
+import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import {
     Close as CloseIcon,
     ExpandLess as ExpandLessIcon,
@@ -17,7 +18,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../store';
 import { BlinkingStatusDot } from '../blinking-badge/blinking-status-dot';
 import { SelfNotesList } from '../self-notes';
-import { closeConnections, selectIsCreateConnectionOpen, selectIsSelfNotesOpen } from '../store';
+import {
+    closeConnections,
+    selectIsCreateConnectionOpen,
+    selectIsSelfNotesOpen,
+    selectUserSelectedToMemberId,
+} from '../store';
 import { CreateConnectionTool } from '../web-of-knowledge';
 import {
     BOTTOM_DRAWER_HEIGHT_HIGH,
@@ -40,6 +46,8 @@ export const BottomDrawer = (): JSX.Element => {
     );
 
     const isCreateConnectionOpen: boolean = useSelector(selectIsCreateConnectionOpen);
+
+    const selectedToMemberId: string = useSelector(selectUserSelectedToMemberId);
 
     const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
 
@@ -117,13 +125,17 @@ export const BottomDrawer = (): JSX.Element => {
     };
 
     const handleClickAway = () => {
+        if (openDrawerLocation !== 'bottom') return;
+
         console.log({ clickAway: isCreateConnectionOpen });
 
-        if (isCreateConnectionOpen) {
+        console.log({ selectedToMemberId });
+
+        if (isCreateConnectionOpen && isNullOrUndefined(selectedToMemberId)) {
             dispatch(toggleDrawerExpansion('expandedSmall'));
         }
 
-        if (isCreateConnectionOpen || openDrawerLocation !== 'bottom') return;
+        if (isCreateConnectionOpen) return;
 
         closeDrawer();
     };
@@ -156,7 +168,11 @@ export const BottomDrawer = (): JSX.Element => {
             open={isDrawerOpen}
             variant="persistent"
         >
-            <ClickAwayListener onClickAway={handleClickAway}>
+            <ClickAwayListener
+                onClickAway={handleClickAway}
+                mouseEvent={isDrawerOpen ? 'onClick' : false}
+                touchEvent={isDrawerOpen ? 'onTouchEnd' : false}
+            >
                 <Box>
                     <Box
                         sx={{

@@ -45,7 +45,9 @@ export const ConnectedResourcesList = (): JSX.Element => {
                     />
                 ))
             ) : (
-                <Typography variant="body1">There are no connections to display</Typography>
+                <Typography variant="h5" sx={{ m: 7 }}>
+                    There are no connections to display
+                </Typography>
             )}
         </Stack>
     );

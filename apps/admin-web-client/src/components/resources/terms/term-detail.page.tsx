@@ -23,10 +23,10 @@ import {
 import { getSpeakersStatementForTerm } from '../../shared/getSpeakersStatementForTerm';
 import { PresentFormWithOptionalGeneratedId } from '../../shared/present-form-with-optional-generated-id';
 import {
-    selectedUserSelectedFromMemberId,
     selectIsCreateConnectionOpen,
     selectIsResourceConnectionsOpen,
     selectIsSelfNotesOpen,
+    selectUserSelectedFromMemberId,
     setCompositeIdForConnections,
     setFromResource,
     setToResource,
@@ -69,7 +69,7 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
 
     const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
 
-    const selectedFromMemberId: string = useSelector(selectedUserSelectedFromMemberId);
+    const selectedFromMemberId: string = useSelector(selectUserSelectedFromMemberId);
 
     const { isAuthenticated } = useAuth0();
 
@@ -114,6 +114,8 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
         }
 
         if (!isCreateConnectionOpen && !isResourceConnectionsOpen) {
+            console.log('handleCreateConnectionButtonClick - isCreateConnectionOpen is false');
+
             dispatch(toggleOpenDrawerLocation('bottom'));
 
             dispatch(toggleDrawerExpansion('expandedMid'));
@@ -122,8 +124,6 @@ export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
 
             dispatch(setFromResource(resourceConnectionCompositeIdentifier));
         } else if (!isNullOrUndefined(selectedFromMemberId) && id !== selectedFromMemberId) {
-            dispatch(toggleOpenDrawerLocation('bottom'));
-
             dispatch(toggleDrawerExpansion('expandedLarge'));
 
             dispatch(setToResource(resourceConnectionCompositeIdentifier));

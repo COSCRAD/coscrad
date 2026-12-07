@@ -3,13 +3,17 @@ import {
     EdgeConnectionContextType,
     ICategorizableIndexQueryResult,
     IMultilingualText,
+    IMultilingualTextRecord,
     INoteViewModel,
+    ITermViewModel,
     LanguageCode,
     ResourceCompositeIdentifier,
+    ResourceType,
 } from '@coscrad/api-interfaces';
 import { RootState } from '../../../../store';
 import { baseApi } from '../../../../store/api';
 import { acquireIdApi } from '../../../id-generation/store';
+import { termApi } from '../../../resources/terms/store';
 import { transformApiError } from '../../../utils/transform-api-error';
 import {
     addFeedbackCommand,
@@ -91,70 +95,55 @@ export const webOfKnowledgeApi = baseApi.injectEndpoints({
 
                 dispatch(addFeedbackCommand(apiCommand));
 
-                // let noteId = '';
-
-                // let fromId = '';
-
-                // let toId = '';
-
-                // let commandPayload: WoKCommandPayload;
-
-                // let noteCacheHandler: ResourceCacheHandler;
-
-                // let fromCacheHandler: ResourceCacheHandler;
-
-                // let toCacheHandler: ResourceCacheHandler;
-
-                // switch (commandType) {
-                //     case 'CREATE_NOTE_ABOUT_RESOURCE': {
-                //         commandPayload = payload as NotePayload;
-
-                //         const { id: payloadId, type } = commandPayload.resourceCompositeIdentifier;
-
-                //         noteId = payloadId;
-
-                //         noteCacheHandler = resourceCacheHandlers[type];
-
-                //         break;
-                //     }
-                //     case 'CONNECT_RESOURCES_WITH_NOTE': {
-                //         commandPayload = payload as ConnectionPayload;
-
-                //         const { id: payloadFromId, type: payloadFromType } =
-                //             commandPayload.fromMemberCompositeIdentifier;
-
-                //         fromId = payloadFromId;
-
-                //         fromCacheHandler = resourceCacheHandlers[payloadFromType];
-
-                //         const { id: payloadToId, type: payloadToType } =
-                //             commandPayload.toMemberCompositeIdentifier;
-
-                //         toId = payloadToId;
-
-                //         toCacheHandler = resourceCacheHandlers[payloadToType];
-
-                //         break;
-                //     }
-                // }
-
                 try {
                     const { data: commandAcknowledgement } = await queryFulfilled;
 
                     if (commandAcknowledgement === 'Ack') {
-                        console.log('command successful', commandType);
+                        console.log('WOK command successful', commandType);
 
                         dispatch(webOfKnowledgeApi.util.invalidateTags(['connection']));
 
-                        //     if (commandType === 'CREATE_NOTE_ABOUT_RESOURCE') {
-                        //         (noteCacheHandler.api.util.updateQueryData as any)(
-                        //             noteCacheHandler.endPoint,
-                        //             noteId,
-                        //             (draft) => {
-                        //                 const;
-                        //             }
-                        //         );
-                        //     }
+                        if (commandType === 'CREATE_NOTE_ABOUT_RESOURCE') {
+                            const {
+                                aggregateCompositeIdentifier: { id: noteId },
+                                resourceCompositeIdentifier: { id, type },
+                            } = payload as NotePayload;
+
+                            if (type === ResourceType.term) {
+                                console.log('type is term');
+
+                                dispatch(
+                                    termApi.util.updateQueryData('fetchTermById', id, (draft) => {
+                                        const term = draft as ITermViewModel;
+
+                                        const { notes } = term;
+
+                                        console.log({ notes });
+
+                                        const notePayload = payload as NotePayload;
+
+                                        console.log({ notePayload });
+
+                                        const newNote: IMultilingualTextRecord = {
+                                            original: {
+                                                text: notePayload.text,
+                                                languageCode: notePayload.languageCode,
+                                            },
+                                            translations: {},
+                                        };
+
+                                        term.notes = {
+                                            ...notes,
+                                            [noteId]: {
+                                                id: noteId,
+                                                context: notePayload.resourceContext,
+                                                note: newNote,
+                                            },
+                                        };
+                                    })
+                                );
+                            }
+                        }
                     }
 
                     dispatch(acquireIdApi.util.invalidateTags(['ids']));

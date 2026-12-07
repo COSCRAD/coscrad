@@ -36,6 +36,7 @@ export const drawerSlice = createSlice({
         },
         toggleDrawerExpansion: (state, action: PayloadAction<BottomDrawerExpansionHeight>) => {
             state.bottomDrawerExpansionHeight = action.payload;
+            console.log({ toggleDrawerExpansion: state.bottomDrawerExpansionHeight });
         },
         setDrawerTitle: (state, action: PayloadAction<DrawerTitle>) => {
             if (isNullOrUndefined(state.drawerTitle)) state.drawerTitle = action.payload;

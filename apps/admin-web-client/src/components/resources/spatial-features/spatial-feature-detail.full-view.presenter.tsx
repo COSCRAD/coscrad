@@ -24,10 +24,10 @@ import {
 import { PresentFormWithOptionalGeneratedId } from '../../shared/present-form-with-optional-generated-id';
 import { SinglePropertyPresenter } from '../../shared/single-property-presenter';
 import {
-    selectedUserSelectedFromMemberId,
     selectIsCreateConnectionOpen,
     selectIsResourceConnectionsOpen,
     selectIsSelfNotesOpen,
+    selectUserSelectedFromMemberId,
     setCompositeIdForConnections,
     setCompositeIdForSelfNotes,
     setFromResource,
@@ -77,7 +77,7 @@ export const SpatialFeatureDetailFullViewPresenter = (): JSX.Element => {
 
     const isResourceSelfNotesOpen: boolean = useSelector(selectIsSelfNotesOpen);
 
-    const selectedFromMemberId: string = useSelector(selectedUserSelectedFromMemberId);
+    const selectedFromMemberId: string = useSelector(selectUserSelectedFromMemberId);
 
     const [selectedSpatialFeatureId, setSelectedSpatialFeatureId] = useState<string>(null);
 
