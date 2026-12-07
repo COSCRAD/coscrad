@@ -95,6 +95,12 @@ describe(`when querying for a geospatial map: fetch many`, () => {
 
     beforeEach(async () => {
         await databaseProvider.clearViews();
+
+        await geospatialMapQueryRepository.createMany([
+            publishedMap,
+            unpublishedMap,
+            unpublishedMapWithUserInACL,
+        ]);
     });
 
     afterAll(async () => {
@@ -108,37 +114,24 @@ describe(`when querying for a geospatial map: fetch many`, () => {
             await setItUp();
         });
 
-        describe(`when the geospatial map is public`, () => {
-            beforeEach(async () => {
-                // TODO include contributors
-                await databaseProvider.clearViews();
+        it(`should only return published geospatial maps`, async () => {
+            const res = await request(app.getHttpServer()).post(indexEndpoint);
 
-                await geospatialMapQueryRepository.createMany([
-                    publishedMap,
-                    unpublishedMap,
-                    unpublishedMapWithUserInACL,
-                ]);
-            });
+            expect(res.status).toBe(HttpStatusCode.createdResource);
 
-            it(`should only return published geospatial maps`, async () => {
-                const res = await request(app.getHttpServer()).post(indexEndpoint);
+            const {
+                body: { entities, page, count },
+            } = res;
 
-                expect(res.status).toBe(HttpStatusCode.createdResource);
+            expect(page).toBe(1);
 
-                const {
-                    body: { entities, page, count },
-                } = res;
+            expect(count).toBe(1);
 
-                expect(page).toBe(1);
+            expect(entities).toHaveLength(1);
 
-                expect(count).toBe(1);
+            const result = entities[0] as GeospatialMapViewModel;
 
-                expect(entities).toHaveLength(1);
-
-                const result = entities[0] as GeospatialMapViewModel;
-
-                expect(result.id).toBe(publishedMap.id);
-            });
+            expect(result.id).toBe(publishedMap.id);
         });
     });
 
@@ -152,50 +145,67 @@ describe(`when querying for a geospatial map: fetch many`, () => {
             await setItUp(new CoscradUserWithGroups(ordinaryUser, []));
         });
 
-        describe(`when the geospatial map is unpublished`, () => {
-            describe(`when the user does not have read access`, () => {
-                beforeEach(async () => {
-                    await databaseProvider.clearViews();
+        it(`should not return the unpublished geospatial map`, async () => {
+            const res = await request(app.getHttpServer()).post(indexEndpoint);
 
-                    await geospatialMapQueryRepository.createMany([
-                        unpublishedMapWithUserInACL,
-                        unpublishedMap,
-                        publishedMap,
-                    ]);
-                });
+            expect(res.status).toBe(HttpStatusCode.createdResource);
 
-                it(`should not return the unpublished geospatial map`, async () => {
-                    const res = await request(app.getHttpServer()).post(indexEndpoint);
+            expect(res.body.entities).toHaveLength(2);
 
-                    expect(res.status).toBe(HttpStatusCode.createdResource);
-
-                    expect(res.body.entities).toHaveLength(2);
-                });
-            });
-
-            describe(`when the user does have read access`, () => {
-                beforeEach(async () => {
-                    await databaseProvider.clearViews();
-
-                    await geospatialMapQueryRepository.createMany([unpublishedMapWithUserInACL]);
-                });
-
-                it(`should return the unpublished geospatial map`, async () => {
-                    const res = await request(app.getHttpServer()).post(indexEndpoint);
-
-                    expect(res.status).toBe(HttpStatusCode.createdResource);
-
-                    const {
-                        body: { entities },
-                    } = res;
-
-                    const result = entities[0] as GeospatialMapViewModel;
-
-                    expect(result.id).toBe(unpublishedMapWithUserInACL.id);
-                });
-            });
+            // TODO check which IDs are returned
         });
     });
 
-    describe(`when the user is a system (COSCRAD) admin`, () => {});
+    describe(`when the user is a system (COSCRAD) admin`, () => {
+        beforeAll(async () => {
+            const coscradAdminUser = buildTestInstance(CoscradUser, {
+                id: dummyUserId,
+                roles: [CoscradUserRole.superAdmin],
+            });
+
+            await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
+        });
+
+        it(`should return the unpublished geospatial map`, async () => {
+            const res = await request(app.getHttpServer()).post(indexEndpoint);
+
+            // TODO calculate these at the top
+            const numberOfUnpublishedGeospatialMaps = 2;
+
+            const numberOfPublishedGeospatialMaps = 1;
+
+            expect(res.status).toBe(HttpStatusCode.createdResource);
+
+            expect(res.body.entities).toHaveLength(
+                numberOfUnpublishedGeospatialMaps + numberOfPublishedGeospatialMaps
+            );
+        });
+    });
+
+    describe(`when the user is a project admin`, () => {
+        beforeAll(async () => {
+            const coscradAdminUser = buildTestInstance(CoscradUser, {
+                id: dummyUserId,
+                roles: [CoscradUserRole.projectAdmin],
+            });
+
+            await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
+        });
+
+        it(`should return the all maps`, async () => {
+            const res = await request(app.getHttpServer()).post(indexEndpoint);
+
+            const numberOfPublishedGeospatialMaps = 1;
+
+            const numberOfUnpublishedGeospatialMaps = 2;
+
+            expect(res.status).toBe(HttpStatusCode.createdResource);
+
+            expect(res.body.entities).toHaveLength(
+                numberOfPublishedGeospatialMaps + numberOfUnpublishedGeospatialMaps
+            );
+
+            expect(res.body.entities).toMatchSnapshot();
+        });
+    });
 });

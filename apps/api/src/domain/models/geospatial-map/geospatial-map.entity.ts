@@ -5,6 +5,7 @@ import {
     ResourceType,
 } from '@coscrad/api-interfaces';
 import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
+import { RegisterIndexScopedCommands } from '../../../app/controllers/command/command-info/decorators/register-index-scoped-commands.decorator';
 import { SpatialFeatureAddedToMap } from '../../../domain/models/geospatial-map/commands/add-spatial-feature-to-map';
 import { InternalError, isInternalError } from '../../../lib/errors/InternalError';
 import { Maybe } from '../../../lib/types/maybe';
@@ -39,6 +40,7 @@ import { MapNameTranslated } from './commands/translate-map-name/map-name-transl
     },
 })
 @AggregateRoot(AggregateType.map)
+@RegisterIndexScopedCommands(['CREATE_MAP'])
 export class GeospatialMap extends Resource {
     @NestedDataType(MultilingualText, {
         label: 'name',

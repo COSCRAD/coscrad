@@ -55,7 +55,7 @@ export class GeospatialMapQueryService {
             user: userWithGroups,
         });
 
-        return {
+        const result = {
             entities: entities.map((e) => {
                 const entity = e as unknown as IGeospatialMapViewModel;
 
@@ -70,6 +70,8 @@ export class GeospatialMapQueryService {
             page,
             count,
         };
+
+        return result;
     }
 
     private fetchUserActions(
