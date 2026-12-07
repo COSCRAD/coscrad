@@ -33,6 +33,7 @@ export class GeospatialMapController {
         return searchResult;
     }
 
+    // TODO @ResourceIndex
     @ApiBearerAuth('JWT')
     @UseGuards(OptionalJwtAuthGuard)
     @Post('')
@@ -40,6 +41,7 @@ export class GeospatialMapController {
         // TODO share this with other controllers
         const { filter } = userQueryOptions || {};
 
+        // TODO do this in middleware
         if (filter) {
             const schema = getCoscradDataSchema(GeospatialMapViewModel);
 
