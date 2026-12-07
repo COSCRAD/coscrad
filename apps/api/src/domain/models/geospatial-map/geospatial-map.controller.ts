@@ -1,12 +1,11 @@
 import { getCoscradDataSchema, validateFieldPathForCoscradModel } from '@coscrad/data-types';
-import { Body, Get, Param, Post, Request, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Body, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import buildByIdApiParamMetadata from '../../../app/controllers/resources/common/buildByIdApiParamMetadata';
 import {
     extractPathsFromUserFilter,
     UserQueryOptions,
 } from '../../../app/controllers/resources/term.controller';
-import { QueryResponseTransformInterceptor } from '../../../app/controllers/response-mapping';
 import { CoscradInvalidUserInputException } from '../../../app/controllers/response-mapping/CoscradExceptions';
 import { ResourceController } from '../../../app/domain-modules/web-of-knowledge';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
@@ -18,7 +17,6 @@ import { GeospatialMapViewModel } from './queries/geospatial-map.view-model';
 @ResourceController({
     resourceType: ResourceType.map,
 })
-@UseInterceptors(QueryResponseTransformInterceptor)
 export class GeospatialMapController {
     constructor(private readonly geospatialMapQueryService: GeospatialMapQueryService) {}
 

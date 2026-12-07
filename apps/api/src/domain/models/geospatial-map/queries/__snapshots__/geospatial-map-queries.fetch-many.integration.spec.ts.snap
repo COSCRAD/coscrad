@@ -1,0 +1,99 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`when querying for a geospatial map: fetch many when the user is a project admin should return the all maps 1`] = `
+[
+  {
+    "actions": [
+      "PUBLISH_RESOURCE",
+    ],
+    "connections": {},
+    "contributions": [],
+    "description": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test description name",
+        },
+      ],
+    },
+    "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100002",
+    "isPublished": false,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test map name",
+        },
+      ],
+    },
+    "notes": {},
+    "spatialFeaturesById": {},
+    "tags": [],
+    "type": "map",
+  },
+  {
+    "actions": [
+      "UNPUBLISH_RESOURCE",
+    ],
+    "connections": {},
+    "contributions": [],
+    "description": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test description name",
+        },
+      ],
+    },
+    "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100003",
+    "isPublished": true,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test map name",
+        },
+      ],
+    },
+    "notes": {},
+    "spatialFeaturesById": {},
+    "tags": [],
+    "type": "map",
+  },
+  {
+    "actions": [
+      "PUBLISH_RESOURCE",
+    ],
+    "connections": {},
+    "contributions": [],
+    "description": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test description name",
+        },
+      ],
+    },
+    "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100004",
+    "isPublished": false,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "test map name",
+        },
+      ],
+    },
+    "notes": {},
+    "spatialFeaturesById": {},
+    "tags": [],
+    "type": "map",
+  },
+]
+`;
