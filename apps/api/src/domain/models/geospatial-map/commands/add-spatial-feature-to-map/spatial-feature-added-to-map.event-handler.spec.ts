@@ -9,7 +9,6 @@ import { GeospatialMapModule } from '../../../../../app/domain-modules/geospatia
 import { SpatialFeatureModule } from '../../../../../app/domain-modules/spatial-feature.module';
 import { ConsoleCoscradCliLogger } from '../../../../../coscrad-cli/logging';
 import { CoscradNLPModule } from '../../../../../lib/nlp';
-import { clonePlainObjectWithoutProperties } from '../../../../../lib/utilities/clonePlainObjectWithoutProperties';
 import { ArangoConnectionProvider } from '../../../../../persistence/database/arango-connection.provider';
 import { ArangoDatabaseProvider } from '../../../../../persistence/database/database.provider';
 import { PersistenceModule } from '../../../../../persistence/persistence.module';
@@ -175,21 +174,14 @@ describe(`SpatialFeatureAddedToMapEventHandler.handle`, () => {
             expect(geometry).toEqual(existingSpatialFeatureView.geometry);
 
             // TODO Deal with maps disappearing during serialization here
-            expect(
-                // @ts-expect-error Friday
-                clonePlainObjectWithoutProperties(properties, ['alternativeNamesByLabel'])
-            ).toEqual(
-                clonePlainObjectWithoutProperties(
-                    // @ts-expect-error Friday
-                    existingSpatialFeatureView.properties,
-                    ['alternativeNamesByLabel']
-                )
-            );
+            delete properties.alternativeNamesByLabel;
+
+            expect(properties).toEqual(existingSpatialFeatureView.properties);
         });
     });
 
     describe(`when adding a second spatial feature`, () => {
-        it(`should the spatial feature`, async () => {
+        it(`should add the second spatial feature`, async () => {
             await spatialFeatureAddedToMapEventHandler.handle(
                 spatialFeatureAddedToMap.as(mapCompositeId)[1] as SpatialFeatureAddedToMap
             );
@@ -220,16 +212,9 @@ describe(`SpatialFeatureAddedToMapEventHandler.handle`, () => {
             expect(geometry).toEqual(secondExistingSpatialFeatureView.geometry);
 
             // TODO Deal with maps disappearing during serialization here
-            expect(
-                // @ts-expect-error Friday
-                clonePlainObjectWithoutProperties(properties, ['alternativeNamesByLabel'])
-            ).toEqual(
-                clonePlainObjectWithoutProperties(
-                    // @ts-expect-error Friday
-                    existingSpatialFeatureView.properties,
-                    ['alternativeNamesByLabel']
-                )
-            );
+            delete properties.alternativeNamesByLabel;
+
+            expect(properties).toEqual(existingSpatialFeatureView.properties);
         });
     });
 });

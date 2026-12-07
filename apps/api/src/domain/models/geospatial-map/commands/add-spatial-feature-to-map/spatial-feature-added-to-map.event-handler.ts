@@ -1,11 +1,12 @@
 import { Inject } from '@nestjs/common';
-import { ICoscradEventHandler } from '../../../../../domain/common';
+import { CoscradEventConsumer, ICoscradEventHandler } from '../../../../../domain/common';
 import {
     GEOSPATIAL_MAP_QUERY_REPOSITORY_TOKEN,
     IGeospatialMapQueryRepository,
 } from '../../repositories/geospatial-map-query-repository.interface';
 import { SpatialFeatureAddedToMap } from './spatial-feature-added-to-map.event';
 
+@CoscradEventConsumer('SPATIAL_FEATURE_ADDED_TO_MAP')
 export class SpatialFeatureAddedToMapEventHandler
     implements ICoscradEventHandler<SpatialFeatureAddedToMap>
 {
