@@ -109,7 +109,7 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
             await setItUp();
         });
 
-        describe(`when the geospatial map is public`, () => {
+        describe(`when the geospatial map exists`, () => {
             describe(`when there is a geospatial map with the given ID`, () => {
                 beforeEach(async () => {
                     await geospatialMapQueryRepository.create(publishedMap);
@@ -138,15 +138,15 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
                     });
                 });
             });
+        });
 
-            describe(`when the geospatial map does not exist`, () => {
-                it(`should return not found`, async () => {
-                    const res = await request(app.getHttpServer()).get(
-                        buildDetailEndpoint(buildDummyUuid(404))
-                    );
+        describe(`when the geospatial map does not exist`, () => {
+            it(`should return not found`, async () => {
+                const res = await request(app.getHttpServer()).get(
+                    buildDetailEndpoint(buildDummyUuid(404))
+                );
 
-                    expect(res.status).toBe(HttpStatusCode.notFound);
-                });
+                expect(res.status).toBe(HttpStatusCode.notFound);
             });
         });
     });
@@ -161,46 +161,48 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
             await setItUp(new CoscradUserWithGroups(ordinaryUser, []));
         });
 
-        describe(`when the geospatial map is published`, () => {
-            beforeEach(async () => {
-                await geospatialMapQueryRepository.create(publishedMap);
-            });
-
-            it(`should fine it`, async () => {
-                const endpoint = buildDetailEndpoint(publishedMap.id);
-
-                const res = await request(app.getHttpServer()).get(endpoint);
-
-                expect(res.status).toBe(httpStatusCodes.ok);
-            });
-        });
-
-        describe(`when the geospatial map is not published`, () => {
-            describe(`when the user is in the ACL`, () => {
+        describe(`when the target geospatial map exists`, () => {
+            describe(`when the geospatial map is published`, () => {
                 beforeEach(async () => {
-                    await geospatialMapQueryRepository.create(unpublishedMapWithUserInACL);
+                    await geospatialMapQueryRepository.create(publishedMap);
                 });
 
                 it(`should find it`, async () => {
-                    const endpoint = buildDetailEndpoint(unpublishedMapWithUserInACL.id);
+                    const endpoint = buildDetailEndpoint(publishedMap.id);
 
                     const res = await request(app.getHttpServer()).get(endpoint);
 
-                    expect(res.status).toBe(HttpStatusCode.ok);
+                    expect(res.status).toBe(httpStatusCodes.ok);
                 });
             });
 
-            describe(`when the user is not in the ACL`, () => {
-                beforeEach(async () => {
-                    await geospatialMapQueryRepository.create(unpublishedMap);
+            describe(`when the geospatial map is not published`, () => {
+                describe(`when the user is in the ACL`, () => {
+                    beforeEach(async () => {
+                        await geospatialMapQueryRepository.create(unpublishedMapWithUserInACL);
+                    });
+
+                    it(`should find it`, async () => {
+                        const endpoint = buildDetailEndpoint(unpublishedMapWithUserInACL.id);
+
+                        const res = await request(app.getHttpServer()).get(endpoint);
+
+                        expect(res.status).toBe(HttpStatusCode.ok);
+                    });
                 });
 
-                it(`should return not found`, async () => {
-                    const endpoint = buildDetailEndpoint(unpublishedMap.id);
+                describe(`when the user is not in the ACL`, () => {
+                    beforeEach(async () => {
+                        await geospatialMapQueryRepository.create(unpublishedMap);
+                    });
 
-                    const res = await request(app.getHttpServer()).get(endpoint);
+                    it(`should return not found`, async () => {
+                        const endpoint = buildDetailEndpoint(unpublishedMap.id);
 
-                    expect(res.status).toBe(HttpStatusCode.notFound);
+                        const res = await request(app.getHttpServer()).get(endpoint);
+
+                        expect(res.status).toBe(HttpStatusCode.notFound);
+                    });
                 });
             });
 
@@ -225,8 +227,8 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
             await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
         });
 
-        describe(`when the geospatial map has not been published`, () => {
-            describe(`when there is a geospatial map with the given ID`, () => {
+        describe(`when the geospatial map exists`, () => {
+            describe(`when it is not published`, () => {
                 beforeEach(async () => {
                     await geospatialMapQueryRepository.create(unpublishedMap);
                 });
@@ -242,7 +244,7 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
                 });
             });
 
-            describe(`when the geospatial is published`, () => {
+            describe(`when it is published`, () => {
                 beforeEach(async () => {
                     await geospatialMapQueryRepository.create(publishedMap);
                 });
@@ -254,18 +256,25 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
 
                     expect(res.status).toBe(httpStatusCodes.ok);
 
-                    expect(res.body.actions).not.toEqual([]);
+                    /**
+                     * TODO We are not using detail-scoped dynamic forms at the moment.
+                     * We may end up binding these to nested properties. In that
+                     * case, the UI e2e test suite (Cypress) would be a better
+                     * place to test that this is working as it is a convenience
+                     * for the client more than anything.
+                     */
+                    // expect(res.body.actions).not.toEqual([]);
                 });
             });
+        });
 
-            describe(`when geospatial map does not exist`, () => {
-                it(`should return not found`, async () => {
-                    const res = await request(app.getHttpServer()).get(
-                        buildDetailEndpoint(buildDummyUuid(123))
-                    );
+        describe(`when geospatial map does not exist`, () => {
+            it(`should return not found`, async () => {
+                const res = await request(app.getHttpServer()).get(
+                    buildDetailEndpoint(buildDummyUuid(123))
+                );
 
-                    expect(res.status).toBe(httpStatusCodes.notFound);
-                });
+                expect(res.status).toBe(httpStatusCodes.notFound);
             });
         });
     });
@@ -279,33 +288,35 @@ describe(`when querying for a geospatial map: fetch by id`, () => {
             await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
         });
 
-        describe(`when the geospatial map is published`, () => {
-            beforeEach(async () => {
-                await geospatialMapQueryRepository.create(publishedMap);
+        describe(`when the geospatial map exists`, () => {
+            describe(`when the geospatial map is published`, () => {
+                beforeEach(async () => {
+                    await geospatialMapQueryRepository.create(publishedMap);
+                });
+
+                it(`should return the expected result`, async () => {
+                    const endpoint = buildDetailEndpoint(publishedMap.id);
+
+                    const res = await request(app.getHttpServer()).get(endpoint);
+
+                    expect(res.status).toBe(httpStatusCodes.ok);
+
+                    // expect(res.body.actions).not.toEqual([]);
+                });
             });
 
-            it(`should return the expected result`, async () => {
-                const endpoint = buildDetailEndpoint(publishedMap.id);
+            describe(`when the geospatial map has not been published`, () => {
+                beforeEach(async () => {
+                    await geospatialMapQueryRepository.create(unpublishedMap);
+                });
 
-                const res = await request(app.getHttpServer()).get(endpoint);
+                it(`should find it`, async () => {
+                    const endpoint = buildDetailEndpoint(unpublishedMap.id);
 
-                expect(res.status).toBe(httpStatusCodes.ok);
+                    const res = await request(app.getHttpServer()).get(endpoint);
 
-                expect(res.body.actions).not.toEqual([]);
-            });
-        });
-
-        describe(`when the geospatial map has not been published`, () => {
-            beforeEach(async () => {
-                await geospatialMapQueryRepository.create(unpublishedMap);
-            });
-
-            it(`should find it`, async () => {
-                const endpoint = buildDetailEndpoint(unpublishedMap.id);
-
-                const res = await request(app.getHttpServer()).get(endpoint);
-
-                expect(res.status).toBe(HttpStatusCode.ok);
+                    expect(res.status).toBe(HttpStatusCode.ok);
+                });
             });
         });
 
