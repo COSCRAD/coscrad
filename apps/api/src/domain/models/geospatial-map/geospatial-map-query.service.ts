@@ -3,7 +3,7 @@ import {
     IGeospatialMapViewModel,
     IIndexQueryResult,
 } from '@coscrad/api-interfaces';
-import { Inject, Injectable, NotImplementedException } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import {
     CommandContext,
     CommandInfoService,
@@ -15,6 +15,7 @@ import { fetchActionsForUser } from '../../services/query-services/utilities/fet
 import { AggregateId } from '../../types/AggregateId';
 import { ResourceType } from '../../types/ResourceType';
 import { CoscradUserWithGroups } from '../user-management/user/entities/user/coscrad-user-with-groups';
+import { GeospatialMap } from './geospatial-map.entity';
 import {
     GEOSPATIAL_MAP_QUERY_REPOSITORY_TOKEN,
     IGeospatialMapQueryRepository,
@@ -46,10 +47,31 @@ export class GeospatialMapQueryService {
     }
 
     async fetchMany(
-        _userWithGroups?: CoscradUserWithGroups,
-        _options?: UserQueryOptions
+        userWithGroups?: CoscradUserWithGroups,
+        options?: UserQueryOptions
     ): Promise<IIndexQueryResult<IGeospatialMapViewModel>> {
-        throw new NotImplementedException();
+        const { entities, page, count } = await this.geospatialMapQueryRepo.fetchMany({
+            ...(options || {}),
+            user: userWithGroups,
+        });
+
+        const result = {
+            entities: entities.map((e) => {
+                const entity = e as unknown as IGeospatialMapViewModel;
+
+                (entity as unknown as IGeospatialMapViewModel).actions = this.fetchUserActions(
+                    userWithGroups,
+                    [e]
+                );
+
+                return entity as IGeospatialMapViewModel;
+            }),
+            indexScopedActions: this.fetchUserActions(userWithGroups, [GeospatialMap]),
+            page,
+            count,
+        };
+
+        return result;
     }
 
     private fetchUserActions(
