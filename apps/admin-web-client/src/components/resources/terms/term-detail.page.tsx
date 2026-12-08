@@ -58,7 +58,7 @@ export interface ResourceDetailProps {
     id: string;
 }
 
-export const TermDetail = ({ id }: ResourceDetailProps): JSX.Element => {
+export const TermDetailFullView = ({ id }: ResourceDetailProps): JSX.Element => {
     // console.log(`${TermDetail.name} rendered.`);
 
     const dispatch = useDispatch();

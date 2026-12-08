@@ -3,9 +3,11 @@ import { FunctionalComponent } from '../../shared/types';
 import { SpatialFeatureDetailThumbnailPresenter } from '../spatial-features/thumbnail-presenters';
 import { TermDetailThumbnailPresenter } from '../terms/term-detail-thumbnail';
 
+export type ActionButtons = 'userActions' | 'navigation' | 'none';
+
 interface ThumbnailPresenterProps {
     id: string;
-    shouldDisplayActionButtons: boolean;
+    shouldDisplayActionButtons: ActionButtons[];
 }
 
 // TODO Define thumbnail specific presenters

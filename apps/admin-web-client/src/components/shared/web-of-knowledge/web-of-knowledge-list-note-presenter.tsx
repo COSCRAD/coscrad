@@ -37,7 +37,7 @@ export const WebOfKnowledgeListNotePresenter = ({
                     <Grid item xs={5}>
                         <FromThumbnailDetailPresenter
                             id={fromResource.id}
-                            shouldDisplayActionButtons={true}
+                            shouldDisplayActionButtons={['navigation']}
                         />
                     </Grid>
                     <Grid item xs={2}>
@@ -46,7 +46,7 @@ export const WebOfKnowledgeListNotePresenter = ({
                     <Grid item xs={5}>
                         <ToThumbnailDetailPresenter
                             id={toResource.id}
-                            shouldDisplayActionButtons={true}
+                            shouldDisplayActionButtons={['navigation']}
                         />
                     </Grid>
                 </Grid>

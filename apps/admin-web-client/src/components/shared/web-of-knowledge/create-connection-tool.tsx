@@ -24,12 +24,15 @@ export const CreateConnectionTool = (): JSX.Element => {
         <Grid container spacing={2}>
             <Grid item xs={6}>
                 {!isNullOrUndefined(from) ? (
-                    <FromThumbnailDetailPresenter id={from.id} shouldDisplayActionButtons={false} />
+                    <FromThumbnailDetailPresenter
+                        id={from.id}
+                        shouldDisplayActionButtons={['none']}
+                    />
                 ) : null}
             </Grid>
             <Grid item xs={6}>
                 {!isNullOrUndefined(to) ? (
-                    <ToThumbnailDetailPresenter id={to.id} shouldDisplayActionButtons={false} />
+                    <ToThumbnailDetailPresenter id={to.id} shouldDisplayActionButtons={['none']} />
                 ) : (
                     <Typography variant="h5" sx={{ mb: 0 }}>
                         Now browse to a new resource and then click its Create Connection

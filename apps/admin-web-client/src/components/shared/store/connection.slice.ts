@@ -2,6 +2,7 @@ import { ResourceCompositeIdentifier } from '@coscrad/api-interfaces';
 import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../../store';
+import { toggleOpenDrawerLocation } from '../drawers/store';
 
 type ConnectionMembers = {
     to: ResourceCompositeIdentifier | null;
@@ -50,6 +51,13 @@ export const connectionSlice = createSlice({
 
             state.compositeIdForSelfNotes = null;
         },
+    },
+    extraReducers: (builder) => {
+        builder.addCase(toggleOpenDrawerLocation, (state, action) => {
+            if (action.payload === null) {
+                state.compositeIdForConnections = null;
+            }
+        });
     },
 });
 

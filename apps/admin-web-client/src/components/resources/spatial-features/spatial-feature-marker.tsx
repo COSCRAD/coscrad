@@ -55,7 +55,7 @@ export const SpatialFeatureMarker = ({
             <CoscradLeafletPopup>
                 <SpatialFeatureDetailThumbnailPresenter
                     id={markerId}
-                    shouldDisplayActionButtons={true}
+                    shouldDisplayActionButtons={['userActions', 'navigation']}
                 />
             </CoscradLeafletPopup>
         </ReactLeafletMarker>

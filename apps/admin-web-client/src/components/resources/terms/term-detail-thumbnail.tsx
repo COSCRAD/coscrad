@@ -3,22 +3,27 @@ import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import InfoIcon from '@mui/icons-material/Info';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { ContributionsPresenter } from '../../shared/contributions-presenter';
+import { toggleOpenDrawerLocation } from '../../shared/drawers/store';
 import { getSpeakersStatementForTerm } from '../../shared/getSpeakersStatementForTerm';
+import { ActionButtons } from '../factories/thumbnail-categorizable-detail-presenter-factory';
 import { termApi } from './store';
 import { getTermTranslations } from './term-detail.page';
 import { findOriginalMultilingualTextItem } from './term-list.container';
 
 interface TermDetailThumbnailPresenterProps {
     id: string;
-    shouldDisplayActionButtons: boolean;
+    shouldDisplayActionButtons: ActionButtons[];
 }
 
 export const TermDetailThumbnailPresenter = ({
     id,
     shouldDisplayActionButtons,
 }: TermDetailThumbnailPresenterProps): JSX.Element => {
+    const dispatch = useDispatch();
+
     const { name, contributions, isLoading, isError } = termApi.endpoints.fetchTermById.useQuery(
         id,
         {
@@ -88,20 +93,14 @@ export const TermDetailThumbnailPresenter = ({
                     </Stack>
                 </Box>
             ) : null}
-            {shouldDisplayActionButtons ? (
-                <Box sx={{ justifyContent: 'flex-end' }}>
-                    {/* <Box sx={{ pl: 8 }}>
-                            <Tooltip title="View Connections">
-                                <Link to={`/spatialFeatures/${id}`}>
-                                    <IconButton aria-label="navigate to resource" sx={{ ml: 0.5 }}>
-                                        <HubIcon sx={{ fontSize: '20px' }} />
-                                    </IconButton>
-                                </Link>
-                            </Tooltip>
-                        </Box> */}
+            {shouldDisplayActionButtons.includes('navigation') ? (
+                <Box sx={{ width: '100%', justifyContent: 'flex-end', display: 'flex' }}>
                     <Box sx={{ pl: 1 }}>
                         <Tooltip title="View Full Record">
-                            <Link to={`/terms/${id}`}>
+                            <Link
+                                onClick={() => dispatch(toggleOpenDrawerLocation(null))}
+                                to={`/terms/${id}`}
+                            >
                                 <IconButton aria-label="navigate to resource" sx={{ ml: 0.5 }}>
                                     <ArrowForwardIosIcon sx={{ fontSize: '20px' }} />
                                 </IconButton>

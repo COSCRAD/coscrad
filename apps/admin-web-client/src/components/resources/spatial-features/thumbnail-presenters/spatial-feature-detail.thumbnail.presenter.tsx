@@ -27,6 +27,7 @@ import {
     setFromResource,
     setToResource,
 } from '../../../shared/store';
+import { ActionButtons } from '../../factories/thumbnail-categorizable-detail-presenter-factory';
 import { getOriginalTextItem } from '../../terms/term-detail.page';
 import { spatialFeatureApi } from '../store/spatial-feature.api';
 
@@ -36,7 +37,7 @@ const StyledPlaceIcon = styled('img')({
 
 interface SpatialFeatureDetailThumbnailPresenterProps {
     id: string;
-    shouldDisplayActionButtons: boolean;
+    shouldDisplayActionButtons: ActionButtons[];
 }
 
 export const SpatialFeatureDetailThumbnailPresenter = ({
@@ -191,52 +192,62 @@ export const SpatialFeatureDetailThumbnailPresenter = ({
                 <SinglePropertyPresenter display="Long" value={lng} />
             </Grid>
             {/* need to distinguish between connection buttons and link to full record */}
-            {shouldDisplayActionButtons ? (
+            {!shouldDisplayActionButtons.includes('none') ? (
                 <Grid item xs={12} container sx={{ justifyContent: 'flex-end' }}>
-                    <Box sx={{ pl: 1 }}>
-                        <Tooltip title="View Notes">
-                            <IconButton
-                                aria-label="navigate to notes"
-                                sx={{ ml: 0.5 }}
-                                onClick={handleSelfNotesButtonClick}
-                            >
-                                <NoteIcon sx={{ fontSize: '20px' }} />
-                            </IconButton>
-                        </Tooltip>
-                    </Box>
-                    {isAuthenticated ? (
+                    {shouldDisplayActionButtons.includes('userActions') ? (
+                        <>
+                            <Box sx={{ pl: 1 }}>
+                                <Tooltip title="View Notes">
+                                    <IconButton
+                                        aria-label="navigate to notes"
+                                        sx={{ ml: 0.5 }}
+                                        onClick={handleSelfNotesButtonClick}
+                                    >
+                                        <NoteIcon sx={{ fontSize: '20px' }} />
+                                    </IconButton>
+                                </Tooltip>
+                            </Box>
+                            {isAuthenticated ? (
+                                <Box sx={{ pl: 1 }}>
+                                    <Tooltip title="Create Connection">
+                                        <IconButton
+                                            onClick={handleCreateConnectionButtonClick}
+                                            aria-label="Create Connection"
+                                            sx={{ ml: 0.5 }}
+                                        >
+                                            <CreateConnectionIcon sx={{ fontSize: 20 }} />
+                                        </IconButton>
+                                    </Tooltip>
+                                </Box>
+                            ) : null}
+
+                            <Box sx={{ pl: 1 }}>
+                                <Tooltip title="View Connections">
+                                    <IconButton
+                                        aria-label="view resource connections"
+                                        sx={{ ml: 0.5 }}
+                                        onClick={handleListConnectionsButtonClick}
+                                    >
+                                        <HubIcon sx={{ fontSize: '20px' }} />
+                                    </IconButton>
+                                </Tooltip>
+                            </Box>
+                        </>
+                    ) : null}
+                    {shouldDisplayActionButtons.includes('navigation') ? (
                         <Box sx={{ pl: 1 }}>
-                            <Tooltip title="Create Connection">
-                                <IconButton
-                                    onClick={handleCreateConnectionButtonClick}
-                                    aria-label="Create Connection"
-                                    sx={{ ml: 0.5 }}
+                            <Tooltip title="View Full Record">
+                                <Link
+                                    onClick={() => dispatch(toggleOpenDrawerLocation(null))}
+                                    to={`/spatialFeatures/${id}`}
                                 >
-                                    <CreateConnectionIcon sx={{ fontSize: 20 }} />
-                                </IconButton>
+                                    <IconButton aria-label="navigate to resource" sx={{ ml: 0.5 }}>
+                                        <ArrowForwardIosIcon sx={{ fontSize: '20px' }} />
+                                    </IconButton>
+                                </Link>
                             </Tooltip>
                         </Box>
                     ) : null}
-                    <Box sx={{ pl: 1 }}>
-                        <Tooltip title="View Connections">
-                            <IconButton
-                                aria-label="view resource connections"
-                                sx={{ ml: 0.5 }}
-                                onClick={handleListConnectionsButtonClick}
-                            >
-                                <HubIcon sx={{ fontSize: '20px' }} />
-                            </IconButton>
-                        </Tooltip>
-                    </Box>
-                    <Box sx={{ pl: 1 }}>
-                        <Tooltip title="View Full Record">
-                            <Link to={`/spatialFeatures/${id}`}>
-                                <IconButton aria-label="navigate to resource" sx={{ ml: 0.5 }}>
-                                    <ArrowForwardIosIcon sx={{ fontSize: '20px' }} />
-                                </IconButton>
-                            </Link>
-                        </Tooltip>
-                    </Box>
                 </Grid>
             ) : null}
         </Grid>

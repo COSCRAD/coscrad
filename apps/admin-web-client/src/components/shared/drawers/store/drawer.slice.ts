@@ -32,6 +32,8 @@ export const drawerSlice = createSlice({
         toggleOpenDrawerLocation: (state, action: PayloadAction<AnchorLocation>) => {
             state.openDrawerLocation = action.payload;
 
+            console.log('in slice drawer location: ', state.openDrawerLocation);
+
             state.drawerTitle = null;
         },
         toggleDrawerExpansion: (state, action: PayloadAction<BottomDrawerExpansionHeight>) => {

@@ -47,7 +47,7 @@ export const ConnectedResourceItem = ({
                 p: 2,
             }}
         >
-            <ThumbnailDetailPresenter id={id} shouldDisplayActionButtons={false} />
+            <ThumbnailDetailPresenter id={id} shouldDisplayActionButtons={['navigation']} />
             <Accordion
                 elevation={0}
                 disableGutters
