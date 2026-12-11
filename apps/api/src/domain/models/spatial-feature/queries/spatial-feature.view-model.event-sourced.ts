@@ -11,9 +11,10 @@ import { DTO } from '../../../../types/DTO';
 import { buildMultilingualTextWithSingleItem } from '../../../common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
+import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { ContributionSummary } from '../../user-management';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
-import { PointCreated, SpatialFeatureCompositeIdentifier } from '../point/commands';
+import { PointCreated } from '../point/commands';
 import { SpatialFeatureProperties } from '../point/entities/spatial-feature-properties.entity';
 
 type PointTuple = [number, number];
@@ -30,6 +31,7 @@ export type GeometryViewModel = {
         id: buildDummyUuid(4),
         isPublished: true,
         name: buildMultilingualTextWithSingleItem('test point name'),
+        accessControlList: new AccessControlList().toDTO(),
         tags: [],
         notes: {},
         connections: {},
@@ -73,6 +75,12 @@ export class EventSourcedSpatialFeatureViewModel {
     })
     isPublished: boolean;
 
+    @NestedDataType(AccessControlList, {
+        label: 'access control list',
+        description: 'includes lists of IDs for users and user groups who can read this resource',
+    })
+    accessControlList: AccessControlList;
+
     @NestedDataType(ContributionSummary, {
         label: 'contributions',
         description: 'a list of all contributions to the development of this resource',
@@ -104,6 +112,7 @@ export class EventSourcedSpatialFeatureViewModel {
     constructor(viewModelDto: {
         id: string;
         isPublished: boolean;
+        accessControlList: DTO<AccessControlList>;
         contributions: DTO<ContributionSummary>[];
         tags: DTO<EventSourcedTagViewModel>[];
         notes: Record<AggregateId, NoteRecordForResourceViewModel>;
@@ -111,12 +120,23 @@ export class EventSourcedSpatialFeatureViewModel {
         geometry: DTO<GeometryViewModel>;
         properties: DTO<SpatialFeatureProperties>;
     }) {
-        const { geometry, properties, id, tags, notes, connections, isPublished, contributions } =
-            viewModelDto;
+        const {
+            geometry,
+            properties,
+            id,
+            tags,
+            notes,
+            connections,
+            isPublished,
+            contributions,
+            accessControlList,
+        } = viewModelDto;
 
         this.id = id;
 
         this.isPublished = isBoolean(isPublished) ? isPublished : false;
+
+        this.accessControlList = new AccessControlList(accessControlList);
 
         this.tags = Array.isArray(tags) ? tags.map((t) => new EventSourcedTagViewModel(t)) : [];
 
@@ -133,11 +153,37 @@ export class EventSourcedSpatialFeatureViewModel {
         this.properties = new SpatialFeatureProperties(properties);
     }
 
-    getCompositeIdentifier(): SpatialFeatureCompositeIdentifier {
+    getAvailableCommands(): string[] {
+        const allActions: string[] = [];
+
+        if (this.isPublished) {
+            allActions.push('UNPUBLISH_RESOURCE');
+        } else {
+            allActions.push('PUBLISH_RESOURCE');
+        }
+
+        return allActions;
+    }
+
+    getCompositeIdentifier(): { type: AggregateType; id: string } {
         return {
             type: AggregateType.spatialFeature,
             id: this.id,
         };
+    }
+
+    public forUser(
+        userWithGroups: CoscradUserWithGroups
+    ): Maybe<EventSourcedSpatialFeatureViewModel> {
+        if (this.isPublished || this.accessControlList.canUserWithGroups(userWithGroups)) {
+            Object.assign(this, {
+                actions: this.getAvailableCommands(),
+            });
+
+            return this;
+        }
+
+        return NotFound;
     }
 
     // TODO static fromPointCreated
@@ -174,6 +220,7 @@ export class EventSourcedSpatialFeatureViewModel {
                 ),
             },
             isPublished: false,
+            accessControlList: new AccessControlList(),
             contributions: [],
             connections: {},
             tags: [],
