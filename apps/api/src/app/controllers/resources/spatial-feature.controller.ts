@@ -1,5 +1,5 @@
 import { getCoscradDataSchema, validateFieldPathForCoscradModel } from '@coscrad/data-types';
-import { Body, Get, Param, Post, Request, Res, UseGuards } from '@nestjs/common';
+import { Body, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
 import { SpatialFeatureQueryService } from '../../../domain/services/query-services/spatial-feature-query.service';
@@ -22,7 +22,7 @@ export class SpatialFeatureController {
     @UseGuards(OptionalJwtAuthGuard)
     @ApiParam(buildByIdApiParamMetadata())
     @Get(`/:id`)
-    async fetchById(@Request() req, @Res() res, @Param('id') id: string) {
+    async fetchById(@Request() req, @Param('id') id: string) {
         const searchResult = await this.spatialFeatureQueryService.fetchById(
             id,
             req.user || undefined

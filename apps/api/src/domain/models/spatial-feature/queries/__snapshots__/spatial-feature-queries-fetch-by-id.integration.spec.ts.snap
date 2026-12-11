@@ -1,0 +1,44 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`when querying for spatial feature: fetch by id when the user is a system (COSCRAD) admin when the spatial feature has not been published when there is a spatial feature with the given ID should find it 1`] = `
+{
+  "actions": [
+    "PUBLISH_RESOURCE",
+  ],
+  "connections": {},
+  "contributions": [],
+  "geometry": {
+    "coordinates": [
+      -123,
+      52,
+    ],
+    "type": "Point",
+  },
+  "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100001",
+  "isPublished": false,
+  "notes": {},
+  "properties": {
+    "alternativeNamesByLabel": {},
+    "description": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "is pointing",
+        },
+      ],
+    },
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "the point",
+        },
+      ],
+    },
+  },
+  "tags": [],
+  "type": "spatialFeature",
+}
+`;

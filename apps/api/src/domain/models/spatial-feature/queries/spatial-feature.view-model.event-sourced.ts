@@ -1,8 +1,10 @@
-import { GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
+import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
 import { BooleanDataType, FromDomainModel, NestedDataType } from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
 import { Ctor } from '../../../../lib/types/Ctor';
+import { Maybe } from '../../../../lib/types/maybe';
+import { NotFound } from '../../../../lib/types/not-found';
 import cloneToPlainObject from '../../../../lib/utilities/cloneToPlainObject';
 import {
     ConnectionRecordForResourceViewModel,
@@ -17,7 +19,9 @@ import { buildMultilingualTextWithSingleItem } from '../../../common/build-multi
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
 import { Aggregate } from '../../aggregate.entity';
+import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { ContributionSummary } from '../../user-management';
+import { CoscradUserWithGroups } from '../../user-management/user/entities/user/coscrad-user-with-groups';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { ISpatialFeature } from '../interfaces/spatial-feature.interface';
 import { PointCreated } from '../point/commands';
@@ -37,6 +41,7 @@ export type GeometryViewModel = {
         id: buildDummyUuid(4),
         isPublished: true,
         name: buildMultilingualTextWithSingleItem('test point name'),
+        accessControlList: new AccessControlList().toDTO(),
         tags: [],
         notes: {},
         connections: {},
@@ -78,6 +83,12 @@ export class EventSourcedSpatialFeatureViewModel {
     })
     isPublished: boolean;
 
+    @NestedDataType(AccessControlList, {
+        label: 'access control list',
+        description: 'includes lists of IDs for users and user groups who can read this resource',
+    })
+    accessControlList: AccessControlList;
+
     @NestedDataType(ContributionSummary, {
         label: 'contributions',
         description: 'a list of all contributions to the development of this resource',
@@ -109,6 +120,7 @@ export class EventSourcedSpatialFeatureViewModel {
     constructor(viewModelDto: {
         id: string;
         isPublished: boolean;
+        accessControlList: DTO<AccessControlList>;
         contributions: DTO<ContributionSummary>[];
         tags: DTO<EventSourcedTagViewModel>[];
         notes: Record<AggregateId, NoteRecordForResourceViewModel>;
@@ -116,12 +128,23 @@ export class EventSourcedSpatialFeatureViewModel {
         geometry: DTO<GeometryViewModel>;
         properties: DTO<SpatialFeatureProperties>;
     }) {
-        const { geometry, properties, id, tags, notes, connections, isPublished, contributions } =
-            viewModelDto;
+        const {
+            geometry,
+            properties,
+            id,
+            tags,
+            notes,
+            connections,
+            isPublished,
+            contributions,
+            accessControlList,
+        } = viewModelDto;
 
         this.id = id;
 
         this.isPublished = isBoolean(isPublished) ? isPublished : false;
+
+        this.accessControlList = new AccessControlList(accessControlList);
 
         this.tags = Array.isArray(tags) ? tags.map((t) => new EventSourcedTagViewModel(t)) : [];
 
@@ -136,6 +159,36 @@ export class EventSourcedSpatialFeatureViewModel {
         this.geometry = cloneToPlainObject(geometry);
 
         this.properties = new SpatialFeatureProperties(properties);
+    }
+
+    getAvailableCommands(): string[] {
+        const allActions: string[] = [];
+
+        if (this.isPublished) {
+            allActions.push('UNPUBLISH_RESOURCE');
+        } else {
+            allActions.push('PUBLISH_RESOURCE');
+        }
+
+        return allActions;
+    }
+
+    getCompositeIdentifier(): { type: AggregateType; id: string } {
+        throw new Error('method not implemented');
+    }
+
+    public forUser(
+        userWithGroups: CoscradUserWithGroups
+    ): Maybe<EventSourcedSpatialFeatureViewModel> {
+        if (this.isPublished || this.accessControlList.canUserWithGroups(userWithGroups)) {
+            Object.assign(this, {
+                actions: this.getAvailableCommands(),
+            });
+
+            return this;
+        }
+
+        return NotFound;
     }
 
     // TODO static fromPointCreated
@@ -172,6 +225,7 @@ export class EventSourcedSpatialFeatureViewModel {
                 ),
             },
             isPublished: false,
+            accessControlList: new AccessControlList(),
             contributions: [],
             connections: {},
             tags: [],
