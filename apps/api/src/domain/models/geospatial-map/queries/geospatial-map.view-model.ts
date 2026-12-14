@@ -173,10 +173,6 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
         return allActions;
     }
 
-    getCompositeIdentifier(): { type: AggregateType; id: string } {
-        throw new Error('Method not implemented.');
-    }
-
     public forUser(userWithGroups: CoscradUserWithGroups): Maybe<GeospatialMapViewModel> {
         if (this.isPublished || this.accessControlList.canUserWithGroups(userWithGroups)) {
             // TODO convert to a DTO and remove private props here
