@@ -231,8 +231,8 @@ describe(`when querying for spatial feature: fetch by id`, () => {
             await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
         });
 
-        describe(`when the spatial feature has not been published`, () => {
-            describe(`when there is a spatial feature with the given ID`, () => {
+        describe(`when there is a spatial feature with the given ID`, () => {
+            describe(`when the spatial feature has not been published`, () => {
                 beforeEach(async () => {
                     await spatialFeatureQueryRepository.create(unpublishedSpatialFeature);
                 });

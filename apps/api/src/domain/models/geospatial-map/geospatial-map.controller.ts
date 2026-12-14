@@ -31,7 +31,6 @@ export class GeospatialMapController {
         return searchResult;
     }
 
-    // TODO @ResourceIndex
     @ApiBearerAuth('JWT')
     @UseGuards(OptionalJwtAuthGuard)
     @Post('')

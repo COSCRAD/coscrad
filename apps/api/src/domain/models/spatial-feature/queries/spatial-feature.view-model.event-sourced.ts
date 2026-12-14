@@ -165,6 +165,23 @@ export class EventSourcedSpatialFeatureViewModel {
             allActions.push('PUBLISH_RESOURCE');
         }
 
+        /**
+         * Note we could limit these to being bilingual (as a matter of UX)
+         * by checking `if(this.name.hasTranslation()){...}` first.
+         *
+         * Note that in the future, we will bind this to the specifid property
+         * being translated.
+         */
+        allActions.push('TRANSLATE_SPATIAL_FEATURE_NAME');
+
+        allActions.push(
+            'ADD_ALTERNATIVE_NAME_FOR_SPATIAL_FEATURE',
+            'CREATE_NOTE_ABOUT_RESOURCE',
+            'CONNECT_RESOURCES_WITH_NOTE',
+            'TAG_RESOURCE',
+            'DELETE_RESOURCE_OR_NOTE'
+        );
+
         return allActions;
     }
 
