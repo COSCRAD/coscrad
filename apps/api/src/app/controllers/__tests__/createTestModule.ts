@@ -830,10 +830,10 @@ export default async (
             {
                 provide: SpatialFeatureQueryService,
                 useFactory: (
-                    repositoryProvider: ArangoRepositoryProvider,
+                    queryRepository: ArangoSpatialFeatureQueryRepository,
                     commandInfoService: CommandInfoService
-                ) => new SpatialFeatureQueryService(repositoryProvider, commandInfoService),
-                inject: [REPOSITORY_PROVIDER_TOKEN, CommandInfoService],
+                ) => new SpatialFeatureQueryService(queryRepository, commandInfoService),
+                inject: [SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN, CommandInfoService],
             },
             {
                 provide: BibliographicCitationQueryService,
