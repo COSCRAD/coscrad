@@ -2,6 +2,8 @@ import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-
 import { BooleanDataType, NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
+import { Maybe } from '../../../../lib/types/maybe';
+import { NotFound } from '../../../../lib/types/not-found';
 import cloneToPlainObject from '../../../../lib/utilities/cloneToPlainObject';
 import { ConnectionRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels';
 import { NoteRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels/note-record-for-resource.view-model';
@@ -13,6 +15,7 @@ import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
 import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { ContributionSummary } from '../../user-management';
+import { CoscradUserWithGroups } from '../../user-management/user/entities/user/coscrad-user-with-groups';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { PointCreated } from '../point/commands';
 import { SpatialFeatureProperties } from '../point/entities/spatial-feature-properties.entity';

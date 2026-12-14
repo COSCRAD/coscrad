@@ -4,12 +4,13 @@ import { ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
 import { SpatialFeatureQueryService } from '../../../domain/services/query-services/spatial-feature-query.service';
 import { ResourceType } from '../../../domain/types/ResourceType';
+import { extractPathsFromUserFilter } from '../../../lib/coscrad-query-language';
 import { InternalError } from '../../../lib/errors/InternalError';
 import { SpatialFeatureViewModel } from '../../../queries/buildViewModelForResource/viewModels/spatial-data/spatial-feature.view-model';
 import { ResourceController } from '../../domain-modules/web-of-knowledge';
 import { CoscradInvalidUserInputException } from '../response-mapping/CoscradExceptions';
 import buildByIdApiParamMetadata from './common/buildByIdApiParamMetadata';
-import { extractPathsFromUserFilter, UserQueryOptions } from './term.controller';
+import { UserQueryOptions } from './term.controller';
 
 // TODO reorganize this, so its with spatial feature
 @ResourceController({
