@@ -196,6 +196,10 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
         return new GeospatialMapViewModel(dto);
     }
 
+    static getIndexScopedCommands(): string[] {
+        return ['CREATE_GEOSPATIAL_MAP'];
+    }
+
     static fromMapCreated(event: MapCreated): GeospatialMapViewModel {
         const {
             payload: {
