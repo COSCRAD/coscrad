@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 // //////////////////////////////////// The above is a polyfill for the `Reflect` api and must come first
-import { bootstrapDynamicTypes, NonEmptyString, URL, UUID } from '../index';
+import { bootstrapDynamicTypes, CoscradDataType, NonEmptyString, URL, UUID } from '../index';
 import {
     BindToViewState,
     Enum,
@@ -18,6 +18,7 @@ import {
 } from '../lib/decorators';
 import { BooleanDataType } from '../lib/decorators/Boolean';
 import { PageNumber } from '../lib/decorators/PageNumber';
+import { Tuple } from '../lib/decorators/Tuple';
 import { TypeDecoratorOptions } from '../lib/decorators/types/TypeDecoratorOptions';
 import { BibliographicSubjectCreatorType, CoscradEnum } from '../lib/enums';
 import { CoscradUserRole } from '../lib/enums/CoscradUserRole';
@@ -165,6 +166,14 @@ export class Widget {
     @NonNegativeFiniteNumber(buildDummyLabelAndDescription('rivetPoint'))
     rivetPoint = 66.74; // presumably this is less than the `width` in the toy model
 
+    @Tuple(
+        {
+            types: [CoscradDataType.FiniteNumber, CoscradDataType.FiniteNumber],
+        },
+        { ...buildDummyLabelAndDescription('location') }
+    )
+    location = [52.1, -122.1] as [number, number];
+
     constructor(dto: Widget) {
         Object.assign(this, dto);
     }
@@ -241,4 +250,6 @@ export const buildValidWidgetDto = (): Widget => ({
     rivetPoint: 20.123,
 
     pageNumber: '1230',
+
+    location: [110, -55.5],
 });
