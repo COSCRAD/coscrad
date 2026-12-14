@@ -6,7 +6,11 @@ import {
     isComplexCoscradDataTypeDefinition,
 } from '@coscrad/api-interfaces';
 /* eslint-disable-next-line */
-import { ComplexCoscradDataType, SimpleCoscradPropertyTypeDefinition } from '@coscrad/data-types';
+import {
+    ComplexCoscradDataType,
+    getConstraintNamesForCoscradDataType,
+    SimpleCoscradPropertyTypeDefinition,
+} from '@coscrad/data-types';
 import { isDeepStrictEqual } from 'util';
 /* eslint-disable-next-line */
 import {
@@ -14,7 +18,6 @@ import {
     isConstraintSatisfied,
     isNullOrUndefined,
 } from '@coscrad/validation-constraints';
-import { getConstraintNamesForCoscradDataType } from './get-constraint-names-for-coscrad-data-type';
 import { validateCoscradModelInstance } from './validate-coscrad-model-instance';
 
 const validateSingleConstraint = (
@@ -175,6 +178,63 @@ export const validateCoscradModelProperty = (
 
             return [];
         }
+
+        if (complexDataType === ComplexCoscradDataType.tuple) {
+            // TODO Why no type safety here?
+            const { types } = propertyTypeDefinition as { types: CoscradDataType[] };
+
+            if (!Array.isArray(actualPropertyValue)) {
+                return [
+                    new Error(
+                        `Property ${propertyName} has failed nested validation. Expected a Tuple with types:[${types.join(
+                            ','
+                        )}]`
+                    ),
+                ];
+            }
+
+            if (actualPropertyValue.length !== types.length) {
+                return [
+                    new Error(
+                        `Property ${propertyName} has failed nested validation. Expected a Tuple with [${types.length}] elements, but received [${actualPropertyValue.length}].`
+                    ),
+                ];
+            }
+
+            /**
+             * TODO Actually, we want to validate each element against all of its constraints one at a time.
+             */
+            const constraints = types.map((nextDataType) =>
+                getConstraintNamesForCoscradDataType(nextDataType, { isOptional, isArray })
+            );
+
+            const validationResultsPerElement = constraints.map((constraintsForElement, index) =>
+                constraintsForElement.reduce(
+                    (allErrors: Error[], constraintName) => [
+                        ...allErrors,
+                        ...validateSingleConstraint(
+                            propertyName,
+                            actualPropertyValue[index],
+                            constraintName
+                        ),
+                    ],
+                    []
+                )
+            );
+
+            return validationResultsPerElement.flatMap((errorsForThisElement, index) =>
+                errorsForThisElement.length > 0
+                    ? [
+                          new Error(
+                              `Property ${propertyName} has failed nested validation at element [${index}]. Inner errors:${errorsForThisElement
+                                  .map(({ message }) => message)
+                                  .join('\n')}`
+                          ),
+                      ]
+                    : []
+            );
+        }
+        // TODO exhaustive check?
     }
 
     // investigate why `isComplexCoscradDataTypeDefinition` is not working as a typeguard here

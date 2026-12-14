@@ -1,6 +1,7 @@
 import { COSCRAD_DATA_TYPE_METADATA } from '../constants';
 import { EnumTypeDefinition } from '../types/ComplexDataTypes/EnumTypeDefinition';
 import { NestedTypeDefinition } from '../types/ComplexDataTypes/NestedTypeDefinition';
+import { TupleTypeDefinition } from '../types/ComplexDataTypes/TupleTypeDefinition';
 import { UnionDataTypeDefinition } from '../types/ComplexDataTypes/UnionDataTypeDefinition';
 import { CoscradDataType, isCoscradDataType } from '../types/CoscradDataType';
 import getCoscradDataSchemaFromPrototype from './getCoscradDataSchemaFromPrototype';
@@ -21,7 +22,8 @@ export default (
         | CoscradDataType
         | EnumTypeDefinition
         | NestedTypeDefinition
-        | UnionDataTypeDefinition,
+        | UnionDataTypeDefinition
+        | TupleTypeDefinition,
     { isOptional, isArray, isPrivate, label, description }: OptionalMetadata
 ): void => {
     const existingMeta = getCoscradDataSchemaFromPrototype(target);
