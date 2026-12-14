@@ -173,7 +173,7 @@ describe(`when querying for a geospatial map: fetch many`, () => {
             await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
         });
 
-        it(`should return the unpublished geospatial map`, async () => {
+        it(`should return all maps (including those that are unpublished)`, async () => {
             const res = await request(app.getHttpServer()).post(indexEndpoint);
 
             expect(res.status).toBe(HttpStatusCode.createdResource);
@@ -194,7 +194,7 @@ describe(`when querying for a geospatial map: fetch many`, () => {
             await setItUp(new CoscradUserWithGroups(coscradAdminUser, []));
         });
 
-        it(`should return the all maps`, async () => {
+        it(`should return all the maps (including those that are unpublished)`, async () => {
             const res = await request(app.getHttpServer()).post(indexEndpoint);
 
             expect(res.status).toBe(HttpStatusCode.createdResource);

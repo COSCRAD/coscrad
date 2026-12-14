@@ -1,5 +1,8 @@
 import { INDEX_SCOPED_COMMANDS } from '../constants';
 
+/**
+ * @deprecated declare a `static getIndexScopedCommands(): string[]{...}` on the view model class instead.
+ */
 export function RegisterIndexScopedCommands(commandIds: string[]): ClassDecorator {
     return (target: Object) => {
         /**

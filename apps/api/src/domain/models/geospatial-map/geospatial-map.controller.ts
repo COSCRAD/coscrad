@@ -35,7 +35,7 @@ export class GeospatialMapController {
     @UseGuards(OptionalJwtAuthGuard)
     @Post('')
     async fetchMany(@Request() req, @Body() userQueryOptions?: UserQueryOptions) {
-        // TODO share this with other controllers
+        // TODO share filter validation logic with other controllers
         const { filter } = userQueryOptions || {};
 
         if (filter) {
