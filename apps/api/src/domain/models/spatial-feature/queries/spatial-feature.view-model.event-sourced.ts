@@ -1,9 +1,15 @@
-import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
+import {
+    AggregateType,
+    CoscradDataType,
+    GeometricFeatureType,
+    ResourceType,
+} from '@coscrad/api-interfaces';
 import {
     BooleanDataType,
     ExternalEnum,
     FromDomainModel,
     NestedDataType,
+    Tuple,
 } from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
@@ -45,6 +51,15 @@ export class GeometryViewModel {
     )
     type: GeometricFeatureType;
 
+    @Tuple(
+        {
+            types: [CoscradDataType.FiniteNumber, CoscradDataType.FiniteNumber],
+        },
+        {
+            label: 'coordinates',
+            description: 'the geospatial coordinates for this point, line or polygon',
+        }
+    )
     coordinates: PointTuple | PointTuple[] | PointTuple[][];
 }
 
