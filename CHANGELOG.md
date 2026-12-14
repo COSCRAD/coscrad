@@ -11,6 +11,7 @@ circling back to this.
 
 #### Relevant Commits
 
+-   fix: opt in to note denormalization for spatial features (#843)
 -   feat: support geospatial map index queries (#846)
 -   feat: support geospatial map detail queries (#844)
 -   feat: introduce event consumer for SPATIAL_FEATURE_ADDED_TO_MAP (#842)

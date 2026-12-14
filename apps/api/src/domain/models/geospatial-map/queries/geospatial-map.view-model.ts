@@ -58,8 +58,8 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
     readonly type = ResourceType.map;
 
     @NonEmptyString({
-        label: 'id for the geospatial map',
-        description: 'id for the geospatial map',
+        label: 'ID',
+        description: 'unique identifier for this map',
     })
     id: string;
 
@@ -173,10 +173,6 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
         return allActions;
     }
 
-    getCompositeIdentifier(): { type: AggregateType; id: string } {
-        throw new Error('Method not implemented.');
-    }
-
     public forUser(userWithGroups: CoscradUserWithGroups): Maybe<GeospatialMapViewModel> {
         if (this.isPublished || this.accessControlList.canUserWithGroups(userWithGroups)) {
             // TODO convert to a DTO and remove private props here
@@ -227,5 +223,12 @@ export class GeospatialMapViewModel implements DetailScopedCommandWriteContext {
         });
 
         return instance;
+    }
+
+    getCompositeIdentifier(): GeospatialMapCompositeIdentifier {
+        return {
+            type: AggregateType.map,
+            id: this.id,
+        };
     }
 }

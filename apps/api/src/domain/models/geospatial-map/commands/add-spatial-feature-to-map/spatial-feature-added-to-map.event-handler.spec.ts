@@ -13,13 +13,13 @@ import { ArangoConnectionProvider } from '../../../../../persistence/database/ar
 import { ArangoDatabaseProvider } from '../../../../../persistence/database/database.provider';
 import { PersistenceModule } from '../../../../../persistence/persistence.module';
 import generateDatabaseNameForTestSuite from '../../../../../persistence/repositories/__tests__/generateDatabaseNameForTestSuite';
-import { SpatialFeatureViewModel } from '../../../../../queries/buildViewModelForResource/viewModels/spatial-data/spatial-feature.view-model';
 import { TestEventStream } from '../../../../../test-data/events';
 import { buildTestInstance } from '../../../../../test-data/utilities';
 import {
     ISpatialFeatureQueryRepository,
     SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN,
 } from '../../../spatial-feature/queries/spatial-feature-query-repository.interface';
+import { EventSourcedSpatialFeatureViewModel } from '../../../spatial-feature/queries/spatial-feature.view-model.event-sourced';
 import buildDummyUuid from '../../../__tests__/utilities/buildDummyUuid';
 import { GeospatialMapViewModel } from '../../queries/geospatial-map.view-model';
 import { ArangoGeospatialMapQueryRepository } from '../../repositories/arango-geospatial-map-query-repository';
@@ -49,7 +49,7 @@ const spatialFeatureId = buildDummyUuid(12);
 
 const secondSpatialFeatureId = buildDummyUuid(13);
 
-const existingSpatialFeatureView = buildTestInstance(SpatialFeatureViewModel, {
+const existingSpatialFeatureView = buildTestInstance(EventSourcedSpatialFeatureViewModel, {
     id: spatialFeatureId,
 });
 
@@ -63,7 +63,7 @@ const spatialFeatureAddedToMap = mapCreated.andThen<SpatialFeatureAddedToMap>(
     SpatialFeatureAddedToMap
 );
 
-const secondExistingSpatialFeatureView = buildTestInstance(SpatialFeatureViewModel, {
+const secondExistingSpatialFeatureView = buildTestInstance(EventSourcedSpatialFeatureViewModel, {
     id: secondSpatialFeatureId,
 });
 
@@ -173,9 +173,6 @@ describe(`SpatialFeatureAddedToMapEventHandler.handle`, () => {
 
             expect(geometry).toEqual(existingSpatialFeatureView.geometry);
 
-            // TODO Deal with maps disappearing during serialization here
-            delete properties.alternativeNamesByLabel;
-
             expect(properties).toEqual(existingSpatialFeatureView.properties);
         });
     });
@@ -210,9 +207,6 @@ describe(`SpatialFeatureAddedToMapEventHandler.handle`, () => {
             expect(foundId).toBe(secondSpatialFeatureId);
 
             expect(geometry).toEqual(secondExistingSpatialFeatureView.geometry);
-
-            // TODO Deal with maps disappearing during serialization here
-            delete properties.alternativeNamesByLabel;
 
             expect(properties).toEqual(existingSpatialFeatureView.properties);
         });
