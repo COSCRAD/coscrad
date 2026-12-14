@@ -218,6 +218,8 @@ import {
     CreatePointCommandHandler,
 } from '../../../domain/models/spatial-feature/point/commands';
 import { Point } from '../../../domain/models/spatial-feature/point/entities/point.entity';
+import { SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN } from '../../../domain/models/spatial-feature/queries/spatial-feature-query-repository.interface';
+import { ArangoSpatialFeatureQueryRepository } from '../../../domain/models/spatial-feature/repositories/arango-spatial-feature-query-repository';
 import {
     CreateTag,
     CreateTagCommandHandler,
@@ -680,6 +682,15 @@ export default async (
                 inject: [ArangoConnectionProvider],
             },
             {
+                provide: SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN,
+                useFactory: (arangoConnectionProvider: ArangoConnectionProvider) =>
+                    new ArangoSpatialFeatureQueryRepository(
+                        arangoConnectionProvider,
+                        new ConsoleCoscradCliLogger()
+                    ),
+                inject: [ArangoConnectionProvider],
+            },
+            {
                 provide: PLAYLIST_QUERY_REPOSITORY_TOKEN,
                 useFactory: (arangoConnectionProvider: ArangoConnectionProvider) =>
                     new ArangoPlaylistQueryRepository(arangoConnectionProvider),
@@ -721,6 +732,7 @@ export default async (
                     playlistQueryRepository: ArangoPlaylistQueryRepository,
                     songQueryRepository: ArangoSongQueryRepository,
                     digitalTextQueryRepository: ArangoDigitalTextQueryRepository,
+                    spatialFeatureQueryRepository: ArangoSpatialFeatureQueryRepository,
                     tagQueryRepository: ArangoTagQueryRepository,
                     noteQueryRepository: ArangoNoteQueryRepository
                 ): IQueryRepositoryProvider => {
@@ -733,6 +745,7 @@ export default async (
                         playlistQueryRepository,
                         songQueryRepository,
                         digitalTextQueryRepository,
+                        spatialFeatureQueryRepository,
                         tagQueryRepository,
                         noteQueryRepository
                     );
@@ -746,6 +759,7 @@ export default async (
                     PLAYLIST_QUERY_REPOSITORY_TOKEN,
                     SONG_QUERY_REPOSITORY_TOKEN,
                     DIGITAL_TEXT_QUERY_REPOSITORY_PROVIDER_TOKEN,
+                    SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN,
                     TAG_QUERY_REPOSITORY_PROVIDER_TOKEN,
                     NOTE_QUERY_REPOSITORY_PROVIDER_TOKEN,
                 ],
