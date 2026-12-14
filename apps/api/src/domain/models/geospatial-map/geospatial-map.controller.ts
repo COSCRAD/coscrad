@@ -2,13 +2,11 @@ import { getCoscradDataSchema, validateFieldPathForCoscradModel } from '@coscrad
 import { Body, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import buildByIdApiParamMetadata from '../../../app/controllers/resources/common/buildByIdApiParamMetadata';
-import {
-    extractPathsFromUserFilter,
-    UserQueryOptions,
-} from '../../../app/controllers/resources/term.controller';
+import { UserQueryOptions } from '../../../app/controllers/resources/term.controller';
 import { CoscradInvalidUserInputException } from '../../../app/controllers/response-mapping/CoscradExceptions';
 import { ResourceController } from '../../../app/domain-modules/web-of-knowledge';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
+import { extractPathsFromUserFilter } from '../../../lib/coscrad-query-language';
 import { InternalError } from '../../../lib/errors/InternalError';
 import { ResourceType } from '../../types/ResourceType';
 import { GeospatialMapQueryService } from './geospatial-map-query.service';

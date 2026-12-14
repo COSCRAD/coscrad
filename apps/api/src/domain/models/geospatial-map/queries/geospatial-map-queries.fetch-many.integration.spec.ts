@@ -47,6 +47,10 @@ const unpublishedMapWithUserInACL = buildTestInstance(GeospatialMapViewModel, {
     }),
 });
 
+const numberOfUnpublishedGeospatialMaps = 2;
+
+const numberOfPublishedGeospatialMaps = 1;
+
 describe(`when querying for a geospatial map: fetch many`, () => {
     let app: INestApplication;
 
@@ -145,14 +149,17 @@ describe(`when querying for a geospatial map: fetch many`, () => {
             await setItUp(new CoscradUserWithGroups(ordinaryUser, []));
         });
 
-        it(`should not return the unpublished geospatial map`, async () => {
+        it(`only return the published geospatial map`, async () => {
             const res = await request(app.getHttpServer()).post(indexEndpoint);
 
             expect(res.status).toBe(HttpStatusCode.createdResource);
 
             expect(res.body.entities).toHaveLength(2);
 
-            // TODO check which IDs are returned
+            // `.toContainEqual` was failing for some reason, even though logging identical (by value) arrays
+            expect(res.body.entities.map(({ id }) => id).sort()).toEqual(
+                [publishedMap.id, unpublishedMapWithUserInACL.id].sort()
+            );
         });
     });
 
@@ -168,11 +175,6 @@ describe(`when querying for a geospatial map: fetch many`, () => {
 
         it(`should return the unpublished geospatial map`, async () => {
             const res = await request(app.getHttpServer()).post(indexEndpoint);
-
-            // TODO calculate these at the top
-            const numberOfUnpublishedGeospatialMaps = 2;
-
-            const numberOfPublishedGeospatialMaps = 1;
 
             expect(res.status).toBe(HttpStatusCode.createdResource);
 
@@ -194,10 +196,6 @@ describe(`when querying for a geospatial map: fetch many`, () => {
 
         it(`should return the all maps`, async () => {
             const res = await request(app.getHttpServer()).post(indexEndpoint);
-
-            const numberOfPublishedGeospatialMaps = 1;
-
-            const numberOfUnpublishedGeospatialMaps = 2;
 
             expect(res.status).toBe(HttpStatusCode.createdResource);
 
