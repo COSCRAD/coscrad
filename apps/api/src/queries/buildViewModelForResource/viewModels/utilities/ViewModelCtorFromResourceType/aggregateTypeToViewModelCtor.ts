@@ -3,6 +3,7 @@ import { GeospatialMap } from '../../../../../domain/models/geospatial-map/geosp
 import { MediaItemViewModel } from '../../../../../domain/models/media-item/queries/media-item.view-model';
 import { PhotographViewModel } from '../../../../../domain/models/photograph/queries/photograph.view-model';
 import { EventSourcedSongViewModel } from '../../../../../domain/models/song/queries/song.view-model.event.sourced';
+import { EventSourcedSpatialFeatureViewModel } from '../../../../../domain/models/spatial-feature/queries/spatial-feature.view-model.event-sourced';
 import { AggregateType } from '../../../../../domain/types/AggregateType';
 import { CategorizableType } from '../../../../../domain/types/CategorizableType';
 import { ResourceType } from '../../../../../domain/types/ResourceType';
@@ -17,7 +18,6 @@ import { CoscradContributorViewModel } from '../../coscrad-contributor.view-mode
 import { CoscradUserGroupViewModel } from '../../coscrad-user-group.view-model';
 import { CoscradUserViewModel } from '../../coscrad-user.view-model';
 import { PlaylistViewModel } from '../../playlist.view-model';
-import { SpatialFeatureViewModel } from '../../spatial-data/spatial-feature.view-model';
 import { TagViewModel } from '../../tag.view-model';
 import { TermViewModel } from '../../term.view-model';
 import { VocabularyListViewModel } from '../../vocabulary-list.view-model';
@@ -37,7 +37,7 @@ export const aggregateTypeToViewModelCtor: {
     [ResourceType.mediaItem]: MediaItemViewModel,
     [ResourceType.photograph]: PhotographViewModel,
     [ResourceType.song]: EventSourcedSongViewModel,
-    [ResourceType.spatialFeature]: SpatialFeatureViewModel,
+    [ResourceType.spatialFeature]: EventSourcedSpatialFeatureViewModel,
     [ResourceType.map]: GeospatialMap,
     [ResourceType.term]: TermViewModel,
     [ResourceType.audioItem]: EventSourcedAudioItemViewModel,
