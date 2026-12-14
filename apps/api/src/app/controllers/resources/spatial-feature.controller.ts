@@ -2,11 +2,11 @@ import { getCoscradDataSchema, validateFieldPathForCoscradModel } from '@coscrad
 import { Body, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import { OptionalJwtAuthGuard } from '../../../authorization/optional-jwt-auth-guard';
+import { EventSourcedSpatialFeatureViewModel } from '../../../domain/models/spatial-feature/queries/spatial-feature.view-model.event-sourced';
 import { SpatialFeatureQueryService } from '../../../domain/services/query-services/spatial-feature-query.service';
 import { ResourceType } from '../../../domain/types/ResourceType';
 import { extractPathsFromUserFilter } from '../../../lib/coscrad-query-language';
 import { InternalError } from '../../../lib/errors/InternalError';
-import { SpatialFeatureViewModel } from '../../../queries/buildViewModelForResource/viewModels/spatial-data/spatial-feature.view-model';
 import { ResourceController } from '../../domain-modules/web-of-knowledge';
 import { CoscradInvalidUserInputException } from '../response-mapping/CoscradExceptions';
 import buildByIdApiParamMetadata from './common/buildByIdApiParamMetadata';
@@ -40,7 +40,7 @@ export class SpatialFeatureController {
 
         // TODO do this in middleware
         if (filter) {
-            const schema = getCoscradDataSchema(SpatialFeatureViewModel);
+            const schema = getCoscradDataSchema(EventSourcedSpatialFeatureViewModel);
 
             const allPaths = extractPathsFromUserFilter(filter);
 
