@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`when querying for a geospatial map: fetch many when the user is a project admin should return the all maps 1`] = `
+exports[`when querying for a geospatial map: fetch many when the user is a project admin should return all the maps (including those that are unpublished) 1`] = `
 [
   {
     "actions": [

@@ -15,7 +15,7 @@ import { fetchActionsForUser } from '../../services/query-services/utilities/fet
 import { AggregateId } from '../../types/AggregateId';
 import { ResourceType } from '../../types/ResourceType';
 import { CoscradUserWithGroups } from '../user-management/user/entities/user/coscrad-user-with-groups';
-import { GeospatialMap } from './geospatial-map.entity';
+import { GeospatialMapViewModel } from './queries/geospatial-map.view-model';
 import {
     GEOSPATIAL_MAP_QUERY_REPOSITORY_TOKEN,
     IGeospatialMapQueryRepository,
@@ -66,7 +66,7 @@ export class GeospatialMapQueryService {
 
                 return entity as IGeospatialMapViewModel;
             }),
-            indexScopedActions: this.fetchUserActions(userWithGroups, [GeospatialMap]),
+            indexScopedActions: this.fetchUserActions(userWithGroups, [GeospatialMapViewModel]),
             page,
             count,
         };
