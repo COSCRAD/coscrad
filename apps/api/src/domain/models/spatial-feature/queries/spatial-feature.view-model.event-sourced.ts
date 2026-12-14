@@ -1,5 +1,10 @@
 import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
-import { BooleanDataType, FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import {
+    BooleanDataType,
+    ExternalEnum,
+    FromDomainModel,
+    NestedDataType,
+} from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
 import { Ctor } from '../../../../lib/types/Ctor';
@@ -29,11 +34,19 @@ import { SpatialFeatureProperties } from '../point/entities/spatial-feature-prop
 
 type PointTuple = [number, number];
 
-// TODO make this a class
-export type GeometryViewModel = {
+export class GeometryViewModel {
+    @ExternalEnum(
+        {
+            labelsAndValues: [{ label: 'point', value: GeometricFeatureType.point }],
+            enumName: 'GeometricFeatureType',
+            enumLabel: 'geometric feature type',
+        },
+        { description: 'the geometry type for this spatial feature', label: 'geometry type' }
+    )
     type: GeometricFeatureType;
+
     coordinates: PointTuple | PointTuple[] | PointTuple[][];
-};
+}
 
 @CoscradDataExample<EventSourcedSpatialFeatureViewModel>({
     example: {
