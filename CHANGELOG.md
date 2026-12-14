@@ -11,6 +11,12 @@ circling back to this.
 
 #### Relevant Commits
 
+-   feat: support geospatial map index queries (#846)
+-   feat: support geospatial map detail queries (#844)
+-   feat: introduce event consumer for SPATIAL_FEATURE_ADDED_TO_MAP (#842)
+-   feat: introduce event consumer for MAP_NAME_TRANSLATED (#841)
+-   feat: introduce event consumer for MAP_CREATED (#840)
+-   feat: implement query repository for geospatial map (#838)
 -   feat: introduce ADD_SPATIAL_FEATURE_TO_MAP (#836)
 -   fix: register event consumers for SPATIAL_FEATURES (#835)
 -   feat: introduce TRANSLATE_MAP_NAME (#833)
