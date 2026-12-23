@@ -38,6 +38,7 @@ export class GeospatialMapController {
         // TODO share filter validation logic with other controllers
         const { filter } = userQueryOptions || {};
 
+        // TODO do this in middleware
         if (filter) {
             const schema = getCoscradDataSchema(GeospatialMapViewModel);
 

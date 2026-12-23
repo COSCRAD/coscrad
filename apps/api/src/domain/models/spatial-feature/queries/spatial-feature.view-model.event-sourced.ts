@@ -2,6 +2,8 @@ import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-
 import { BooleanDataType, NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
+import { Maybe } from '../../../../lib/types/maybe';
+import { NotFound } from '../../../../lib/types/not-found';
 import cloneToPlainObject from '../../../../lib/utilities/cloneToPlainObject';
 import { ConnectionRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels';
 import { NoteRecordForResourceViewModel } from '../../../../queries/buildViewModelForResource/viewModels/note-record-for-resource.view-model';
@@ -11,9 +13,11 @@ import { DTO } from '../../../../types/DTO';
 import { buildMultilingualTextWithSingleItem } from '../../../common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
+import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { ContributionSummary } from '../../user-management';
+import { CoscradUserWithGroups } from '../../user-management/user/entities/user/coscrad-user-with-groups';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
-import { PointCreated, SpatialFeatureCompositeIdentifier } from '../point/commands';
+import { PointCreated } from '../point/commands';
 import { SpatialFeatureProperties } from '../point/entities/spatial-feature-properties.entity';
 
 type PointTuple = [number, number];
@@ -30,6 +34,7 @@ export type GeometryViewModel = {
         id: buildDummyUuid(4),
         isPublished: true,
         name: buildMultilingualTextWithSingleItem('test point name'),
+        accessControlList: new AccessControlList().toDTO(),
         tags: [],
         notes: {},
         connections: {},
@@ -53,19 +58,27 @@ export class EventSourcedSpatialFeatureViewModel {
         description: 'uniquely identifies an entity from other entities of the same type',
     })
     @NonEmptyString({
-        label: 'id',
+        label: 'ID',
         description: 'uniquely identifies this amongst other spatial features',
     })
     readonly id: string;
 
-    // @NestedDataType(MultilingualText, {
-    //     description: `multilingual text name of the entity`,
-    //     label: `name`,
-    // })
-    // @ComputedField ??
-    get name(): MultilingualText {
-        return this.properties.name;
-    }
+    // @ComputedField
+    // get name(): MultilingualText {
+    //     return this.properties.name;
+    // }
+    @NestedDataType(MultilingualText, {
+        description: `multilingual text name of the entity`,
+        label: `name`,
+    })
+    name: MultilingualText;
+
+    @NestedDataType(ContributionSummary, {
+        label: 'contributions',
+        description: 'a list of all descriptions to the development of this resource',
+        isArray: true,
+    })
+    contributions: ContributionSummary[];
 
     @BooleanDataType({
         label: 'is published',
@@ -73,11 +86,11 @@ export class EventSourcedSpatialFeatureViewModel {
     })
     isPublished: boolean;
 
-    @NestedDataType(ContributionSummary, {
-        label: 'contributions',
-        description: 'a list of all contributions to the development of this resource',
+    @NestedDataType(AccessControlList, {
+        label: 'access control list',
+        description: 'includes lists of IDs for users and user groups who can read this resource',
     })
-    contributions: ContributionSummary[];
+    accessControlList: AccessControlList;
 
     @NestedDataType(EventSourcedTagViewModel, {
         label: 'tags',
@@ -99,11 +112,16 @@ export class EventSourcedSpatialFeatureViewModel {
      * This name is in keeping with the GEOJSON standard. It holds all non-geometry
      * properties that are associated with the identity of this spatial feature.
      */
+    // @NestedDataType(SpatialFeatureProperties, {
+    //     label: 'properties',
+    //     description: `custom properties for this spatial feature (isolated per the GeoJSON standard)`,
+    // })
     readonly properties: SpatialFeatureProperties;
 
     constructor(viewModelDto: {
         id: string;
         isPublished: boolean;
+        accessControlList: DTO<AccessControlList>;
         contributions: DTO<ContributionSummary>[];
         tags: DTO<EventSourcedTagViewModel>[];
         notes: Record<AggregateId, NoteRecordForResourceViewModel>;
@@ -111,12 +129,23 @@ export class EventSourcedSpatialFeatureViewModel {
         geometry: DTO<GeometryViewModel>;
         properties: DTO<SpatialFeatureProperties>;
     }) {
-        const { geometry, properties, id, tags, notes, connections, isPublished, contributions } =
-            viewModelDto;
+        const {
+            geometry,
+            properties,
+            id,
+            tags,
+            notes,
+            connections,
+            isPublished,
+            contributions,
+            accessControlList,
+        } = viewModelDto;
 
         this.id = id;
 
         this.isPublished = isBoolean(isPublished) ? isPublished : false;
+
+        this.accessControlList = new AccessControlList(accessControlList);
 
         this.tags = Array.isArray(tags) ? tags.map((t) => new EventSourcedTagViewModel(t)) : [];
 
@@ -131,13 +160,60 @@ export class EventSourcedSpatialFeatureViewModel {
         this.geometry = cloneToPlainObject(geometry);
 
         this.properties = new SpatialFeatureProperties(properties);
+
+        // TODO replace this with a getter
+        // We denormallize this because the client currently requires every resource to have a top-level `name`
+        this.name = this.properties.name;
     }
 
-    getCompositeIdentifier(): SpatialFeatureCompositeIdentifier {
+    getAvailableCommands(): string[] {
+        const allActions: string[] = [];
+
+        if (this.isPublished) {
+            allActions.push('UNPUBLISH_RESOURCE');
+        } else {
+            allActions.push('PUBLISH_RESOURCE');
+        }
+
+        /**
+         * Note we could limit these to being bilingual (as a matter of UX)
+         * by checking `if(this.name.hasTranslation()){...}` first.
+         *
+         * Note that in the future, we will bind this to the specifid property
+         * being translated.
+         */
+        allActions.push('TRANSLATE_SPATIAL_FEATURE_NAME');
+
+        allActions.push(
+            'ADD_ALTERNATIVE_NAME_FOR_SPATIAL_FEATURE',
+            'CREATE_NOTE_ABOUT_RESOURCE',
+            'CONNECT_RESOURCES_WITH_NOTE',
+            'TAG_RESOURCE',
+            'DELETE_RESOURCE_OR_NOTE'
+        );
+
+        return allActions;
+    }
+
+    getCompositeIdentifier(): { type: ResourceType; id: string } {
         return {
             type: AggregateType.spatialFeature,
             id: this.id,
         };
+    }
+
+    public forUser(
+        userWithGroups: CoscradUserWithGroups
+    ): Maybe<EventSourcedSpatialFeatureViewModel> {
+        if (this.isPublished || this.accessControlList.canUserWithGroups(userWithGroups)) {
+            Object.assign(this, {
+                actions: this.getAvailableCommands(),
+            });
+
+            return this;
+        }
+
+        return NotFound;
     }
 
     // TODO static fromPointCreated
@@ -174,6 +250,7 @@ export class EventSourcedSpatialFeatureViewModel {
                 ),
             },
             isPublished: false,
+            accessControlList: new AccessControlList(),
             contributions: [],
             connections: {},
             tags: [],
