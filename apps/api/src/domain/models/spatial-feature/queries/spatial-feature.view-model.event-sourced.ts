@@ -112,6 +112,10 @@ export class EventSourcedSpatialFeatureViewModel {
      * This name is in keeping with the GEOJSON standard. It holds all non-geometry
      * properties that are associated with the identity of this spatial feature.
      */
+    // @NestedDataType(SpatialFeatureProperties, {
+    //     label: 'properties',
+    //     description: `custom properties for this spatial feature (isolated per the GeoJSON standard)`,
+    // })
     readonly properties: SpatialFeatureProperties;
 
     constructor(viewModelDto: {

@@ -115,11 +115,22 @@ const resourceDescriptions: Pick<AggregateInfo, 'type' | 'description'>[] = [
  * the schema later (after dynamic types have been bootstrapped in case there are
  * union member annotations).
  */
-export const buildAllAggregateDescriptions = (): Omit<AggregateInfo, 'link'>[] =>
-    resourceDescriptions.map(({ type: resourceType, description }) => ({
-        type: resourceType,
-        description,
-        label: formatResourceType(resourceType),
-        pluralLabel: getPluralLabelForAggregateType(resourceType),
-        schema: getCoscradDataSchema(getViewModelCtorFromAggregateType(resourceType)),
-    }));
+export const buildAllAggregateDescriptions = (): Omit<AggregateInfo, 'link'>[] => {
+    return resourceDescriptions.map(({ type: resourceType, description }) => {
+        const ViewModelCtor = getViewModelCtorFromAggregateType(resourceType);
+
+        const schema = getCoscradDataSchema(ViewModelCtor);
+
+        if (resourceType === ResourceType.spatialFeature) {
+            console.log('wacko');
+        }
+
+        return {
+            type: resourceType,
+            description,
+            label: formatResourceType(resourceType),
+            pluralLabel: getPluralLabelForAggregateType(resourceType),
+            schema,
+        };
+    });
+};
