@@ -5,6 +5,12 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
   {
     "actions": [
       "UNPUBLISH_RESOURCE",
+      "TRANSLATE_SPATIAL_FEATURE_NAME",
+      "ADD_ALTERNATIVE_NAME_FOR_SPATIAL_FEATURE",
+      "CREATE_NOTE_ABOUT_RESOURCE",
+      "CONNECT_RESOURCES_WITH_NOTE",
+      "TAG_RESOURCE",
+      "DELETE_RESOURCE_OR_NOTE",
     ],
     "connections": {},
     "contributions": [],
@@ -17,6 +23,15 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
     },
     "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100002",
     "isPublished": true,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "the point",
+        },
+      ],
+    },
     "notes": {},
     "properties": {
       "alternativeNamesByLabel": {},
@@ -45,6 +60,12 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
   {
     "actions": [
       "PUBLISH_RESOURCE",
+      "TRANSLATE_SPATIAL_FEATURE_NAME",
+      "ADD_ALTERNATIVE_NAME_FOR_SPATIAL_FEATURE",
+      "CREATE_NOTE_ABOUT_RESOURCE",
+      "CONNECT_RESOURCES_WITH_NOTE",
+      "TAG_RESOURCE",
+      "DELETE_RESOURCE_OR_NOTE",
     ],
     "connections": {},
     "contributions": [],
@@ -57,6 +78,15 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
     },
     "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100003",
     "isPublished": false,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "the point",
+        },
+      ],
+    },
     "notes": {},
     "properties": {
       "alternativeNamesByLabel": {},
@@ -85,6 +115,12 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
   {
     "actions": [
       "PUBLISH_RESOURCE",
+      "TRANSLATE_SPATIAL_FEATURE_NAME",
+      "ADD_ALTERNATIVE_NAME_FOR_SPATIAL_FEATURE",
+      "CREATE_NOTE_ABOUT_RESOURCE",
+      "CONNECT_RESOURCES_WITH_NOTE",
+      "TAG_RESOURCE",
+      "DELETE_RESOURCE_OR_NOTE",
     ],
     "connections": {},
     "contributions": [],
@@ -97,6 +133,15 @@ exports[`when querying for a spatial feature: fetch many when the user is a proj
     },
     "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b100004",
     "isPublished": false,
+    "name": {
+      "items": [
+        {
+          "languageCode": "en",
+          "role": "original",
+          "text": "the point",
+        },
+      ],
+    },
     "notes": {},
     "properties": {
       "alternativeNamesByLabel": {},

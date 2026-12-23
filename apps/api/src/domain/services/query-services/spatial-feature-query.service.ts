@@ -82,4 +82,8 @@ export class SpatialFeatureQueryService {
             fetchActionsForUser(this.commandInfoService, systemUser, commandContext)
         );
     }
+
+    static getIndexScopedCommands(): string[] {
+        return ['CREATE_POINT']; // CREATE_LINE, CREATE_POLYGON
+    }
 }
