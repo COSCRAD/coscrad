@@ -185,7 +185,7 @@ export class EventSourcedSpatialFeatureViewModel {
         return allActions;
     }
 
-    getCompositeIdentifier(): { type: AggregateType; id: string } {
+    getCompositeIdentifier(): { type: ResourceType; id: string } {
         return {
             type: AggregateType.spatialFeature,
             id: this.id,
