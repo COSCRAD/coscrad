@@ -3,7 +3,7 @@ import {
     IIndexQueryResult,
     ISpatialFeatureViewModel,
 } from '@coscrad/api-interfaces';
-import { Inject, Injectable, NotImplementedException } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import {
     CommandContext,
     CommandInfoService,
@@ -11,6 +11,7 @@ import {
 import { UserQueryOptions } from '../../../app/controllers/resources/term.controller';
 import { Maybe } from '../../../lib/types/maybe';
 import { isNotFound, NotFound } from '../../../lib/types/not-found';
+import { Point } from '../../models/spatial-feature/point/entities/point.entity';
 import {
     ISpatialFeatureQueryRepository,
     SPATIAL_FEATURE_QUERY_REPOSITORY_TOKEN,
@@ -46,10 +47,31 @@ export class SpatialFeatureQueryService {
     }
 
     async fetchMany(
-        _userWithGroups?: CoscradUserWithGroups,
-        _options?: UserQueryOptions
+        userWithGroups?: CoscradUserWithGroups,
+        options?: UserQueryOptions
     ): Promise<IIndexQueryResult<ISpatialFeatureViewModel>> {
-        throw new NotImplementedException();
+        const { entities, page, count } = await this.spatialFeatureQueryRepo.fetchMany({
+            ...(options || {}),
+            user: userWithGroups,
+        });
+
+        const result = {
+            entities: entities.map((e) => {
+                const entity = e as unknown as ISpatialFeatureViewModel;
+
+                (entity as unknown as ISpatialFeatureViewModel).actions = this.fetchUserActions(
+                    userWithGroups,
+                    [e]
+                );
+
+                return entity as ISpatialFeatureViewModel;
+            }),
+            indexScopedActions: this.fetchUserActions(userWithGroups, [Point]),
+            page,
+            count,
+        };
+
+        return result;
     }
 
     private fetchUserActions(
@@ -59,5 +81,9 @@ export class SpatialFeatureQueryService {
         return commandContexts.flatMap((commandContext) =>
             fetchActionsForUser(this.commandInfoService, systemUser, commandContext)
         );
+    }
+
+    static getIndexScopedCommands(): string[] {
+        return ['CREATE_POINT']; // CREATE_LINE, CREATE_POLYGON
     }
 }
