@@ -58,19 +58,27 @@ export class EventSourcedSpatialFeatureViewModel {
         description: 'uniquely identifies an entity from other entities of the same type',
     })
     @NonEmptyString({
-        label: 'id',
+        label: 'ID',
         description: 'uniquely identifies this amongst other spatial features',
     })
     readonly id: string;
 
-    // @NestedDataType(MultilingualText, {
-    //     description: `multilingual text name of the entity`,
-    //     label: `name`,
-    // })
-    // @ComputedField ??
-    get name(): MultilingualText {
-        return this.properties.name;
-    }
+    // @ComputedField
+    // get name(): MultilingualText {
+    //     return this.properties.name;
+    // }
+    @NestedDataType(MultilingualText, {
+        description: `multilingual text name of the entity`,
+        label: `name`,
+    })
+    name: MultilingualText;
+
+    @NestedDataType(ContributionSummary, {
+        label: 'contributions',
+        description: 'a list of all descriptions to the development of this resource',
+        isArray: true,
+    })
+    contributions: ContributionSummary[];
 
     @BooleanDataType({
         label: 'is published',
@@ -83,12 +91,6 @@ export class EventSourcedSpatialFeatureViewModel {
         description: 'includes lists of IDs for users and user groups who can read this resource',
     })
     accessControlList: AccessControlList;
-
-    @NestedDataType(ContributionSummary, {
-        label: 'contributions',
-        description: 'a list of all contributions to the development of this resource',
-    })
-    contributions: ContributionSummary[];
 
     @NestedDataType(EventSourcedTagViewModel, {
         label: 'tags',
@@ -154,6 +156,10 @@ export class EventSourcedSpatialFeatureViewModel {
         this.geometry = cloneToPlainObject(geometry);
 
         this.properties = new SpatialFeatureProperties(properties);
+
+        // TODO replace this with a getter
+        // We denormallize this because the client currently requires every resource to have a top-level `name`
+        this.name = this.properties.name;
     }
 
     getAvailableCommands(): string[] {
