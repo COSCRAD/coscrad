@@ -1,10 +1,4 @@
-import {
-    CoscradEnum,
-    CoscradUserRole,
-    Enum,
-    NestedDataType,
-    NonEmptyString,
-} from '@coscrad/data-types';
+import { CoscradUserRole, ExternalEnum, NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { RegisterIndexScopedCommands } from '../../../../../../app/controllers/command/command-info/decorators/register-index-scoped-commands.decorator';
 import { UpdateMethod } from '../../../../../../domain/decorators';
 import { InternalError } from '../../../../../../lib/errors/InternalError';
@@ -13,14 +7,14 @@ import { DTO } from '../../../../../../types/DTO';
 import { ResultOrError } from '../../../../../../types/ResultOrError';
 import { buildMultilingualTextWithSingleItem } from '../../../../../common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../../../common/entities/multilingual-text';
-import { Valid, isValid } from '../../../../../domainModelValidators/Valid';
+import { isValid, Valid } from '../../../../../domainModelValidators/Valid';
 import { AggregateCompositeIdentifier } from '../../../../../types/AggregateCompositeIdentifier';
 import { AggregateType } from '../../../../../types/AggregateType';
 import { InMemorySnapshot } from '../../../../../types/ResourceType';
 import { isNullOrUndefined } from '../../../../../utilities/validation/is-null-or-undefined';
-import buildDummyUuid from '../../../../__tests__/utilities/buildDummyUuid';
 import { Aggregate } from '../../../../aggregate.entity';
 import InvalidExternalStateError from '../../../../shared/common-command-errors/InvalidExternalStateError';
+import buildDummyUuid from '../../../../__tests__/utilities/buildDummyUuid';
 import UserIdFromAuthProviderAlreadyInUseError from '../../errors/external-state-errors/UserIdFromAuthProviderAlreadyInUseError';
 import UsernameAlreadyInUseError from '../../errors/external-state-errors/UsernameAlreadyInUseError';
 import UserAlreadyHasRoleError from '../../errors/invalid-state-transition-errors/UserAlreadyHasRoleError';
@@ -68,14 +62,24 @@ export class CoscradUser extends Aggregate {
     })
     readonly profile?: CoscradUserProfile;
 
-    @Enum(CoscradEnum.CoscradUserRole, {
-        isArray: true,
-        label: 'roles',
-        description:
-            "the user's roles, which grant privileges to perform certain read \\ write actions",
-        // i.e., can be empty
-        isOptional: true,
-    })
+    @ExternalEnum(
+        {
+            enumName: 'CoscradUserRole',
+            enumLabel: 'user role',
+            labelsAndValues: Array.from(Object.entries(CoscradUserRole)).map(([label, value]) => ({
+                label,
+                value,
+            })),
+        },
+        {
+            isArray: true,
+            label: 'roles',
+            description:
+                "the user's roles, which grant privileges to perform certain read \\ write actions",
+            // i.e., can be empty
+            isOptional: true,
+        }
+    )
     readonly roles: CoscradUserRole[];
 
     // userData - we may want to store usage data some day- e.g. to store what level the user has completed on a game

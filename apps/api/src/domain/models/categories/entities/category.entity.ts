@@ -14,7 +14,7 @@ import { AggregateType } from '../../../types/AggregateType';
 import { CategorizableType, isCategorizableType } from '../../../types/CategorizableType';
 import { Aggregate } from '../../aggregate.entity';
 
-class CategorizableCompositeIdentifier {
+export class CategorizableCompositeIdentifier {
     @ExternalEnum(
         {
             enumName: 'CategorizableType',

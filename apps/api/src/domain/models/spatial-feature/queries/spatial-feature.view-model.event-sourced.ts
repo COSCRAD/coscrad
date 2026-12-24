@@ -1,5 +1,16 @@
-import { AggregateType, GeometricFeatureType, ResourceType } from '@coscrad/api-interfaces';
-import { BooleanDataType, NestedDataType, NonEmptyString } from '@coscrad/data-types';
+import {
+    AggregateType,
+    CoscradDataType,
+    GeometricFeatureType,
+    ResourceType,
+} from '@coscrad/api-interfaces';
+import {
+    BooleanDataType,
+    ExternalEnum,
+    NestedDataType,
+    NonEmptyString,
+    Tuple,
+} from '@coscrad/data-types';
 import { isBoolean, isNonEmptyObject } from '@coscrad/validation-constraints';
 import { ApiProperty } from '@nestjs/swagger';
 import { Maybe } from '../../../../lib/types/maybe';
@@ -22,11 +33,28 @@ import { SpatialFeatureProperties } from '../point/entities/spatial-feature-prop
 
 type PointTuple = [number, number];
 
-// TODO make this a class
-export type GeometryViewModel = {
+export class GeometryViewModel {
+    @ExternalEnum(
+        {
+            labelsAndValues: [{ label: 'point', value: GeometricFeatureType.point }],
+            enumName: 'GeometricFeatureType',
+            enumLabel: 'geometric feature type',
+        },
+        { description: 'the geometry type for this spatial feature', label: 'geometry type' }
+    )
     type: GeometricFeatureType;
+
+    @Tuple(
+        {
+            types: [CoscradDataType.FiniteNumber, CoscradDataType.FiniteNumber],
+        },
+        {
+            label: 'coordinates',
+            description: 'the geospatial coordinates for this point, line or polygon',
+        }
+    )
     coordinates: PointTuple | PointTuple[] | PointTuple[][];
-};
+}
 
 @CoscradDataExample<EventSourcedSpatialFeatureViewModel>({
     example: {

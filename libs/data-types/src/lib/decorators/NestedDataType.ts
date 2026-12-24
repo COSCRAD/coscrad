@@ -15,12 +15,6 @@ export function NestedDataType(
             return;
         }
 
-        if (propertyKey === 'contributions') {
-            const foo = target.constructor.name;
-
-            console.log(foo);
-        }
-
         const options = mixinDefaultTypeDecoratorOptions(userOptions);
 
         /**

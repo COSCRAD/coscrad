@@ -1,19 +1,51 @@
 import { ICoscradUserViewModel } from '@coscrad/api-interfaces';
-import { CoscradUserRole, FromDomainModel } from '@coscrad/data-types';
+import { CoscradUserRole, ExternalEnum, NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { CoscradUserProfile } from '../../../domain/models/user-management/user/entities/user/coscrad-user-profile.entity';
 import { CoscradUser } from '../../../domain/models/user-management/user/entities/user/coscrad-user.entity';
 import { BaseViewModel } from './base.view-model';
 
-const FromUser = FromDomainModel(CoscradUser);
-
 export class CoscradUserViewModel extends BaseViewModel implements ICoscradUserViewModel {
-    @FromUser
+    @NestedDataType(CoscradUserProfile, {
+        isOptional: true,
+        label: 'profile',
+        description: "the user's profile information",
+    })
     readonly profile: CoscradUserProfile;
 
-    @FromUser
+    @NonEmptyString({
+        label: 'username',
+        description: 'a human-readable identifier for this user',
+    })
     readonly username: string;
 
-    @FromUser
+    @ExternalEnum(
+        {
+            enumName: 'CoscradUserRole',
+            enumLabel: 'user role',
+            labelsAndValues: [
+                {
+                    label: 'project admin',
+                    value: CoscradUserRole.projectAdmin,
+                },
+                {
+                    label: 'system admin',
+                    value: CoscradUserRole.superAdmin,
+                },
+                {
+                    label: 'viewer',
+                    value: CoscradUserRole.viewer,
+                },
+            ],
+        },
+        {
+            isArray: true,
+            label: 'roles',
+            description:
+                "the user's roles, which grant privileges to perform certain read \\ write actions",
+            // i.e., can be empty
+            isOptional: true,
+        }
+    )
     readonly roles: CoscradUserRole[];
 
     constructor(user: CoscradUser) {

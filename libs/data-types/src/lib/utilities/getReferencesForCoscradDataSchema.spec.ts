@@ -3,11 +3,12 @@ import {
     NestedDataType,
     NonEmptyString,
     ReferenceTo,
-    UUID,
     Union,
     UnionMember,
     UnionType,
+    UUID,
 } from '../decorators';
+import { bootstrapDynamicTypes } from './bootstrapDynamicTypes';
 import getCoscradDataSchema from './getCoscradDataSchema';
 import { getReferencesForCoscradDataSchema } from './getReferencesForCoscradDataSchema';
 
@@ -121,8 +122,14 @@ describe(`getReferencesForCoscradDataSchema`, () => {
             item: ItemType1 | ItemType2;
         }
 
+        beforeEach(() => {
+            bootstrapDynamicTypes([ItemUnion, ItemType1, ItemType2, Whatchamacallit]);
+        });
+
         it(`should throw`, () => {
-            const act = getReferencesForCoscradDataSchema(getCoscradDataSchema(Whatchamacallit));
+            const act = () => {
+                getReferencesForCoscradDataSchema(getCoscradDataSchema(Whatchamacallit));
+            };
 
             /**
              * TODO Support this use case.

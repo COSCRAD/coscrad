@@ -18,19 +18,94 @@ exports[`User Management Queries when fetching schemas (/admin) should return th
       },
       "label": {
         "coscradDataType": "NON_EMPTY_STRING",
-        "description": "a human readable text label for this tag",
+        "description": "unique user-facing label for this tag",
         "isArray": false,
         "isOptional": false,
         "isPrivate": false,
         "label": "label",
       },
       "members": {
-        "coscradDataType": "COMPOSITE_IDENTIFIER",
-        "description": "the composite identifier of every resource or note with this tag",
-        "isArray": true,
-        "isOptional": true,
+        "complexDataType": "NESTED_TYPE",
+        "description": "a list of global references to all entities that have this tag",
+        "isArray": false,
+        "isOptional": false,
         "isPrivate": false,
         "label": "members",
+        "name": "CategorizableCompositeIdentifier",
+        "schema": {
+          "id": {
+            "coscradDataType": "NON_EMPTY_STRING",
+            "description": "uniquely identifies this amongst entities of the same type",
+            "isArray": false,
+            "isOptional": false,
+            "isPrivate": false,
+            "label": "ID",
+          },
+          "type": {
+            "complexDataType": "ENUM",
+            "description": "identifies the parent collection for this tagged entity",
+            "enumLabel": "type",
+            "enumName": "CategorizableType",
+            "isArray": false,
+            "isOptional": false,
+            "isPrivate": false,
+            "label": "type",
+            "labelsAndValues": [
+              {
+                "label": "audioItem",
+                "value": "audioItem",
+              },
+              {
+                "label": "bibliographicCitation",
+                "value": "bibliographicCitation",
+              },
+              {
+                "label": "digitalText",
+                "value": "digitalText",
+              },
+              {
+                "label": "map",
+                "value": "map",
+              },
+              {
+                "label": "mediaItem",
+                "value": "mediaItem",
+              },
+              {
+                "label": "photograph",
+                "value": "photograph",
+              },
+              {
+                "label": "playlist",
+                "value": "playlist",
+              },
+              {
+                "label": "song",
+                "value": "song",
+              },
+              {
+                "label": "spatialFeature",
+                "value": "spatialFeature",
+              },
+              {
+                "label": "term",
+                "value": "term",
+              },
+              {
+                "label": "video",
+                "value": "video",
+              },
+              {
+                "label": "vocabularyList",
+                "value": "vocabularyList",
+              },
+              {
+                "label": "note",
+                "value": "note",
+              },
+            ],
+          },
+        },
       },
       "name": {
         "complexDataType": "NESTED_TYPE",
@@ -169,12 +244,13 @@ exports[`User Management Queries when fetching schemas (/admin) should return th
             "label": "label",
           },
           "members": {
-            "coscradDataType": "COMPOSITE_IDENTIFIER",
+            "complexDataType": "NESTED_TYPE",
             "description": "the composite identifier of every resource or note in this category",
             "isArray": true,
             "isOptional": true,
             "isPrivate": false,
             "label": "members",
+            "schema": {},
           },
           "name": {
             "complexDataType": "NESTED_TYPE",
@@ -297,12 +373,13 @@ exports[`User Management Queries when fetching schemas (/admin) should return th
         "label": "label",
       },
       "members": {
-        "coscradDataType": "COMPOSITE_IDENTIFIER",
+        "complexDataType": "NESTED_TYPE",
         "description": "the composite identifier of every resource or note in this category",
         "isArray": true,
         "isOptional": true,
         "isPrivate": false,
         "label": "members",
+        "schema": {},
       },
       "name": {
         "complexDataType": "NESTED_TYPE",
@@ -574,24 +651,24 @@ exports[`User Management Queries when fetching schemas (/admin) should return th
       "roles": {
         "complexDataType": "ENUM",
         "description": "the user's roles, which grant privileges to perform certain read \\ write actions",
-        "enumLabel": "User Role",
-        "enumName": "COSCRAD_USER_ROLE",
+        "enumLabel": "user role",
+        "enumName": "CoscradUserRole",
         "isArray": true,
         "isOptional": true,
         "isPrivate": false,
         "label": "roles",
         "labelsAndValues": [
           {
-            "label": "admin",
+            "label": "project admin",
             "value": "projectAdmin",
+          },
+          {
+            "label": "system admin",
+            "value": "superAdmin",
           },
           {
             "label": "viewer",
             "value": "viewer",
-          },
-          {
-            "label": "COSCRAD admin",
-            "value": "superAdmin",
           },
         ],
       },
@@ -906,24 +983,24 @@ exports[`User Management Queries when fetching schemas (/admin) should return th
           "roles": {
             "complexDataType": "ENUM",
             "description": "the user's roles, which grant privileges to perform certain read \\ write actions",
-            "enumLabel": "User Role",
-            "enumName": "COSCRAD_USER_ROLE",
+            "enumLabel": "user role",
+            "enumName": "CoscradUserRole",
             "isArray": true,
             "isOptional": true,
             "isPrivate": false,
             "label": "roles",
             "labelsAndValues": [
               {
-                "label": "admin",
+                "label": "project admin",
                 "value": "projectAdmin",
+              },
+              {
+                "label": "system admin",
+                "value": "superAdmin",
               },
               {
                 "label": "viewer",
                 "value": "viewer",
-              },
-              {
-                "label": "COSCRAD admin",
-                "value": "superAdmin",
               },
             ],
           },
