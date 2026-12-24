@@ -11,6 +11,8 @@ circling back to this.
 
 #### Relevant Commits
 
+-   refactor: include geometry in spatial feature view schema (#850)
+-   perf: optimize spatial feature index queries (#849)
 -   perf: optimize spatial feature detail queries (#847)
 -   fix: opt in to note denormalization for spatial features (#843)
 -   feat: support geospatial map index queries (#846)
