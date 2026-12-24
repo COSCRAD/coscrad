@@ -22,10 +22,20 @@ export class CoscradUserViewModel extends BaseViewModel implements ICoscradUserV
         {
             enumName: 'CoscradUserRole',
             enumLabel: 'user role',
-            labelsAndValues: Array.from(Object.entries(CoscradUserRole)).map(([label, value]) => ({
-                label,
-                value,
-            })),
+            labelsAndValues: [
+                {
+                    label: 'project admin',
+                    value: CoscradUserRole.projectAdmin,
+                },
+                {
+                    label: 'system admin',
+                    value: CoscradUserRole.superAdmin,
+                },
+                {
+                    label: 'viewer',
+                    value: CoscradUserRole.viewer,
+                },
+            ],
         },
         {
             isArray: true,
