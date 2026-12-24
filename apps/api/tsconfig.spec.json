@@ -3,7 +3,13 @@
     "compilerOptions": {
         "outDir": "../../dist/out-tsc",
         "module": "commonjs",
-        "types": ["jest", "node","multer"]
+        "types": [
+            "jest",
+            "node",
+            "multer",
+            "@nx/react/typings/cssmodule.d.ts",
+            "@nx/react/typings/image.d.ts"
+        ]
     },
-    "include": ["**/*.spec.ts", "**/*.test.ts", "**/*.d.ts", "**/__tests__/*","**/jest.setup.ts"]
+    "include": ["**/*.spec.ts", "**/*.test.ts", "**/*.d.ts", "**/__tests__/*", "**/jest.setup.ts"]
 }
