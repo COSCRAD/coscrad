@@ -4,13 +4,12 @@ import {
     CategorizableType,
     LanguageCode,
 } from '@coscrad/api-interfaces';
-import { FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { ApiProperty } from '@nestjs/swagger';
 import { buildMultilingualTextWithSingleItem } from '../../../domain/common/build-multilingual-text-with-single-item';
 import { MultilingualText } from '../../../domain/common/entities/multilingual-text';
-import buildDummyUuid from '../../../domain/models/__tests__/utilities/buildDummyUuid';
 import { TagCreatedPayload } from '../../../domain/models/tag/commands/create-tag/tag-created.event';
-import { Tag } from '../../../domain/models/tag/tag.entity';
+import buildDummyUuid from '../../../domain/models/__tests__/utilities/buildDummyUuid';
 import { AggregateId } from '../../../domain/types/AggregateId';
 import cloneToPlainObject from '../../../lib/utilities/cloneToPlainObject';
 import { CoscradDataExample } from '../../../test-data/utilities';
@@ -36,14 +35,20 @@ import { BaseEvent } from '../../event-sourcing';
 export class EventSourcedTagViewModel {
     readonly type = AggregateType.tag;
 
-    @FromDomainModel(Tag)
+    @NonEmptyString({
+        label: 'ID',
+        description: 'uniquely identifies this amongst other tags',
+    })
     id: AggregateId;
 
     @ApiProperty({
         example: 'animals',
         description: 'the user-facing text for the tag',
     })
-    @FromDomainModel(Tag)
+    @NonEmptyString({
+        label: 'label',
+        description: 'user-facing label that is unique to this tag',
+    })
     label: string;
 
     @NestedDataType(MultilingualText, {

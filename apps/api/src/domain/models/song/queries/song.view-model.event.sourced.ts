@@ -1,5 +1,5 @@
 import { AggregateType } from '@coscrad/api-interfaces';
-import { FromDomainModel, NonNegativeFiniteNumber, UUID } from '@coscrad/data-types';
+import { NestedDataType, NonNegativeFiniteNumber, UUID } from '@coscrad/data-types';
 import {
     isNonEmptyObject,
     isNonEmptyString,
@@ -17,14 +17,11 @@ import { buildMultilingualTextWithSingleItem } from '../../../common/build-multi
 import { MultilingualText } from '../../../common/entities/multilingual-text';
 import { AggregateId } from '../../../types/AggregateId';
 import { HasAggregateId } from '../../../types/HasAggregateId';
-import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { AccessControlList } from '../../shared/access-control/access-control-list.entity';
 import { ContributionSummary } from '../../user-management';
 import { CoscradUserWithGroups } from '../../user-management/user/entities/user/coscrad-user-with-groups';
+import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { SongCreated } from '../commands';
-import { Song } from '../song.entity';
-
-const FromSong = FromDomainModel(Song);
 
 const testEventId = buildDummyUuid(1);
 
@@ -58,7 +55,11 @@ export class EventSourcedSongViewModel implements HasAggregateId, DetailScopedCo
 
     tags: EventSourcedTagViewModel[];
 
-    @FromSong
+    @NestedDataType(MultilingualText, {
+        isOptional: true,
+        label: 'lyrics',
+        description: 'the lyrics of the song',
+    })
     readonly lyrics?: MultilingualText;
 
     @UUID({

@@ -201,9 +201,6 @@ export const validateCoscradModelProperty = (
                 ];
             }
 
-            /**
-             * TODO Actually, we want to validate each element against all of its constraints one at a time.
-             */
             const constraints = types.map((nextDataType) =>
                 getConstraintNamesForCoscradDataType(nextDataType, { isOptional, isArray })
             );

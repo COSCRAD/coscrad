@@ -1,5 +1,5 @@
 import { ICategoryTreeViewModel, ICompositeIdentifier } from '@coscrad/api-interfaces';
-import { FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { buildMultilingualTextWithSingleItem } from '../../../domain/common/build-multilingual-text-with-single-item';
 import { Category } from '../../../domain/models/categories/entities/category.entity';
 import { CategorizableType } from '../../../domain/types/CategorizableType';
@@ -8,22 +8,25 @@ import { BaseViewModel } from './base.view-model';
 
 import buildTreeFromNodes from './utilities/graph/buildTreeFromNodes';
 
-const FromCategory = FromDomainModel(Category);
-
 export class CategoryTreeViewModel
     extends BaseViewModel
     implements ICategoryTreeViewModel<CategorizableType>
 {
-    @FromCategory
+    @NonEmptyString({
+        label: 'label',
+        description: 'the user-facing label for this category',
+    })
     readonly label: string;
 
-    @FromCategory
+    @NestedDataType(CategorizableType, {
+        isArray: true,
+        label: 'members',
+        description: 'the composite identifier of every resource or note in this category',
+        // i.e., can be empty
+        isOptional: true,
+    })
     readonly members: ICompositeIdentifier<CategorizableType>[];
 
-    /**
-     * We may need to rename our `FromDomainModel` decorator to
-     * `FromRelatedClass` or `FromClass` or `From`.
-     */
     /**
      * **WARNING** This property must be defind last!
      *

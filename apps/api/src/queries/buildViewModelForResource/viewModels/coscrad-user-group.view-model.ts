@@ -1,14 +1,15 @@
 import { ICoscradUserGroupViewModel } from '@coscrad/api-interfaces';
-import { FromDomainModel, NestedDataType } from '@coscrad/data-types';
+import { NestedDataType, NonEmptyString } from '@coscrad/data-types';
 import { CoscradUserGroup } from '../../../domain/models/user-management/group/entities/coscrad-user-group.entity';
 import { CoscradUser } from '../../../domain/models/user-management/user/entities/user/coscrad-user.entity';
 import { BaseViewModel } from './base.view-model';
 import { CoscradUserViewModel } from './coscrad-user.view-model';
 
-const FromUserGroup = FromDomainModel(CoscradUserGroup);
-
 export class CoscradUserGroupViewModel extends BaseViewModel implements ICoscradUserGroupViewModel {
-    @FromUserGroup
+    @NonEmptyString({
+        label: 'label',
+        description: 'the name of the group',
+    })
     readonly label: string;
 
     @NestedDataType(CoscradUserViewModel, {
@@ -18,7 +19,11 @@ export class CoscradUserGroupViewModel extends BaseViewModel implements ICoscrad
     })
     readonly users: CoscradUserViewModel[];
 
-    @FromUserGroup
+    @NonEmptyString({
+        label: 'description',
+        description:
+            'a summary of the significance of this user group (what its members have in common)',
+    })
     readonly description: string;
 
     constructor(userGroup: CoscradUserGroup, allUsers: CoscradUser[]) {

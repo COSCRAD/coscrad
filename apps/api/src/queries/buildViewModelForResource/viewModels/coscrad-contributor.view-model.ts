@@ -1,15 +1,13 @@
 import { AggregateType, ICoscradContributorViewModel } from '@coscrad/api-interfaces';
-import { FromDomainModel, NonEmptyString } from '@coscrad/data-types';
+import { NonEmptyString } from '@coscrad/data-types';
 import { isNullOrUndefined } from '@coscrad/validation-constraints';
 import { buildMultilingualTextWithSingleItem } from '../../../domain/common/build-multilingual-text-with-single-item';
-import buildDummyUuid from '../../../domain/models/__tests__/utilities/buildDummyUuid';
 import { CoscradContributor } from '../../../domain/models/user-management/contributor/entities/coscrad-contributor.entity';
 import { FullName } from '../../../domain/models/user-management/user/entities/user/full-name.entity';
+import buildDummyUuid from '../../../domain/models/__tests__/utilities/buildDummyUuid';
 import { CoscradDataExample } from '../../../test-data/utilities';
 import { DTO } from '../../../types/DTO';
 import { BaseViewModel } from './base.view-model';
-
-const FromContributor = FromDomainModel(CoscradContributor);
 
 // TODO Annotate this as a COSCRAD canonical view
 @CoscradDataExample<CoscradContributorViewModel>({
@@ -32,7 +30,11 @@ export class CoscradContributorViewModel
     })
     fullName: string;
 
-    @FromContributor
+    @NonEmptyString({
+        label: 'biography',
+        description: 'A Short Biography',
+        isOptional: true,
+    })
     shortBio?: string;
 
     constructor(contributor: CoscradContributor) {

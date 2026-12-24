@@ -1,10 +1,14 @@
 import { IMediaItemViewModel, ResourceType } from '@coscrad/api-interfaces';
-import { FromDomainModel, MIMEType } from '@coscrad/data-types';
+import {
+    ExternalEnum,
+    MIMEType,
+    NestedDataType,
+    NonNegativeFiniteNumber,
+} from '@coscrad/data-types';
 import { isNonEmptyObject } from '@coscrad/validation-constraints';
 import { BaseViewModel } from '../../../../queries/buildViewModelForResource/viewModels/base.view-model';
+import { MediaItemDimensions } from '../entities/media-item-dimensions';
 import { MediaItem } from '../entities/media-item.entity';
-
-const FromMediaItem = FromDomainModel(MediaItem);
 
 /**
  * Note that we build the `url` dynamically in the query service as we need the
@@ -13,13 +17,31 @@ const FromMediaItem = FromDomainModel(MediaItem);
 export class MediaItemViewModel extends BaseViewModel implements Omit<IMediaItemViewModel, 'url'> {
     public readonly type = ResourceType.mediaItem;
 
-    @FromMediaItem
+    @ExternalEnum(
+        {
+            labelsAndValues: Object.entries(MIMEType).map(([label, value]) => ({ label, value })),
+            enumLabel: 'MIME type',
+            enumName: 'MIMEType',
+        },
+        {
+            label: 'MIME type',
+            description: 'technical specification of the format of the media item',
+        }
+    )
     readonly mimeType: MIMEType;
 
-    @FromMediaItem
+    @NonNegativeFiniteNumber({
+        label: 'length (ms)',
+        description: 'length of the media item in milliseconds',
+        isOptional: true,
+    })
     readonly lengthMilliseconds: number;
 
-    @FromMediaItem
+    @NestedDataType(MediaItemDimensions, {
+        label: 'dimensions',
+        description: 'the width and height of the media item',
+        isOptional: true,
+    })
     readonly dimensions: { heightPx: number; widthPx: number };
 
     readonly filepath: string;

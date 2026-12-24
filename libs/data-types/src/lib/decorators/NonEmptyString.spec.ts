@@ -32,12 +32,14 @@ describe('NonEmptyString', () => {
             widgetName: {
                 coscradDataType: CoscradDataType.NonEmptyString,
                 isOptional: false,
+                isPrivate: false,
                 isArray: false,
                 ...widgetNameLabelAndDescription,
             },
             locationName: {
                 coscradDataType: CoscradDataType.NonEmptyString,
                 isOptional: true,
+                isPrivate: false,
                 isArray: false,
                 ...locationNameLabelAndDescription,
             },
