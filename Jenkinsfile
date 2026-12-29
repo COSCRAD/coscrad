@@ -33,6 +33,10 @@ pipeline {
                 MAX_FILE_UPLOAD_SIZE_MB=1024
                 MAX_FILE_UPLOAD_COUNT=5
                 ON_DISK_BINARY_ASSET_STORAGE_DIRECTORY="__static__"
+                // Fix formatting of logs in CI
+                CI: true
+                NX_TUI: false
+                NX_DEFAULT_OUTPUT_STYLE: static
             }
             when {
                 branch 'PR-*'
@@ -118,6 +122,10 @@ pipeline {
                 BASE_URL = 'http://localhost'
                 GLOBAL_PREFIX = 'api'
                 SHOULD_ENABLE_LEGACY_GAMES_ENDPOINT = 'false'
+                // Fix formatting of logs in CI
+                CI: true
+                NX_TUI: false
+                NX_DEFAULT_OUTPUT_STYLE: static
             }
             when {
                 branch 'integration'
