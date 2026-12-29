@@ -3,6 +3,7 @@
     "$schema": "../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "apps/api/src",
     "projectType": "application",
+    "tags": [],
     "targets": {
         "configurations": {
             "production": {
@@ -75,6 +76,5 @@
                 "jestConfig": "apps/api/jest.config.ts"
             }
         }
-    },
-    "tags": []
+    }
 }

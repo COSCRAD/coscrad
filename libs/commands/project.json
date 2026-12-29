@@ -4,6 +4,7 @@
     "sourceRoot": "libs/commands/src",
     "entryFile": "index",
     "projectType": "library",
+    "tags": [],
     "targets": {
         "build": {
             "executor": "@nx/webpack:webpack",
@@ -29,6 +30,5 @@
                 "jestConfig": "libs/commands/jest.config.ts"
             }
         }
-    },
-    "tags": []
+    }
 }

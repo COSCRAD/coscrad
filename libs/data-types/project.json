@@ -3,6 +3,7 @@
     "$schema": "../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "libs/data-types/src",
     "projectType": "library",
+    "tags": [],
     "targets": {
         "build": {
             "executor": "@nx/webpack:webpack",
@@ -28,6 +29,5 @@
                 "jestConfig": "libs/data-types/jest.config.ts"
             }
         }
-    },
-    "tags": []
+    }
 }

@@ -3,6 +3,12 @@
     "$schema": "../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "apps/coscrad-frontend/src",
     "projectType": "application",
+    "jest": {
+        "transform": {
+            "^.+\\.(ts|tsx|js|jsx)$": "ts-jest"
+        }
+    },
+    "tags": [],
     "targets": {
         "build": {
             "executor": "@nx/webpack:webpack",
@@ -84,12 +90,6 @@
                 "devServerTarget": "coscrad-frontend:build",
                 "skipServe": true
             }
-        }
-    },
-    "tags": [],
-    "jest": {
-        "transform": {
-            "^.+\\.(ts|tsx|js|jsx)$": "ts-jest"
         }
     }
 }
