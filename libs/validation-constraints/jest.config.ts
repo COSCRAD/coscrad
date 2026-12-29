@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
     displayName: 'validation-constraints',
     preset: '../../jest.preset.js',
     globals: {
