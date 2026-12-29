@@ -67,5 +67,6 @@
     "analytics": false,
     "parallel": 3,
     "useInferencePlugins": false,
-    "defaultBase": "main"
+    "defaultBase": "main",
+    "useLegacyCache": true
 }
