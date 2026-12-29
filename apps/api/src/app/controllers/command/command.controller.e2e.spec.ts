@@ -128,7 +128,9 @@ describe('The Command Controller', () => {
             writable: true,
         });
 
-        jest.useFakeTimers(buildFakeTimersConfig());
+        const fakeTimersConfig = buildFakeTimersConfig();
+
+        jest.useFakeTimers(fakeTimersConfig);
 
         bulkJobRepo = app.get(BULK_JOB_REPOSITORY_INJECTION_TOKEN);
     });

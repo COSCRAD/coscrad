@@ -185,10 +185,6 @@ export class EventSourcedNoteViewModel {
             this.audio = MultilingualAudio.buildEmpty();
         }
 
-        if (audio.items.length > 1) {
-            console.log('foo u 2');
-        }
-
         if (isNonEmptyObject(queryAccessControlList)) {
             this.accessControlList = new AccessControlList(queryAccessControlList);
         }

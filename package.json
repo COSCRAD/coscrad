@@ -100,7 +100,6 @@
         "@cypress/webpack-dev-server": "4.1.1",
         "@nestjs/schematics": "11.1.0",
         "@nestjs/testing": "11.1.6",
-        "@nrwl/rollup": "19.8.9",
         "@nx/cypress": "21.6.9",
         "@nx/eslint": "21.6.9",
         "@nx/eslint-plugin": "21.6.9",
@@ -109,6 +108,7 @@
         "@nx/nest": "21.6.9",
         "@nx/node": "21.6.9",
         "@nx/react": "21.6.9",
+        "@nx/rollup": "21.6.9",
         "@nx/web": "21.6.9",
         "@nx/webpack": "21.6.9",
         "@nx/workspace": "21.6.9",
@@ -147,6 +147,7 @@
         "jest": "30.0.5",
         "jest-circus": "^29.4.1",
         "jest-environment-jsdom": "30.0.5",
+        "jest-util": "30.0.5",
         "jsdom": "^26.1.0",
         "markdown-it": "^14.1.0",
         "nest-commander-testing": "3.5.0",
@@ -163,7 +164,9 @@
         "url-loader": "^4.1.1",
         "webpack-merge": "^5.8.0",
         "webpack-node-externals": "^3.0.0",
-        "whatwg-fetch": "^3.6.2",
-        "jest-util": "30.0.5"
+        "whatwg-fetch": "^3.6.2"
+    },
+    "resolutions": {
+        "nx": "21.6.9"
     }
 }

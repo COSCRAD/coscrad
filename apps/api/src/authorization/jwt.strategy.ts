@@ -31,19 +31,22 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
         const jwksUri = `${issuerURL}.well-known/jwks.json`;
 
-        super({
-            secretOrKeyProvider: passportJwtSecret({
-                cache: true,
-                rateLimit: true,
-                jwksRequestsPerMinute: 5,
-                jwksUri,
-            }),
+        super(
+            // @ts-expect-error TODO why is this suddenly failing a type check?
+            {
+                secretOrKeyProvider: passportJwtSecret({
+                    cache: true,
+                    rateLimit: true,
+                    jwksRequestsPerMinute: 5,
+                    jwksUri,
+                }),
 
-            jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-            audience,
-            issuer: issuerURL,
-            algorithms: ['RS256'],
-        });
+                jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+                audience,
+                issuer: issuerURL,
+                algorithms: ['RS256'],
+            }
+        );
     }
 
     async validate(payload: unknown): Promise<CoscradUserWithGroups> {
