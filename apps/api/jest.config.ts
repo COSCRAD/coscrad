@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 module.exports = {
     displayName: 'api',
     preset: '../../jest.preset.js',

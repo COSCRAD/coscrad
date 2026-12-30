@@ -1,14 +1,15 @@
 import baseConfig from '../../eslint.config.mjs';
 
 export default [
+    {
+        ignores: ['**/dist'],
+    },
     ...baseConfig,
     {
         files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
         rules: {
             '@nx/enforce-module-boundaries': [2],
-            '@typescript-eslint/no-empty-object-type': [0],
-            '@typescript-eslint/no-unsafe-function-type': [0],
-            '@typescript-eslint/no-wrapper-object-types': [0],
+            '@typescript-eslint/ban-types': [0],
             '@typescript-eslint/no-unused-vars': [2],
         },
     },
