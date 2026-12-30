@@ -137,5 +137,3 @@ yarn-error.log
 apps/mobile-alphabet-e2e/artifacts
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
-
-.claude/worktrees

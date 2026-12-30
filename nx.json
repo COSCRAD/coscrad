@@ -45,12 +45,7 @@
             }
         },
         "@nx/eslint:lint": {
-            "inputs": [
-                "default",
-                "^default",
-                "{workspaceRoot}/.eslintrc.json",
-                "{workspaceRoot}/tools/eslint-rules/**/*"
-            ],
+            "inputs": ["default", "{workspaceRoot}/.eslintrc.json"],
             "cache": true
         }
     },

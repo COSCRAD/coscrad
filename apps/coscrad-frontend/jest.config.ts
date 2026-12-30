@@ -1,5 +1,5 @@
 /* eslint-disable */
-module.exports = {
+export default {
     displayName: 'coscrad-frontend',
     preset: '../../jest.preset.js',
     transform: {

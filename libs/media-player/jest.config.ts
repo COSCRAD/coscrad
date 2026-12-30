@@ -1,5 +1,5 @@
 /* eslint-disable */
-module.exports = {
+export default {
     displayName: 'media-player',
     preset: '../../jest.preset.js',
     transform: {
