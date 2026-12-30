@@ -95,7 +95,7 @@ export const buildUnionTypesMap = <T = unknown>(allCtorCandidates: Ctor<T>[]): U
         const duplicateDiscriminants = discriminantValuesAndCtors.reduce(
             (
                 acc: { unique: [unknown, DiscriminantValue][]; duplicates: DiscriminantValue[] },
-                [Ctor, discriminantValue]: [unknown, DiscriminantValue]
+                [Ctor, discriminantValue]: [object, DiscriminantValue]
             ) => {
                 const { unique, duplicates } = acc;
 

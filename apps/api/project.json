@@ -6,7 +6,11 @@
     "tags": [],
     "targets": {
         "configurations": {
+            "development": {
+                "outputHashing": false
+            },
             "production": {
+                "outputHashing": false,
                 "optimization": true,
                 "extractLicenses": true,
                 "inspect": false,

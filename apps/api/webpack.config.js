@@ -13,7 +13,7 @@ module.exports = {
             tsConfig: './tsconfig.app.json',
             assets: ['./src/assets'],
             optimization: process.env['NODE_ENV'] === 'production',
-            outputHashing: process.env['NODE_ENV'] === 'production' ? 'all' : 'none',
+            outputHashing: 'none',
             generatePackageJson: true,
         }),
     ],
