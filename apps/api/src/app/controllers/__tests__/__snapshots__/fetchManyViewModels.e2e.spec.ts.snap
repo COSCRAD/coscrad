@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`When fetching multiple resources GET /resources/bibliographicCitations when all of the resources are published should fetch multiple resources of type bibliographicCitation 1`] = `
 {

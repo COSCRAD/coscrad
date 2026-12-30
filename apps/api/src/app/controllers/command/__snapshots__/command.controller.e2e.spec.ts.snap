@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`The Command Controller when executing a stream of commands (/commands/bulk) when a bulk job has already been executed should reject a second attempt to execute the job 1`] = `
 {

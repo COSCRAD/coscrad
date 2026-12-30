@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for spatial feature: fetch by id when the user is a system (COSCRAD) admin when there is a spatial feature with the given ID when the spatial feature has not been published should find it 1`] = `
 {

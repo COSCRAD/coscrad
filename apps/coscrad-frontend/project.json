@@ -55,6 +55,7 @@
         },
         "serve": {
             "executor": "@nx/webpack:dev-server",
+            "defaultConfiguration": "development",
             "options": {
                 "buildTarget": "coscrad-frontend:build",
                 "hmr": true
@@ -67,8 +68,7 @@
                 "development": {
                     "buildTarget": "coscrad-frontend:build:development"
                 }
-            },
-            "defaultConfiguration": "development"
+            }
         },
         "lint": {
             "executor": "@nx/eslint:lint",

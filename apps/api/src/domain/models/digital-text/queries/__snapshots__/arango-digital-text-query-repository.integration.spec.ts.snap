@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ArangoDigitalTextQueryRepository attribute when there are contributor IDs on the event meta should add the given contributions 1`] = `"Digital text created by: Contributor Number-101, Contributor Number-102, Contributor Number-103"`;
 

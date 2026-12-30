@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`bootstrapDynamicTypes when several union members have been registered when the input is valid when multiple classes have a property that has been decorated should append the data-schema to the metadata 1`] = `
 {

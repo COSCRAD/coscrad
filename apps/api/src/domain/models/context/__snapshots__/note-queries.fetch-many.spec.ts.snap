@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a note: fetch many when the user is a system (COSCRAD) admin when some edges are published and some are not should return only the published edges and edges for which the user is in the query ACL 1`] = `
 {

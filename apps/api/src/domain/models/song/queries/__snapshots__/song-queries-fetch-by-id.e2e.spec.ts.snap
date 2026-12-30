@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`song queries: fetch by ID when the user is an admin when the user is authenticated as a COSCRAD admin when there is a song with the given ID when the song is public should return the expected result 1`] = `
 {

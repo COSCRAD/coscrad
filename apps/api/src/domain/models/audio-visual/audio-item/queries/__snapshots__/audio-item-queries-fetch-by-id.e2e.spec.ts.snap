@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for an audio item: fetch by ID when the user is a COSCRAD admin when there is an audio item with the given ID when the audio item is public should return the audio item 1`] = `
 {
