@@ -1,6 +1,6 @@
 import { cloneWithOverridesByDeepPath } from './cloneWithOverridesByDeepPath';
 
-const assertCorrectResult = (input: Object, propertyPath, overrideValue, expectedResult): void => {
+const assertCorrectResult = (input: object, propertyPath, overrideValue, expectedResult): void => {
     const result = cloneWithOverridesByDeepPath(input, propertyPath, overrideValue);
 
     expect(result).toEqual(expectedResult);

@@ -321,7 +321,7 @@ export class MemoryMatchRound {
         return this;
     }
 
-    get(sequenceNumber: Number): Maybe<MemoryMatchCard> {
+    get(sequenceNumber: number): Maybe<MemoryMatchCard> {
         if (!this.has(sequenceNumber)) {
             return NotFound;
         }
@@ -329,7 +329,7 @@ export class MemoryMatchRound {
         return this.cards.find((card) => card.sequenceNumber === sequenceNumber);
     }
 
-    has(sequenceNumber: Number): boolean {
+    has(sequenceNumber: number): boolean {
         return this.cards.some((card) => card.sequenceNumber === sequenceNumber);
     }
 

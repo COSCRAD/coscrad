@@ -19,7 +19,7 @@ export class CommandFSA<T extends ICommandBase = ICommandBase> implements FluxSt
     })
     readonly type: string;
 
-    @ApiProperty()
+    // TODO support proper API documentation for commands
     readonly payload: T;
 
     @ApiProperty()

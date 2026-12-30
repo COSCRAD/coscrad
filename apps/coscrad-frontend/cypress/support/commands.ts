@@ -5,7 +5,14 @@
  * the client.
  */
 /// <reference types="cypress" />
-import { mount } from 'cypress/react18';
+/**
+ * TODO Remove this.
+ * Why is there a cypress directory here?
+ * We have a separate e2e app to test
+ * the client.
+ */
+/// <reference types="cypress" />
+import { mount } from 'cypress/react';
 
 // ***********************************************
 // This example commands.ts shows you how to

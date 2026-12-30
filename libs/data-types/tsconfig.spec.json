@@ -3,7 +3,21 @@
     "compilerOptions": {
         "outDir": "../../dist/out-tsc",
         "module": "commonjs",
-        "types": ["jest", "node"]
+        "types": [
+            "jest",
+            "node",
+            "@nx/react/typings/cssmodule.d.ts",
+            "@nx/react/typings/image.d.ts"
+        ]
     },
-    "include": ["**/*.spec.ts", "**/*.test.ts", "**/*.d.ts", "jest.config.ts", "src/lib/utilities/bootstrapDynamicTypes/bootstrapDynamicTypes.ts", "src/lib/utilities/bootstrapDynamicTypes/buildUnionTypesMap.spec.ts", "src/lib/utilities/bootstrapDynamicTypes/bootstrapDynamicTypes.ts", "src/lib/decorators/PageNumber.ts"]
+    "include": [
+        "**/*.spec.ts",
+        "**/*.test.ts",
+        "**/*.d.ts",
+        "jest.config.ts",
+        "src/lib/utilities/bootstrapDynamicTypes/bootstrapDynamicTypes.ts",
+        "src/lib/utilities/bootstrapDynamicTypes/buildUnionTypesMap.spec.ts",
+        "src/lib/utilities/bootstrapDynamicTypes/bootstrapDynamicTypes.ts",
+        "src/lib/decorators/PageNumber.ts"
+    ]
 }

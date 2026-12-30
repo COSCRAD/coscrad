@@ -7,10 +7,10 @@ import mixinDefaultTypeDecoratorOptions from './common/mixinDefaultTypeDecorator
 import { TypeDecoratorOptions } from './types/TypeDecoratorOptions';
 
 export function NestedDataType(
-    NestedDataClass: Object,
+    NestedDataClass: object,
     userOptions: TypeDecoratorOptions
 ): PropertyDecorator {
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         if (!NestedDataClass) {
             return;
         }
@@ -26,6 +26,7 @@ export function NestedDataType(
          *
          * Is this still needed?
          */
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
         Type(() => NestedDataClass as Function)(target, propertyKey);
 
         const nestedDataTypeDefinition: NestedTypeDefinition = {

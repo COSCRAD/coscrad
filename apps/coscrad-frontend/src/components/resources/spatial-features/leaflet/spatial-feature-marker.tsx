@@ -55,7 +55,7 @@ interface Props {
      * around react-leaflet \ leaflets less polymorphic API for points, lines,
      * and polygons.
      */
-    // eslint-disable-next-line
+     
     customEffects: (id: string, marker: any) => void;
 }
 

@@ -1,12 +1,14 @@
 import { Inject } from '@nestjs/common';
+import { HasAggregateId } from '../domain/types/HasAggregateId';
 import { InternalError } from '../lib/errors/InternalError';
 import { ArangoDatabaseProvider } from '../persistence/database/database.provider';
+import { ArangoDocumentForAggregateRoot } from '../persistence/database/utilities/mapEntityDTOToDatabaseDocument';
 import { CliCommand, CliCommandOption, CliCommandRunner } from './cli-command.decorator';
 import { COSCRAD_LOGGER_TOKEN, ICoscradLogger } from './logging';
 
 type SeedDatabaseOptions = {
     collectionName: string;
-    docs: any[];
+    docs: ArangoDocumentForAggregateRoot<HasAggregateId>[];
 };
 
 @CliCommand({
@@ -37,7 +39,7 @@ export class SeedDatabaseCliCommand extends CliCommandRunner {
         description: 'the documents you want to append to the given collection',
         required: true,
     })
-    parseDocs(rawValue: string): any[] {
+    parseDocs(rawValue: string): unknown[] {
         try {
             const parseResult = JSON.parse(rawValue);
 
@@ -56,7 +58,8 @@ export class SeedDatabaseCliCommand extends CliCommandRunner {
             return parseResult;
         } catch (error) {
             const internalError = new InternalError(
-                `failed to parse command fsa from user input, docs: ${rawValue}`
+                `Failed to parse command fsa from user input, docs: ${rawValue}`,
+                [error]
             );
 
             this.logger.log(internalError.message);

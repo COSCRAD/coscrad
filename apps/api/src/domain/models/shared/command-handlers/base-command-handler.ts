@@ -180,7 +180,7 @@ export abstract class BaseCommandHandler<TAggregate extends Aggregate> implement
         command: ICommandBase,
         snapshot: InMemorySnapshot
     ): ValidationResult {
-        const CommandCtor: Object = Object.getPrototypeOf(command).constructor;
+        const CommandCtor: object = Object.getPrototypeOf(command).constructor;
 
         const references = buildReferenceTree(CommandCtor, command);
 

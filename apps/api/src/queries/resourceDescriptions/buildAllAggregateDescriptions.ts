@@ -121,10 +121,6 @@ export const buildAllAggregateDescriptions = (): Omit<AggregateInfo, 'link'>[] =
 
         const schema = getCoscradDataSchema(ViewModelCtor);
 
-        if (resourceType === ResourceType.spatialFeature) {
-            console.log('wacko');
-        }
-
         return {
             type: resourceType,
             description,

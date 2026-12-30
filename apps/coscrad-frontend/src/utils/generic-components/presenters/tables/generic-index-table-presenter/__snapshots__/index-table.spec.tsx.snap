@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[` 1`] = `
 <body>
@@ -24,14 +24,15 @@ exports[` 1`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r1:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -56,10 +57,10 @@ exports[` 1`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -78,7 +79,7 @@ exports[` 1`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r0:"
+              id=":r2:"
               placeholder="Search..."
               type="text"
               value=""
@@ -91,15 +92,15 @@ exports[` 1`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -115,11 +116,11 @@ exports[` 1`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -272,15 +273,16 @@ exports[` 1`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r3:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -397,14 +399,15 @@ exports[` 2`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r1:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -429,10 +432,10 @@ exports[` 2`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -451,7 +454,7 @@ exports[` 2`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r0:"
+              id=":r2:"
               placeholder="Search..."
               type="text"
               value=""
@@ -464,15 +467,15 @@ exports[` 2`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -488,11 +491,11 @@ exports[` 2`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -645,15 +648,16 @@ exports[` 2`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r3:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -765,14 +769,15 @@ exports[` 2`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r5:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -797,10 +802,10 @@ exports[` 2`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -819,7 +824,7 @@ exports[` 2`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r1:"
+              id=":r6:"
               placeholder="Search..."
               type="text"
               value=""
@@ -832,15 +837,15 @@ exports[` 2`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -856,11 +861,11 @@ exports[` 2`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -1015,15 +1020,16 @@ exports[` 2`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r7:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -1140,14 +1146,15 @@ exports[` 3`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r1:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -1172,10 +1179,10 @@ exports[` 3`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -1194,7 +1201,7 @@ exports[` 3`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r0:"
+              id=":r2:"
               placeholder="Search..."
               type="text"
               value=""
@@ -1207,15 +1214,15 @@ exports[` 3`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -1231,11 +1238,11 @@ exports[` 3`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -1388,15 +1395,16 @@ exports[` 3`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r3:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -1508,14 +1516,15 @@ exports[` 3`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r5:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -1540,10 +1549,10 @@ exports[` 3`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -1562,7 +1571,7 @@ exports[` 3`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r1:"
+              id=":r6:"
               placeholder="Search..."
               type="text"
               value=""
@@ -1575,15 +1584,15 @@ exports[` 3`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -1599,11 +1608,11 @@ exports[` 3`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -1758,15 +1767,16 @@ exports[` 3`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r7:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -1878,14 +1888,15 @@ exports[` 3`] = `
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r9:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -1910,10 +1921,10 @@ exports[` 3`] = `
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -1932,7 +1943,7 @@ exports[` 3`] = `
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r2:"
+              id=":ra:"
               placeholder="Search..."
               type="text"
               value=""
@@ -1945,15 +1956,15 @@ exports[` 3`] = `
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -1969,11 +1980,11 @@ exports[` 3`] = `
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -2116,15 +2127,16 @@ exports[` 3`] = `
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":rb:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -2241,14 +2253,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":rh:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -2273,10 +2286,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -2295,7 +2308,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r4:"
+              id=":ri:"
               placeholder="Search..."
               type="text"
               value=""
@@ -2308,15 +2321,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -2332,11 +2345,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -2537,15 +2550,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":rj:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -2662,14 +2676,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":rl:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -2694,10 +2709,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -2716,7 +2731,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r5:"
+              id=":rm:"
               placeholder="Search..."
               type="text"
               value=""
@@ -2729,15 +2744,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -2753,11 +2768,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -2942,15 +2957,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":rn:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -3067,14 +3083,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r1:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -3099,10 +3116,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -3121,7 +3138,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r0:"
+              id=":r2:"
               placeholder="Search..."
               type="text"
               value=""
@@ -3134,15 +3151,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -3158,11 +3175,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -3315,15 +3332,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r3:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -3435,14 +3453,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r5:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -3467,10 +3486,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -3489,7 +3508,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r1:"
+              id=":r6:"
               placeholder="Search..."
               type="text"
               value=""
@@ -3502,15 +3521,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -3526,11 +3545,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -3685,15 +3704,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":r7:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -3805,14 +3825,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":r9:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -3837,10 +3858,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -3859,7 +3880,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r2:"
+              id=":ra:"
               placeholder="Search..."
               type="text"
               value=""
@@ -3872,15 +3893,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -3896,11 +3917,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -4043,15 +4064,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":rb:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5
@@ -4163,14 +4185,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
             Filter
           </label>
           <div
-            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall  css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
+            class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-l3ccwh-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root"
             data-testid="select_index_search_scope"
           >
             <div
+              aria-controls=":rd:"
               aria-expanded="false"
               aria-haspopup="listbox"
               class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-3p7oxy-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
-              role="button"
+              role="combobox"
               tabindex="0"
             >
               ALL
@@ -4195,10 +4218,10 @@ exports[`IndexTable when the table setup is valid when all properies are include
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-14lo706"
+                class="css-sl37lx-MuiNotchedOutlined-root"
               >
                 <span>
                   Filter
@@ -4217,7 +4240,7 @@ exports[`IndexTable when the table setup is valid when all properies are include
             <input
               aria-invalid="false"
               class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd css-ekw8yu-MuiInputBase-input-MuiOutlinedInput-input"
-              id=":r3:"
+              id=":re:"
               placeholder="Search..."
               type="text"
               value=""
@@ -4230,15 +4253,15 @@ exports[`IndexTable when the table setup is valid when all properies are include
               viewBox="0 0 24 24"
             >
               <path
-                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                d="M15.5 14h-.79l-.28-.27c1.2-1.4 1.82-3.31 1.48-5.34-.47-2.78-2.79-5-5.59-5.34-4.23-.52-7.79 3.04-7.27 7.27.34 2.8 2.56 5.12 5.34 5.59 2.03.34 3.94-.28 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
               />
             </svg>
             <fieldset
               aria-hidden="true"
-              class="MuiOutlinedInput-notchedOutline css-1d3z3hw-MuiOutlinedInput-notchedOutline"
+              class="MuiOutlinedInput-notchedOutline css-r01yff-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
             >
               <legend
-                class="css-ihdtdm"
+                class="css-1whs34k-MuiNotchedOutlined-root"
               >
                 <span
                   class="notranslate"
@@ -4254,11 +4277,11 @@ exports[`IndexTable when the table setup is valid when all properies are include
         class="MuiBox-root css-1l4w6pd"
       >
         <span
-          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-66jc3z-MuiButtonBase-root-MuiCheckbox-root"
+          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-x3gy1r-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
         >
           <input
             checked=""
-            class="PrivateSwitchBase-input css-1m9pwf3"
+            class="PrivateSwitchBase-input css-1p3z7et-MuiSwitchBase-root"
             data-indeterminate="false"
             type="checkbox"
           />
@@ -4459,15 +4482,16 @@ exports[`IndexTable when the table setup is valid when all properies are include
                     class="MuiFormControl-root css-e363es-MuiFormControl-root"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl  css-pkb3en-MuiInputBase-root-MuiInput-root-MuiSelect-root"
+                      class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl css-puvrrc-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                     >
                       <div
+                        aria-controls=":rf:"
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-labelledby="mui-component-select-pageSize"
                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-13insne-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                         id="mui-component-select-pageSize"
-                        role="button"
+                        role="combobox"
                         tabindex="0"
                       >
                         5

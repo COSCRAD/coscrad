@@ -1,7 +1,7 @@
 import { isMIMEType } from '@coscrad/data-types';
 import { FileValidator } from '@nestjs/common';
 
-type Options = {};
+type Options = object;
 
 /**
  * TODO [Linked to [this story](https://coscrad.atlassian.net/browse/CWEBJIRA-283).]

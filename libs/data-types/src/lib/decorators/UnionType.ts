@@ -7,7 +7,7 @@ import { TypeDecoratorOptions } from './types/TypeDecoratorOptions';
 export function UnionType(unionName: string, userOptions: TypeDecoratorOptions): PropertyDecorator {
     const options = mixinDefaultTypeDecoratorOptions(userOptions);
 
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         const unionDataTypeDefinition: UnionDataTypeDefinition = {
             complexDataType: ComplexCoscradDataType.union,
             unionName,

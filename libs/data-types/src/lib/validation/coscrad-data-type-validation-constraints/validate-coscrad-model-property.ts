@@ -12,7 +12,7 @@ import {
     SimpleCoscradPropertyTypeDefinition,
 } from '@coscrad/data-types';
 import { isDeepStrictEqual } from 'util';
-/* eslint-disable-next-line */
+
 import {
     CoscradConstraint,
     isConstraintSatisfied,
@@ -70,7 +70,7 @@ const validateArray = (
 export const validateCoscradModelProperty = (
     propertyTypeDefinition: CoscradPropertyTypeDefinition,
     propertyName: string,
-    actualPropertyValue: any,
+    actualPropertyValue: unknown,
     forbidUnknownValues: boolean
 ): Error[] => {
     const { isOptional, isArray } = propertyTypeDefinition;

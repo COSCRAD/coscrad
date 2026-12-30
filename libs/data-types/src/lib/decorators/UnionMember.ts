@@ -5,7 +5,7 @@ export const UNION_MEMBER_METADATA = '__UNION_MEMBER_META__';
 export type UnionMemberMetadata = {
     unionName: string;
     discriminant: DiscriminantValue;
-    ctor: Object;
+    ctor: object;
 };
 
 export const NotTaggedAsUnionMember = Symbol(
@@ -15,7 +15,7 @@ export const NotTaggedAsUnionMember = Symbol(
 export type NotTaggedAsUnionMember = typeof NotTaggedAsUnionMember;
 
 export const getUnionMemberMetadata = (
-    target: Object
+    target: object
 ): UnionMemberMetadata | NotTaggedAsUnionMember => {
     const metadata = Reflect.getMetadata(UNION_MEMBER_METADATA, target);
 
@@ -38,7 +38,7 @@ export function UnionMember(
     unionName: string,
     discriminantValue: DiscriminantValue
 ): ClassDecorator {
-    return (target: Object) => {
+    return (target: object) => {
         const meta: UnionMemberMetadata = {
             unionName,
             discriminant: discriminantValue,

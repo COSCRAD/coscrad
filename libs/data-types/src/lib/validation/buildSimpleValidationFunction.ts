@@ -13,9 +13,8 @@ type Options = {
     forbidUnknownValues: boolean;
 };
 
-/* eslint-disable @typescript-eslint/ban-types */
 export default (
-        ModelCtor: Ctor<Object>,
+        ModelCtor: Ctor<object>,
         { forbidUnknownValues }: Options = { forbidUnknownValues: false }
     ): SimpleValidationFunction =>
     (input: unknown) => {

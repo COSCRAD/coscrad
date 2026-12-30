@@ -43,13 +43,13 @@ describe(`when using the REST API to remove a card from a memory match round`, (
     let memoryMatchRepository: IMemoryMatchRepository;
 
     const mockDiscoveryService = {
-        getProviders: (_: any) => {
+        getProviders: (_: unknown) => {
             return [];
         },
     };
 
     const mockUnionFactory = {
-        build: (_in: any) => {
+        build: (_in: unknown) => {
             throw new Error('not implemented');
         },
     };
@@ -115,7 +115,7 @@ describe(`when using the REST API to remove a card from a memory match round`, (
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when the round is already published`, () => {
@@ -220,7 +220,7 @@ describe(`when using the REST API to remove a card from a memory match round`, (
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when the round is already published`, () => {
@@ -325,7 +325,7 @@ describe(`when using the REST API to remove a card from a memory match round`, (
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when the round is already published`, () => {
@@ -406,7 +406,7 @@ describe(`when using the REST API to remove a card from a memory match round`, (
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when the round is already published`, () => {

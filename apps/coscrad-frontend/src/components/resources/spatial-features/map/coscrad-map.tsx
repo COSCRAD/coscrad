@@ -1,8 +1,9 @@
 import { ISpatialFeatureViewModel } from '@coscrad/api-interfaces';
+import { ReactNode } from 'react';
 import { Position2D } from '../types';
 
 export interface SpatialFeatureDetailPresenter {
-    (spatialFeature: ISpatialFeatureViewModel): JSX.Element;
+    (spatialFeature: ISpatialFeatureViewModel): ReactNode;
 }
 
 export interface CoscradMapProps {

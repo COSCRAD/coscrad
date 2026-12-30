@@ -133,7 +133,7 @@ describe(`PhotographAddedToDigitalTextPageEventHandler`, () => {
                     coverPhotographAddedForDigitalText
                 );
 
-                expect(tryIt).resolves;
+                expect(tryIt).resolves.not.toThrow();
             });
 
             it(`should not add the given photograph for the digital text`, async () => {

@@ -138,7 +138,7 @@ export class ArangoPlaylistQueryRepository implements IPlaylistQueryRepository {
 
     async translatePlaylistName(
         id: AggregateId,
-        text: String,
+        text: string,
         languageCode: LanguageCode
         // TODO should `role: MultilingualTextItemRole` come from the event as well?
     ): Promise<void> {

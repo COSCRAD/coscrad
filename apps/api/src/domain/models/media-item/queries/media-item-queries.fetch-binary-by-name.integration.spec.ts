@@ -144,7 +144,7 @@ describe(`MediaItemController.fetchBinary`, () => {
              * the level of HTTP responses to be interpreted by the browser. A pair of
              * `\"`s are is necessary in the result.
              */
-            // eslint-disable-next-line no-useless-escape
+             
             // `attachment; filename=\"${
             //     mediaItem.getName().getOriginalTextItem().text
             //     // eslint-disable-next-line no-useless-escape

@@ -3,9 +3,9 @@
     "compilerOptions": {
         "outDir": "../../dist/out-tsc",
         "declaration": true,
-        "types": ["node"]
+        "types": ["node", "@nx/react/typings/cssmodule.d.ts", "@nx/react/typings/image.d.ts"]
     },
     "include": ["src/**/*.ts"],
-    "exclude": ["jest.config.ts", "src/**/*.spec.ts","**/__tests__/**/*"],
+    "exclude": ["jest.config.ts", "src/**/*.spec.ts", "**/__tests__/**/*"],
     "composite": true
 }

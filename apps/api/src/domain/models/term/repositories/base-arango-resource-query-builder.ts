@@ -175,7 +175,7 @@ export class BaseArangoResourceViewQueryBuilder {
 
     translateName(
         id: AggregateId,
-        text: String,
+        text: string,
         languageCode: LanguageCode,
         role: MultilingualTextItemRole
     ): AqlQuery {

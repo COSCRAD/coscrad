@@ -5,7 +5,7 @@ import getCoscradDataSchemaFromPrototype from '../utilities/getCoscradDataSchema
 export const COMPOSITE_IDENTIFIER = '_COMPOSITE_IDENTIFIER_';
 
 function Reference(aggregateType?: string): PropertyDecorator {
-    return (target: Object, propertyKey: string) => {
+    return (target: object, propertyKey: string) => {
         const existingMeta = getCoscradDataSchemaFromPrototype(target);
 
         const existingMetaForThisProp = existingMeta[propertyKey] || {};
@@ -38,7 +38,7 @@ function Reference(aggregateType?: string): PropertyDecorator {
  * database layer, aggregate type in the domain, view type in the view layer).
  */
 export function FullReference(): PropertyDecorator {
-    return (target: Object, propertyKey: string) => {
+    return (target: object, propertyKey: string) => {
         Reference()(target, propertyKey);
     };
 }
@@ -56,7 +56,7 @@ export function FullReference(): PropertyDecorator {
  * ```
  */
 export function ReferenceTo(aggregateType: string): PropertyDecorator {
-    return (target: Object, propertyKey: string) => {
+    return (target: object, propertyKey: string) => {
         Reference(aggregateType)(target, propertyKey);
     };
 }

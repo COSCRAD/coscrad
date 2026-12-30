@@ -11,12 +11,12 @@ export interface CoscradEventConsumerMetadata {
 
 const COSCRAD_EVENT_CONSUMER_METADATA = 'COSCRAD_EVENT_CONSUMER_METADATA';
 
-const setCoscradEventConsumerMeta = (meta: CoscradEventConsumerMetadata, target: Object) => {
+const setCoscradEventConsumerMeta = (meta: CoscradEventConsumerMetadata, target: object) => {
     Reflect.defineMetadata(COSCRAD_EVENT_CONSUMER_METADATA, meta, target);
 };
 
 export const getCoscradEventConsumerMeta = (
-    target: Object
+    target: object
 ): Maybe<CoscradEventConsumerMetadata> => {
     const searchResult = Reflect.getMetadata(COSCRAD_EVENT_CONSUMER_METADATA, target);
 
@@ -34,7 +34,7 @@ export const CoscradEventConsumer = (matcher: string | EventPredicate): ClassDec
         ? (event: BaseEvent) => event.isOfType(matcher)
         : matcher;
 
-    return function (target: Object) {
+    return function (target: object) {
         setCoscradEventConsumerMeta(
             {
                 matcher: resolvedMatcher,

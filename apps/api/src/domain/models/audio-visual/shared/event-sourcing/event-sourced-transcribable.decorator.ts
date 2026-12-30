@@ -77,7 +77,7 @@ const transcriptEventHandlers = {
  * we can use decorators for mixins without any loss of static type safety.
  */
 export function EventSourcedTranscribable(): ClassDecorator {
-    return function (target: Object) {
+    return function (target: object) {
         // @ts-expect-error It's not worth the effort to tighten up the types here as the surface area of this decorator is tiny
         Object.assign(target.prototype, transcriptEventHandlers);
     };

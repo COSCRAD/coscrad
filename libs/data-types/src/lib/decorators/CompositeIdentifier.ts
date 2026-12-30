@@ -13,7 +13,7 @@ export function CompositeIdentifier(
     idTypeGuard: TypeGuard<string | number>,
     userOptions: TypeDecoratorOptions
 ): PropertyDecorator {
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         const options = { ...mixinDefaultTypeDecoratorOptions(userOptions) };
 
         appendMetadata(target, propertyKey, CoscradDataType.CompositeIdentifier, options);

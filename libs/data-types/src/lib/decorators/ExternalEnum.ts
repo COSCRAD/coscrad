@@ -7,7 +7,7 @@ export function ExternalEnum(
     enumTypeDefinition: Omit<EnumTypeDefinition, 'complexDataType'>,
     userOptions: TypeDecoratorOptions
 ) {
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         const options = mixinDefaultTypeDecoratorOptions(userOptions);
 
         appendMetadata(

@@ -15,7 +15,7 @@ type OptionalMetadata = {
 };
 
 export default (
-    target: Object,
+    target: object,
     propertyKey: string | symbol,
     // The union type here is to support nested data types
     propertyType:

@@ -199,7 +199,7 @@ describe(`AdditionalCreditsProvidedForResourceEventHandler`, () => {
                 })
             );
 
-            expect(tryIt).resolves;
+            expect(tryIt).resolves.not.toThrow();
         });
     });
 });

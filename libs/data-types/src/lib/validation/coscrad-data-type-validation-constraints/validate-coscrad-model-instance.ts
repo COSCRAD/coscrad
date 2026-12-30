@@ -1,7 +1,7 @@
 /* eslint-disable-next-line */
 import { ICoscradModelSchema } from '@coscrad/api-interfaces';
 import { isNullOrUndefined } from '@coscrad/validation-constraints';
-/* eslint-disable-next-line */
+
 import { validateCoscradModelProperty } from './validate-coscrad-model-property';
 import { validateUnlistedProperties } from './validateUnlistedProperties';
 

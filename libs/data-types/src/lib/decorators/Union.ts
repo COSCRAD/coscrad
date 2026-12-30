@@ -9,7 +9,7 @@ export const NotTaggedAsUnion = Symbol('this property has not been annotated as 
 
 export type NotTaggedAsUnion = typeof NotTaggedAsUnion;
 
-export const getUnionMetadata = (target: Object): UnionMetadata | NotTaggedAsUnion => {
+export const getUnionMetadata = (target: object): UnionMetadata | NotTaggedAsUnion => {
     const metadata = Reflect.getMetadata(UNION_METADATA, target);
 
     if (metadata === null || typeof metadata === 'undefined') return NotTaggedAsUnion;
@@ -22,7 +22,7 @@ export const isUnionMetadata = (input: NotTaggedAsUnion | UnionMetadata): input 
 
 // Use this class decorator on an empty class definition to define a union data type
 export function Union(unionName: string, discriminantPath: string): ClassDecorator {
-    return (target: Object) => {
+    return (target: object) => {
         const meta: UnionMetadata = {
             unionName,
             discriminantPath,
