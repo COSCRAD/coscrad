@@ -3,7 +3,7 @@ import { ResultOrError } from '../../types/ResultOrError';
 import { Aggregate } from '../models/aggregate.entity';
 
 export function UpdateMethod(): MethodDecorator {
-    return (_target: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor) => {
+    return (_target: object, propertyKey: string | symbol, descriptor: PropertyDescriptor) => {
         const originalImplementation = descriptor.value;
 
         descriptor.value = function (...args) {

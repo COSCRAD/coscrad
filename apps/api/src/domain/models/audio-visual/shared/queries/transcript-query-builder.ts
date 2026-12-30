@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
 import { MultilingualTextItemRole, ResourceType } from '@coscrad/api-interfaces';
 import { AqlQuery } from 'arangojs/aql';
 import { buildMultilingualTextWithSingleItem } from '../../../../../domain/common/build-multilingual-text-with-single-item';
@@ -56,7 +56,7 @@ export class ArangoTranscriptQueryBuilder {
         };
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+     
     addParticipant(id: AggregateId, { name, initials }: TranscriptParticipant): AqlQuery {
         const query = `
         FOR doc IN @@collectionName

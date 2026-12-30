@@ -51,7 +51,7 @@ describe(`CLI Command: ${cliCommandName}`, () => {
 
     let idGenerator: IIdManager;
 
-    /* eslint-disable @typescript-eslint/no-unused-vars */
+     
     let databaseProvider: ArangoDatabaseProvider;
 
     const mockLogger = buildMockLogger({ isEnabled: true });

@@ -19,8 +19,8 @@ import { ArangoDatabaseProvider } from '../database/database.provider';
 import { HasArangoDocumentDirectionAttributes } from '../database/types/HasArangoDocumentDirectionAttributes';
 import { ArangoDocumentForAggregateRoot } from '../database/utilities/mapEntityDTOToDatabaseDocument';
 import { PersistenceModule } from '../persistence.module';
-import generateDatabaseNameForTestSuite from './__tests__/generateDatabaseNameForTestSuite';
 import TestRepositoryProvider from './__tests__/TestRepositoryProvider';
+import generateDatabaseNameForTestSuite from './__tests__/generateDatabaseNameForTestSuite';
 import { ArangoDataExporter } from './arango-data-exporter';
 import path = require('path');
 
@@ -247,7 +247,7 @@ describe(`ArangoDataExporter`, () => {
              * obscurely.
              */
             it.skip(`should throw`, async () => {
-                expect(arangoDataExporter.restoreFromSnapshot(snapshot)).rejects;
+                expect(arangoDataExporter.restoreFromSnapshot(snapshot)).rejects.toThrow();
             });
         });
     });

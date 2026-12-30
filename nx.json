@@ -43,15 +43,6 @@
                     "codeCoverage": true
                 }
             }
-        },
-        "@nx/eslint:lint": {
-            "inputs": [
-                "default",
-                "^default",
-                "{workspaceRoot}/eslint.config.mjs",
-                "{workspaceRoot}/tools/eslint-rules/**/*"
-            ],
-            "cache": true
         }
     },
     "namedInputs": {
@@ -72,5 +63,20 @@
     "analytics": false,
     "parallel": 3,
     "useInferencePlugins": false,
-    "defaultBase": "main"
+    "defaultBase": "main",
+    "plugins": [
+        {
+            "plugin": "@nx/webpack/plugin",
+            "options": {
+                "buildTargetName": "build",
+                "serveTargetName": "serve"
+            }
+        },
+        {
+            "plugin": "@nx/eslint/plugin",
+            "options": {
+                "targetName": "lint"
+            }
+        }
+    ]
 }

@@ -18,7 +18,7 @@ export const getDeepPropertyFromObject = <U, T>(input: T, propertyPath: string):
         return baseValue.map(
             (el) => getDeepPropertyFromObject(el, nestedPropertyPaths.join('.'))
             // TODO fix types
-        ) as any;
+        ) as U;
     }
 
     return getDeepPropertyFromObject(baseValue, nestedPropertyPaths.join('.'));

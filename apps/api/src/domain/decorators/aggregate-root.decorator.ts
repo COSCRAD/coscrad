@@ -8,7 +8,7 @@ export type AggregateTypeMetadata = {
     aggregateType: string;
 };
 
-export const getAggregateTypeForTarget = (target: Object): Maybe<AggregateTypeMetadata> => {
+export const getAggregateTypeForTarget = (target: object): Maybe<AggregateTypeMetadata> => {
     const meta = Reflect.getMetadata(AGGREGATE_TYPE_METADATA, target);
 
     if (isNullOrUndefined(meta)) return NotFound;
@@ -68,7 +68,7 @@ export function AggregateRoot(aggregateType: string): ClassDecorator {
         aggregateType,
     };
 
-    return (target: Object) => {
+    return (target: object) => {
         Reflect.defineMetadata(AGGREGATE_TYPE_METADATA, metadata, target);
     };
 }

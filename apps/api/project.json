@@ -18,56 +18,20 @@
                 ]
             }
         },
-        "build": {
-            "executor": "@nx/webpack:webpack",
-            "outputs": ["{options.outputPath}"],
-            "options": {
-                "outputPath": "dist/apps/api",
-                "main": "apps/api/src/main.ts",
-                "tsConfig": "apps/api/tsconfig.app.json",
-                "assets": ["apps/api/src/assets"],
-                "tsPlugins": [
-                    {
-                        "name": "@nestjs/swagger/plugin",
-                        "options": {
-                            "dtoFilenameSuffix": [".entity.ts", ".view-model.ts"]
-                        }
-                    }
-                ],
-                "compiler": "tsc",
-                "target": "node",
-                "webpackConfig": "apps/api/webpack.config.js"
-            },
-            "configurations": {
-                "production": {
-                    "optimization": true,
-                    "extractLicenses": true,
-                    "inspect": false,
-                    "fileReplacements": [
-                        {
-                            "replace": "apps/api/src/environments/environment.ts",
-                            "with": "apps/api/src/environments/environment.prod.ts"
-                        }
-                    ]
-                },
-                "cli": {
-                    "outputPath": "dist/apps/coscrad-cli",
-                    "main": "apps/api/src/cli.ts",
-                    "optimization": true,
-                    "extractLicenses": true,
-                    "inspect": false
-                }
-            }
-        },
         "serve": {
             "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
             "options": {
                 "buildTarget": "api:build"
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "api:build:development"
+                },
+                "production": {
+                    "buildTarget": "api:build:production"
+                }
             }
-        },
-        "lint": {
-            "executor": "@nx/eslint:lint",
-            "outputs": ["{options.outputFile}"]
         },
         "test": {
             "executor": "@nx/jest:jest",

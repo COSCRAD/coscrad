@@ -10,7 +10,9 @@ export default [
     {
         files: ['**/*.ts', '**/*.tsx'],
         rules: {
-            '@typescript-eslint/ban-types': 0,
+            '@typescript-eslint/no-empty-object-type': [0],
+            '@typescript-eslint/no-unsafe-function-type': [0],
+            '@typescript-eslint/no-wrapper-object-types': [0],
             '@typescript-eslint/no-empty-interface': 0,
         },
     },

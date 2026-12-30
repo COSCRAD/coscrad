@@ -138,7 +138,7 @@ describe(`PhotographAddedToDigitalTextPageEventHandler`, () => {
                     photographAddedToPage
                 );
 
-                expect(tryIt).resolves;
+                expect(tryIt).resolves.not.toThrow();
             });
 
             it(`should add the given photograph to the digital text page`, async () => {

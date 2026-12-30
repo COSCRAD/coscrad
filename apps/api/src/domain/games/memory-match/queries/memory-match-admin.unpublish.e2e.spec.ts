@@ -5,9 +5,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { DiscoveryService } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import * as request from 'supertest';
+import buildMockConfigService from '../../../../app/config/__tests__/utilities/buildMockConfigService';
 import buildConfigFilePath from '../../../../app/config/buildConfigFilePath';
 import { Environment } from '../../../../app/config/constants/environment';
-import buildMockConfigService from '../../../../app/config/__tests__/utilities/buildMockConfigService';
 import { AdminJwtGuard } from '../../../../app/controllers/command/command.controller';
 import { MockJwtAdminAuthGuard } from '../../../../authorization/mock-jwt-admin-auth-guard';
 import { ArangoDatabaseProvider } from '../../../../persistence/database/database.provider';
@@ -15,9 +15,9 @@ import { PersistenceModule } from '../../../../persistence/persistence.module';
 import generateDatabaseNameForTestSuite from '../../../../persistence/repositories/__tests__/generateDatabaseNameForTestSuite';
 import { buildTestInstance } from '../../../../test-data/utilities';
 import { DynamicDataTypeFinderService } from '../../../../validation';
+import buildDummyUuid from '../../../models/__tests__/utilities/buildDummyUuid';
 import { CoscradUserWithGroups } from '../../../models/user-management/user/entities/user/coscrad-user-with-groups';
 import { CoscradUser } from '../../../models/user-management/user/entities/user/coscrad-user.entity';
-import buildDummyUuid from '../../../models/__tests__/utilities/buildDummyUuid';
 import { MemoryMatchModule } from '../memory-match.module';
 import {
     IMemoryMatchRepository,
@@ -40,13 +40,13 @@ describe(`when using the REST API to unpublish a memory match round`, () => {
     let memoryMatchRepository: IMemoryMatchRepository;
 
     const mockDiscoveryService = {
-        getProviders: (_: any) => {
+        getProviders: (_: unknown) => {
             return [];
         },
     };
 
     const mockUnionFactory = {
-        build: (_in: any) => {
+        build: (_in: unknown) => {
             throw new Error('not implemented');
         },
     };
@@ -111,7 +111,7 @@ describe(`when using the REST API to unpublish a memory match round`, () => {
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when there is an existing round`, () => {
@@ -178,7 +178,7 @@ describe(`when using the REST API to unpublish a memory match round`, () => {
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when there is an existing round`, () => {
@@ -245,7 +245,7 @@ describe(`when using the REST API to unpublish a memory match round`, () => {
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when there is an existing round`, () => {
@@ -302,7 +302,7 @@ describe(`when using the REST API to unpublish a memory match round`, () => {
         afterAll(async () => {
             await app.close();
 
-            app.get(ArangoDatabaseProvider).close;
+            app.get(ArangoDatabaseProvider).close();
         });
 
         describe(`when there is an existing round`, () => {
