@@ -3,7 +3,8 @@
     "compilerOptions": {
         "declaration": true,
         "outDir": "../../dist/libs/commands",
-        "experimentalDecorators": true
+        "experimentalDecorators": true,
+        "types": ["@nx/react/typings/cssmodule.d.ts", "@nx/react/typings/image.d.ts"]
     },
     "include": ["src/**/*"],
     "exclude": ["node_modules", "dist", "test", "**/*spec.ts", "jest.config.ts"]

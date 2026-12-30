@@ -5,4 +5,5 @@ import { dummyDateNow } from './dummyDateNow';
  */
 export const buildFakeTimersConfig = (): FakeTimersConfig => ({
     now: dummyDateNow,
+    doNotFake: ['performance', 'setImmediate', 'clearImmediate'],
 });

@@ -13,7 +13,7 @@ export class CoscradUserWithGroups extends CoscradUser {
         this.groups = userGroups.map((group) => group.clone({}));
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+     
     // @ts-expect-error this is tricky
     override clone<T extends CoscradUserWithGroups>(
         this: T,

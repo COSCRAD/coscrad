@@ -33,6 +33,10 @@ pipeline {
                 MAX_FILE_UPLOAD_SIZE_MB=1024
                 MAX_FILE_UPLOAD_COUNT=5
                 ON_DISK_BINARY_ASSET_STORAGE_DIRECTORY="__static__"
+                // Fix formatting of logs in CI
+                CI = true
+                NX_TUI = false
+                NX_DEFAULT_OUTPUT_STYLE ='static'
             }
             when {
                 branch 'PR-*'
@@ -78,9 +82,9 @@ pipeline {
                     sh 'npx nx test coscrad-frontend --skip-nx-cache'
 
                     // See https://github.com/facebook/jest/issues/11354
-                    sh "sed -i -e 's/const FORCE_EXIT_DELAY = 500;/const FORCE_EXIT_DELAY = 7000;/g' ./node_modules/jest-worker/build/base/BaseWorkerPool.js"
+                    // sh "sed -i -e 's/const FORCE_EXIT_DELAY = 500;/const FORCE_EXIT_DELAY = 7000;/g' ./node_modules/jest-worker/build/base/BaseWorkerPool.js"
 
-                    sh "cat ./node_modules/jest-worker/build/base/BaseWorkerPool.js | grep FORCE"
+                    // sh "cat ./node_modules/jest-worker/build/base/BaseWorkerPool.js | grep FORCE"
 
                     echo 'testing api (coscrad back-end)'
 
@@ -118,6 +122,10 @@ pipeline {
                 BASE_URL = 'http://localhost'
                 GLOBAL_PREFIX = 'api'
                 SHOULD_ENABLE_LEGACY_GAMES_ENDPOINT = 'false'
+                // Fix formatting of logs in CI
+                CI = true
+                NX_TUI = false
+                NX_DEFAULT_OUTPUT_STYLE = 'static'
             }
             when {
                 branch 'integration'

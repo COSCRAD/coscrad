@@ -3,8 +3,8 @@ import { NestedDataType, NonNegativeFiniteNumber, UUID } from '@coscrad/data-typ
 import { isNonEmptyObject, isNullOrUndefined } from '@coscrad/validation-constraints';
 import { InternalError } from '../../../../lib/errors/InternalError';
 import { CoscradDataExample } from '../../../../test-data/utilities';
-import { DeepPartial } from '../../../../types/DeepPartial';
 import { DTO } from '../../../../types/DTO';
+import { DeepPartial } from '../../../../types/DeepPartial';
 import { MultilingualText, MultilingualTextItem } from '../../../common/entities/multilingual-text';
 import buildDummyUuid from '../../../models/__tests__/utilities/buildDummyUuid';
 import { AggregateId } from '../../../types/AggregateId';
@@ -75,7 +75,6 @@ export class MemoryMatchCard {
     }
 
     hasAudio() {
-        ``;
         return !isNullOrUndefined(this.audioId);
     }
 

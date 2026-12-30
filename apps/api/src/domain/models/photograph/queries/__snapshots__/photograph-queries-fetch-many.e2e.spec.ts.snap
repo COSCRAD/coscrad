@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a photograph: fetch many when the user is a project admin should allow the user to access private resources 1`] = `
 {

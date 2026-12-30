@@ -12,7 +12,7 @@ import { clonePlainObjectWithOverrides } from './clonePlainObjectWithOverrides';
  * @param overrideValue the new value you would like for the deep nested path identified by the path
  * @returns
  */
-export const cloneWithOverridesByDeepPath = <T extends Object>(
+export const cloneWithOverridesByDeepPath = <T extends object>(
     input: T,
     deepPath: string,
     overrideValue: unknown

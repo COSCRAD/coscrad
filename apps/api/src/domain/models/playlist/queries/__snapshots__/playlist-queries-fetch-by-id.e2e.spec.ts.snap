@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a single playlist- by ID when the user is a COSCRAD admin when there is a playlist with the given ID when the playlist is private should return the expected result 1`] = `
 {

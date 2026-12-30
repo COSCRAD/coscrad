@@ -103,7 +103,7 @@ describe(`buildMultilingualTextFromBilingualText`, () => {
                         languageCode: secondaryLanguageCode,
                     }
                 )
-            ).toThrowError(new InvalidBilingualTextException());
+            ).toThrow(new InvalidBilingualTextException());
         });
     });
 

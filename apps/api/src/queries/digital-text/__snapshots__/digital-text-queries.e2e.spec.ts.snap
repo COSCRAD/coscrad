@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`When querying for a digital text when the user is a COSCRAD admin detail queries (fetch by ID) should allow the user to access the private resource 1`] = `
 {

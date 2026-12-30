@@ -7,7 +7,7 @@ import {
     IBaseViewModel,
     IDetailQueryResult,
 } from '@coscrad/api-interfaces';
-import { useContext } from 'react';
+import { ReactNode, useContext } from 'react';
 import { ConfigurableContentContext } from '../../configurable-front-matter/configurable-content-provider';
 import { IMaybeLoadable, NOT_FOUND } from '../../store/slices/interfaces/maybe-loadable.interface';
 import { ConnectedResourcesPanel } from '../../store/slices/resources/shared/connected-resources';
@@ -23,7 +23,7 @@ import { NoteDetailPageContainer } from '../notes/note-detail-page.container';
 import { buildUseLoadableSearchResult } from './buildUseLoadableSearchResult';
 import { CategorizablePageLayout } from './categorizable-page-layout';
 
-type DetailPresenter = (viewModel: IDetailQueryResult<IBaseViewModel>) => JSX.Element;
+type DetailPresenter = (viewModel: IDetailQueryResult<IBaseViewModel>) => ReactNode;
 
 interface AggregatePageProps {
     aggregateType: AggregateType;
@@ -77,7 +77,7 @@ export const buildCommandExecutionFormsAndLabels = (
 export const AggregatePage = ({
     aggregateType,
     DetailPresenter,
-}: AggregatePageProps): JSX.Element => {
+}: AggregatePageProps): ReactNode => {
     const id = useIdFromLocation();
 
     const useLoadableSearchResult = buildUseLoadableSearchResult(aggregateType);

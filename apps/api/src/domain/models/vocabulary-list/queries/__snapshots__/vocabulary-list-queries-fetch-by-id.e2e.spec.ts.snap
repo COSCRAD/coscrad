@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a vocabulary list: fetch by ID when the user is a project admin when the vocabulary list is public when all terms with entries are public should return the entire vocabulary list 1`] = `
 {

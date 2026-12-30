@@ -203,7 +203,7 @@ export class ArangoBulkJobRepository implements IBulkJobRepository {
     }
 
     // TODO fix type
-    private hydrateResults(results: any[]) {
+    private hydrateResults(results: { fsa: CommandFSA; result: unknown }[]) {
         const hydratedResults = [];
 
         (results || []).forEach(({ fsa, result }) => {

@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a playlist: fetch many (/resources/playlists) when the user is authenticated as a COSCRAD admin it should return playlists and episodes that are public or have the user in the ACL 1`] = `
 {

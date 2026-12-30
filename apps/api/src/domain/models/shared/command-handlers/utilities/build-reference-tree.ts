@@ -6,7 +6,7 @@ import { getDeepPropertyFromObject } from '../../../../../lib/utilities/getDeepP
 import { isNullOrUndefined } from '../../../../utilities/validation/is-null-or-undefined';
 import { ReferenceTree } from './reference-tree';
 
-export const buildReferenceTree = (Ctor: Object, instance: Object) => {
+export const buildReferenceTree = (Ctor: object, instance: object) => {
     const referenceSpecifications = getReferencesForCoscradDataSchema(getCoscradDataSchema(Ctor));
 
     // for every reference property, get the references from the instance

@@ -10,7 +10,7 @@ export interface ArangoViewRepositoryMetadata {
 }
 
 export const getArangoViewRepositoryMetadata = (
-    ctor: Object
+    ctor: object
 ): Maybe<ArangoViewRepositoryMetadata> => {
     const searchResult = Reflect.getMetadata(ARANGO_VIEW_REPOSITORY_METADATA, ctor);
 
@@ -22,11 +22,11 @@ export const getArangoViewRepositoryMetadata = (
     return searchResult as ArangoViewRepositoryMetadata;
 };
 
-export const hasArangoViewRepositoryMetatdata = (ctor: Object): boolean =>
+export const hasArangoViewRepositoryMetatdata = (ctor: object): boolean =>
     !isNotFound(getArangoViewRepositoryMetadata(ctor));
 
 export function ArangoViewRepository(viewType: string): ClassDecorator {
-    return function (target: Object) {
+    return function (target: object) {
         // ensure that this decorator is idempotent
         if (hasArangoViewRepositoryMetatdata(target)) {
             return;

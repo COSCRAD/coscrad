@@ -12,9 +12,7 @@ export const BibliographicCitationDetailThumbnailPresenter = (
     } = detailQueryResult;
 
     // This is the same logic as the full-view with a different factory here
-    const Presenter = buildBibliographicCitationDetailThumbnailPresenter(
-        bibliographicCitationType
-    );
+    const Presenter = buildBibliographicCitationDetailThumbnailPresenter(bibliographicCitationType);
 
     return <Presenter {...detailQueryResult} />;
 };

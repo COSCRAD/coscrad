@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a term: fetch by Id when the user is authenticated when the user is a project admin when there is a term with the given Id when the term is published should return the expected result 1`] = `
 {

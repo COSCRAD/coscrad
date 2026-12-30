@@ -151,7 +151,7 @@ describe('PagesImportedToDigitalTextEventHandler', () => {
                     })
                 );
 
-            expect(tryIt).resolves;
+            expect(tryIt).resolves.not.toThrow();
 
             // TODO assert correct message is logged
         });

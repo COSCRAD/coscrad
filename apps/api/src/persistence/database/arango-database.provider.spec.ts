@@ -45,7 +45,7 @@ describe(`ArangoDatabaseProvider`, () => {
                         await app.get(ArangoDatabaseProvider).clearViews();
                     };
 
-                    expect(tryIt()).rejects;
+                    expect(tryIt()).rejects.toThrow();
                 });
             });
 
@@ -59,7 +59,7 @@ describe(`ArangoDatabaseProvider`, () => {
                         await app.get(ArangoDatabaseProvider).clearViews();
                     };
 
-                    expect(tryIt()).rejects;
+                    expect(tryIt()).rejects.toThrow();
                 });
             });
         });

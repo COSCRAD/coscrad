@@ -277,7 +277,7 @@ describe(`CLI Command: **${cliCommandName}**`, () => {
                     // TODO support input query strings \ filters
                 ]);
 
-            expect(tryCommand).rejects;
+            expect(tryCommand).rejects.toThrow();
         });
     });
 
@@ -289,7 +289,7 @@ describe(`CLI Command: **${cliCommandName}**`, () => {
                     `--exportPath=${outputDir}`,
                 ]);
 
-            expect(tryCommand).rejects;
+            expect(tryCommand).rejects.toThrow();
         });
     });
 });

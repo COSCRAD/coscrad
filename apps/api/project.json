@@ -3,6 +3,7 @@
     "$schema": "../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "apps/api/src",
     "projectType": "application",
+    "tags": [],
     "targets": {
         "configurations": {
             "production": {
@@ -17,65 +18,27 @@
                 ]
             }
         },
-        "build": {
-            "executor": "@nrwl/node:webpack",
-            "outputs": ["{options.outputPath}"],
+        "serve": {
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
             "options": {
-                "outputPath": "dist/apps/api",
-                "main": "apps/api/src/main.ts",
-                "tsConfig": "apps/api/tsconfig.app.json",
-                "assets": ["apps/api/src/assets"],
-                "tsPlugins": [
-                    {
-                        "name": "@nestjs/swagger/plugin",
-                        "options": {
-                            "dtoFilenameSuffix": [".entity.ts", ".view-model.ts"]
-                        }
-                    }
-                ]
+                "buildTarget": "api:build"
             },
             "configurations": {
-                "production": {
-                    "optimization": true,
-                    "extractLicenses": true,
-                    "inspect": false,
-                    "fileReplacements": [
-                        {
-                            "replace": "apps/api/src/environments/environment.ts",
-                            "with": "apps/api/src/environments/environment.prod.ts"
-                        }
-                    ]
+                "development": {
+                    "buildTarget": "api:build:development"
                 },
-                "cli": {
-                    "outputPath": "dist/apps/coscrad-cli",
-                    "main": "apps/api/src/cli.ts",
-                    "optimization": true,
-                    "extractLicenses": true,
-                    "inspect": false
+                "production": {
+                    "buildTarget": "api:build:production"
                 }
             }
         },
-        "serve": {
-            "executor": "@nrwl/node:node",
-            "options": {
-                "buildTarget": "api:build"
-            }
-        },
-        "lint": {
-            "executor": "@nrwl/linter:eslint",
-            "options": {
-                "lintFilePatterns": ["apps/api/**/*.ts"]
-            },
-            "outputs": ["{options.outputFile}"]
-        },
         "test": {
-            "executor": "@nrwl/jest:jest",
+            "executor": "@nx/jest:jest",
             "outputs": ["{workspaceRoot}/coverage/apps/api"],
             "options": {
-                "jestConfig": "apps/api/jest.config.ts",
-                "passWithNoTests": true
+                "jestConfig": "apps/api/jest.config.ts"
             }
         }
-    },
-    "tags": []
+    }
 }

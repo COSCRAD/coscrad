@@ -105,9 +105,7 @@ export class ArangoSongQueryRepository implements ISongQueryRepository {
 
         const cursor = await this.database.query(q);
 
-        const result = await cursor.all();
-
-        result;
+        await cursor.all();
     }
 
     async delete(id: AggregateId): Promise<void> {

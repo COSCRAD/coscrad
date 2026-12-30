@@ -15,8 +15,8 @@ import { OptionalJwtAuthGuard } from '../../../../authorization/optional-jwt-aut
 import { InternalError } from '../../../../lib/errors/InternalError';
 import { ArangoDatabaseProvider } from '../../../../persistence/database/database.provider';
 import { PersistenceModule } from '../../../../persistence/persistence.module';
-import generateDatabaseNameForTestSuite from '../../../../persistence/repositories/__tests__/generateDatabaseNameForTestSuite';
 import TestRepositoryProvider from '../../../../persistence/repositories/__tests__/TestRepositoryProvider';
+import generateDatabaseNameForTestSuite from '../../../../persistence/repositories/__tests__/generateDatabaseNameForTestSuite';
 import { DynamicDataTypeModule } from '../../../../validation';
 import buildDummyUuid from '../../__tests__/utilities/buildDummyUuid';
 import { CoscradUserGroup } from '../../user-management/group/entities/coscrad-user-group.entity';
@@ -38,7 +38,7 @@ const extension = 'png';
 const mimeType = 'image/png';
 
 const validPngFilePath = `${validInputDir}/${testFileName}.${extension}`;
-('/node_modules/(?!(foo|bar)/)');
+
 const largeTestFile = 'trees-reflect-into-the-lake.mp4'; // roughly 5 MB in size
 
 const testMaxFileUploadSizeMb = 4;

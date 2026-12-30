@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`when querying for a note: fetch by Id when the user is a system (COSCRAD) admin when the edge is not published when searching for an unpublished connection should return the connection 1`] = `
 {

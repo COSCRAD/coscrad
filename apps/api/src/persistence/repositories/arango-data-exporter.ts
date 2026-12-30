@@ -62,7 +62,8 @@ export class ArangoDataExporter {
         try {
             // TODO We need an abstraction for writing files
             writeFileSync(`${directory}/${filename}`, JSON.stringify(snapshot, null, 4));
-        } catch (error) {
+        } catch {
+            // TODO flow the error through here
             throw new Error(`failed to write snapshot`);
         }
     }
