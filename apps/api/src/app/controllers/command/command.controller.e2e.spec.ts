@@ -327,7 +327,12 @@ describe('The Command Controller', () => {
 
     describe(`when executing a stream of commands (/commands/bulk)`, () => {
         describe(`when creating a new bulk job: POST /bulk`, () => {
-            let jobCreationResult: any;
+            let jobCreationResult: {
+                status: HttpStatusCode;
+                body: {
+                    id: string;
+                };
+            };
 
             const jobName = 'Import Counting Vocabulary';
 
@@ -403,7 +408,12 @@ describe('The Command Controller', () => {
         describe(`when a bulk job exists and is ready to be executed`, () => {
             let generatedId: AggregateId;
 
-            let jobCreationResult: any;
+            let jobCreationResult: {
+                status: HttpStatusCode;
+                body: {
+                    id: string;
+                };
+            };
 
             const jobName = 'Import Counting Vocabulary';
 

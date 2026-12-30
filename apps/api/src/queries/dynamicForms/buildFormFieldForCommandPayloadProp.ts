@@ -169,7 +169,7 @@ export const buildFormFieldForCommandPayloadProp = (
     }
 
     if (complexDataType === ComplexCoscradDataType.union) {
-        return {} as any;
+        return {} as IFormField;
     }
 
     const exhaustiveCheck: never = complexDataType;

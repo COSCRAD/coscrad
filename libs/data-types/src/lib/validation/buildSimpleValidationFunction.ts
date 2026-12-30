@@ -13,7 +13,6 @@ type Options = {
     forbidUnknownValues: boolean;
 };
 
-/* eslint-disable @typescript-eslint/ban-types */
 export default (
         ModelCtor: Ctor<Object>,
         { forbidUnknownValues }: Options = { forbidUnknownValues: false }

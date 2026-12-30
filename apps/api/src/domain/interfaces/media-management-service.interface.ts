@@ -4,7 +4,7 @@ import { MediaItem } from '../models/media-item/entities/media-item.entity';
 import { AggregateId } from '../types/AggregateId';
 
 export interface IMediaManagementService {
-    exists(mediaItemId: AggregateId, allowedMimeTypes?: MIMEType[]): Promise<Boolean>;
+    exists(mediaItemId: AggregateId, allowedMimeTypes?: MIMEType[]): Promise<boolean>;
 
     fetchById(id: AggregateId): Promise<Maybe<MediaItem>>;
 

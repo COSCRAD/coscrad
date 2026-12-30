@@ -8,7 +8,6 @@
  * make properties optional.
  */
 
-/* eslint-disable @typescript-eslint/ban-types */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 type IsOptional<T> = Extract<T, undefined> extends never ? false : true;

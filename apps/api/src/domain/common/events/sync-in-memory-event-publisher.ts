@@ -26,7 +26,7 @@ export class SyncInMemoryEventPublisher implements ICoscradEventPublisher {
                     );
                 }
 
-                if (!(handler as unknown as { handles(e: any): boolean }).handles(e)) {
+                if (!(handler as unknown as { handles(e: unknown): boolean }).handles(e)) {
                     continue;
                 }
 
@@ -54,7 +54,11 @@ export class SyncInMemoryEventPublisher implements ICoscradEventPublisher {
                         return false;
                     }
 
-                    if (!(handler as unknown as { handles(e: any): boolean }).handles(event)) {
+                    if (
+                        !(handler as unknown as { handles(e: ICoscradEvent): boolean }).handles(
+                            event
+                        )
+                    ) {
                         return false;
                     }
 

@@ -8,7 +8,6 @@ import { ILoadable } from '../../../interfaces/loadable.interface';
 
 interface UseLoadableArgs<TSelectedState, UIndexState> {
     selector: (state: RootState) => ILoadable<TSelectedState>;
-    // eslint-disable-next-line @typescript-eslint/ban-types
     fetchThunk: AsyncThunk<UIndexState, void, {}>;
 }
 

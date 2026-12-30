@@ -67,5 +67,20 @@
     "analytics": false,
     "parallel": 3,
     "useInferencePlugins": false,
-    "defaultBase": "main"
+    "defaultBase": "main",
+    "plugins": [
+        {
+            "plugin": "@nx/webpack/plugin",
+            "options": {
+                "buildTargetName": "build",
+                "serveTargetName": "serve"
+            }
+        },
+        {
+            "plugin": "@nx/eslint/plugin",
+            "options": {
+                "targetName": "lint"
+            }
+        }
+    ]
 }

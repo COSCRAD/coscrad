@@ -39,6 +39,12 @@ const hasEntities = (input: unknown): input is HasEntities => {
     return hasForUser(itemToTest);
 };
 
+/**
+ * We are doing some magic metaprogramming in interceptors here. There are no upstream
+ * consequences of missing type safety here and we are well covered with integration
+ * and e2e tests.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const removePrivateProperties = (entity: any) => {
     if (!isNonEmptyObject(entity)) {
         return entity;

@@ -80,17 +80,21 @@ class TestMigration implements ICoscradMigration {
             );
         }
 
-        await queryRunner.update<any, any>(
-            ArangoCollectionId.terms,
-            ({ audioItemId: audioFilename }) =>
-                isNullOrUndefined(audioFilename)
-                    ? {}
-                    : {
-                          audioItemId: `${this.baseDigitalAssetUrl}${audioFilename}.${defaultAudioExtension}`,
-                      }
+        await queryRunner.update<
+            ArangoDatabaseDocument<{ id: string; audioItemId: string; audioFilename: string }>,
+            ArangoDatabaseDocument<{ id: string; audioItemId: string; audioFilename: string }>
+        >(ArangoCollectionId.terms, ({ audioItemId: audioFilename }) =>
+            isNullOrUndefined(audioFilename)
+                ? {}
+                : {
+                      audioItemId: `${this.baseDigitalAssetUrl}${audioFilename}.${defaultAudioExtension}`,
+                  }
         );
 
-        await queryRunner.update<any, any>(ArangoCollectionId.photographs, ({ filename }) =>
+        await queryRunner.update<
+            ArangoDatabaseDocument<{ filename: string; id: string }>,
+            ArangoDatabaseDocument<{ filename: string; id: string }>
+        >(ArangoCollectionId.photographs, ({ filename }) =>
             isNullOrUndefined(filename)
                 ? {}
                 : {

@@ -19,9 +19,9 @@ import { CoscradUser } from '../../models/user-management/user/entities/user/cos
 import { VocabularyList } from '../../models/vocabulary-list/entities/vocabulary-list.entity';
 import { AggregateType, AggregateTypeToAggregateInstance } from '../../types/AggregateType';
 
-const specialCases = [AggregateType.bibliographicCitation, AggregateType.spatialFeature] as const;
-
-type SpecialCaseType = typeof specialCases[number];
+type SpecialCaseType =
+    | typeof AggregateType.bibliographicCitation
+    | typeof AggregateType.spatialFeature;
 
 type AggregateTypesWithADistinctCtor = Exclude<AggregateType, SpecialCaseType>;
 
