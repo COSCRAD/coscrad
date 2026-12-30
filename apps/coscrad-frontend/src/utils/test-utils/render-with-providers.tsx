@@ -27,7 +27,7 @@ export const renderWithProviders = (
         ...renderOptions
     }: ExtendedRenderOptions = {}
 ) => {
-    const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
+    const Wrapper = ({ children }: PropsWithChildren<object>): JSX.Element => (
         <Provider store={store}>
             <ConfigurableContentProvider value={contentConfig}>
                 <CoscradThemeProvider>{children}</CoscradThemeProvider>

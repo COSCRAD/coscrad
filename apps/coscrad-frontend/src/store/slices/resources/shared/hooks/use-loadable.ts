@@ -8,7 +8,7 @@ import { ILoadable } from '../../../interfaces/loadable.interface';
 
 interface UseLoadableArgs<TSelectedState, UIndexState> {
     selector: (state: RootState) => ILoadable<TSelectedState>;
-    fetchThunk: AsyncThunk<UIndexState, void, {}>;
+    fetchThunk: AsyncThunk<UIndexState, void, object>;
 }
 
 /**
