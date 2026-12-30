@@ -14,7 +14,7 @@ type Options = {
 };
 
 export default (
-        ModelCtor: Ctor<Object>,
+        ModelCtor: Ctor<object>,
         { forbidUnknownValues }: Options = { forbidUnknownValues: false }
     ): SimpleValidationFunction =>
     (input: unknown) => {

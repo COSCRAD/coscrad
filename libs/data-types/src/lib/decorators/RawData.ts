@@ -11,7 +11,7 @@ import { TypeDecoratorOptions } from './types/TypeDecoratorOptions';
  * the user.
  */
 export function RawDataObject(userOptions: TypeDecoratorOptions): PropertyDecorator {
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         const options = mixinDefaultTypeDecoratorOptions(userOptions);
 
         appendMetadata(target, propertyKey, CoscradDataType.RawData, options);

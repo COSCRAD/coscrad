@@ -16,7 +16,7 @@ describe(`leverages union type`, () => {
                 description: 'number',
                 label: 'number',
             })
-            number: Number;
+            number: number;
         }
 
         it('should return false', () => {

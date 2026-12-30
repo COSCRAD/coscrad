@@ -13,7 +13,7 @@ import { TypeDecoratorOptions } from './types/TypeDecoratorOptions';
  * is a better place, so we can share them statically with the front-end?
  */
 export function Enum(enumName: CoscradEnum, userOptions: TypeDecoratorOptions): PropertyDecorator {
-    return (target: Object, propertyKey: string | symbol) => {
+    return (target: object, propertyKey: string | symbol) => {
         const options = mixinDefaultTypeDecoratorOptions(userOptions);
 
         const coscradEnum = getCoscradEnumFromName(enumName);

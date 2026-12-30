@@ -145,9 +145,9 @@ export const buildUnionTypesMap = <T = unknown>(allCtorCandidates: Ctor<T>[]): U
         }
 
         const membersMapForThisUnion = discriminantValuesAndCtors.reduce(
-            (acc, [ctor, discriminantValue]: [Ctor<Object>, string]) =>
+            (acc, [ctor, discriminantValue]: [Ctor<object>, string]) =>
                 acc.set(discriminantValue, ctor),
-            new Map<string, Ctor<Object>>()
+            new Map<string, Ctor<object>>()
         );
 
         unionMap.set(nameOfUnionToValidate, {
